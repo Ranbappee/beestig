@@ -4,12 +4,14 @@ import { clean, DATE, isEmail, newId, normalizeEmail, TIME } from './util.js';
 export const SIGNUP_STATUSES = ['ingeschreven', 'bevestigd', 'geannuleerd'];
 
 const ACTIVE = `status <> 'geannuleerd'`;
+// Een shift die al begonnen is (Gentse tijd), kan je niet meer kiezen.
+const UPCOMING = `(s.day + s.starts::time) > (now() at time zone 'Europe/Brussels')`;
 
-/** Publiek: alle shifts met het aantal vrije plaatsen (zonder namen). */
+/** Publiek: de komende shifts met het aantal vrije plaatsen (zonder namen). */
 export async function publicShifts() {
   const rows = await query(`select s.id, s.day::text as day, s.starts, s.ends, s.role, s.capacity, s.notes,
        (select count(*) from shift_signups g where g.shift_id = s.id and g.${ACTIVE})::int as taken
-     from shifts s order by s.day, s.starts, s.role`);
+     from shifts s where ${UPCOMING} order by s.day, s.starts, s.role`);
   return rows.map((s) => ({ id: s.id, day: s.day, starts: s.starts, ends: s.ends, role: s.role, notes: s.notes, capacity: s.capacity, free: Math.max(0, s.capacity - s.taken) }));
 }
 
@@ -75,8 +77,9 @@ export function parseSignup(body) {
  * plaats allebei krijgen. Geeft { id } of { error }.
  */
 export async function signupForShift({ shiftId, name, email, phone }) {
-  const [shift] = await query(`select id, day::text as day, starts, ends, role from shifts where id = $1`, [shiftId]);
+  const [shift] = await query(`select s.id, s.day::text as day, s.starts, s.ends, s.role, ${UPCOMING} as upcoming from shifts s where s.id = $1`, [shiftId]);
   if (!shift) return { error: 'Deze shift bestaat niet meer.' };
+  if (!shift.upcoming) return { error: 'Deze shift is al begonnen. Kies gerust een andere.' };
   const [dupe] = await query(`select 1 from shift_signups where shift_id = $1 and email = $2 and ${ACTIVE}`, [shiftId, email]);
   if (dupe) return { error: 'Je staat al ingeschreven voor deze shift.' };
   const rows = await query(

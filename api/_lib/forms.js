@@ -92,6 +92,8 @@ export const FORMS = {
     title: 'Start je eigen actie',
     intro: 'Taarten bakken, een loopje, een veiling? Zet je eigen actie op. Je krijgt een eigen pagina met teller, en alles gaat naar het goede doel.',
     confirmation: 'Bedankt voor je actie! We bekijken ze zo snel mogelijk. Zodra ze online staat, krijg je een mail met de link naar je eigen pagina, die je kunt delen.',
+    // De opbrengst moet binnen zijn uiterlijk 31 december (zie de site), dus daarna geen nieuwe acties meer.
+    closes: '2026-12-31T23:59:59+01:00',
     fields: {
       title: { label: 'Naam van je actie', max: 60, required: true, hint: 'Bijvoorbeeld: Taarten van Veerle' },
       name,

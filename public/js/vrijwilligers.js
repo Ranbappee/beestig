@@ -1,4 +1,4 @@
-import { $, el, getJson, initAccountNav, postJson } from './common.js';
+import { $, el, getJson, initAccountNav, postJson, todayInGent } from './common.js';
 import { reveal } from './motion.js';
 import { wireRegistrations } from './register.js';
 
@@ -22,7 +22,10 @@ async function load() {
   try {
     const { shifts } = await getJson('/api/content?type=shifts');
     if (!shifts.length) {
-      container.replaceChildren(el('p', { class: 'card' }, 'Het dienstrooster komt hier binnenkort. Laat nu al weten dat je wilt helpen met de knop hieronder.'));
+      const over = todayInGent() > '2026-12-22';
+      container.replaceChildren(el('p', { class: 'card' }, over
+        ? 'Het festival is voorbij. Bedankt aan iedereen die een shift deed: zonder jullie was het niet zo warm geweest!'
+        : 'Het dienstrooster komt hier binnenkort. Laat nu al weten dat je wilt helpen met de knop hieronder.'));
       return;
     }
     const days = [...new Set(shifts.map((s) => s.day))];
