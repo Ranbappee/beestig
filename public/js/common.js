@@ -238,8 +238,7 @@ export function programLink(item) {
   return el('a', { href: item.link, target: external ? '_blank' : null, rel: external ? 'noopener' : null }, label);
 }
 
-const dayLabel = (day) =>
-  new Date(`${day}T12:00:00+01:00`).toLocaleDateString('nl-BE', { weekday: 'long', day: 'numeric', month: 'numeric', timeZone: 'Europe/Brussels' }).replace(/\//g, '.');
+const weekday = (day) => new Date(`${day}T12:00:00+01:00`).toLocaleDateString('nl-BE', { weekday: 'long', timeZone: 'Europe/Brussels' });
 
 /** "De wArmste Party" → koptekst met een oranje A (zoals in de huisstijl). */
 function titleNode(title) {
@@ -247,30 +246,26 @@ function titleNode(title) {
   return match ? el('h3', {}, match[1], el('span', { class: 'a' }, match[2]), match[3]) : el('h3', {}, title);
 }
 
-/** Bouwt de dagkaarten van het programma op uit /api/content. */
+/** Dagaffiches voor de homepagina (een carrousel); alle details staan op /programma. */
 export function renderProgram(list, days) {
   const { date } = nowInGent();
   list.replaceChildren(
     ...days.map((day, index) => {
-      const slots = el('dl', { class: 'slots' });
+      const slots = el('ul', { class: 'slots' });
       for (const item of day.items) {
-        const description = [item.description, item.description && item.link ? ' ' : '', programLink(item)].filter(Boolean);
         slots.append(
-          el('dt', {}, item.ends ? `${item.starts}–${item.ends}` : item.starts || ''),
-          el('dd', { class: item.highlight ? 'hl' : null }, el('strong', {}, item.title), description.length ? el('span', {}, ' ', ...description) : null),
+          el('li', { class: item.highlight ? 'hl' : null }, el('span', { class: 'slot-time' }, item.starts || ''), el('span', { class: 'slot-title' }, item.title)),
         );
       }
-      const card = el(
+      return el(
         'li',
-        { class: `day${day.day === date ? ' is-today' : ''}`, id: `dag-${day.day}`, 'data-date': day.day, 'data-reveal': '', style: `--i:${index % 3}` },
+        { class: `day${day.day === date ? ' is-today' : ''}`, id: `dag-${day.day}`, 'data-date': day.day, 'data-hue': String(index % 5) },
         day.day === date ? el('span', { class: 'badge' }, 'Vandaag') : null,
-        el('p', { class: 'day-date' }, dayLabel(day.day)),
+        el('p', { class: 'day-date' }, el('span', { class: 'day-num' }, String(Number(day.day.slice(8)))), el('span', { class: 'day-wd' }, weekday(day.day), el('br'), 'december')),
         titleNode(day.title),
-        day.subtitle ? el('p', { class: 'day-sub' }, day.subtitle) : null,
         slots,
-        day.foot ? el('p', { class: 'day-foot' }, day.foot) : null,
+        el('p', { class: 'day-foot' }, el('span', {}, day.foot || ''), el('a', { class: 'day-more', href: `/programma#dag-${day.day}` }, 'Alles over deze dag', el('span', { 'aria-hidden': 'true' }, ' →'))),
       );
-      return card;
     }),
   );
 }

@@ -8,6 +8,7 @@ import {
   markDonationsClosed,
   nowPlaying,
   postJson,
+  reducedMotion,
   renderCounter,
   renderProgram,
   renderWall,
@@ -142,6 +143,7 @@ async function loadContent() {
     if (program.length) {
       programDays = program;
       renderProgram($('#days'), program);
+      showDay($(`#dag-${today}`), false);
       updateNowBar();
       setInterval(updateNowBar, 60_000);
     }
@@ -229,6 +231,27 @@ if (today < '2026-12-18') {
 const zero = $(`.day-zero[data-date="${today}"]`);
 if (zero) zero.classList.add('is-today');
 $(`[data-chip="${today}"]`)?.classList.add('is-today');
+
+/* ---------- programma-carrousel: knoppen en dagchips schuiven horizontaal ---------- */
+
+const daysList = $('#days');
+function showDay(card, smooth = true) {
+  if (card) daysList.scrollTo({ left: card.offsetLeft - daysList.offsetLeft, behavior: smooth && !reducedMotion() ? 'smooth' : 'auto' });
+}
+$$('.days-btn').forEach((button) =>
+  button.addEventListener('click', () => {
+    const step = (daysList.firstElementChild?.offsetWidth ?? 300) + 16;
+    daysList.scrollBy({ left: Number(button.dataset.days) * step, behavior: reducedMotion() ? 'auto' : 'smooth' });
+  }),
+);
+$('#day-chips').addEventListener('click', (event) => {
+  const chip = event.target.closest('[data-chip]');
+  if (!chip) return;
+  event.preventDefault();
+  showDay($(`#dag-${chip.dataset.chip}`));
+});
+// Tijdens het festival staat vandaag vooraan.
+showDay($(`#dag-${today}`), false);
 
 /* ---------- lint met giften: pauzeerbaar (WCAG 2.2.2) ---------- */
 
