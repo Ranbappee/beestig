@@ -27,6 +27,8 @@
   --ok: #1f8a4c;
   --danger: #b42318;
   --warm: linear-gradient(100deg, var(--orange) 0%, var(--magenta) 55%, var(--purple) 100%);
+  /* Voor vlakken met witte tekst: minstens 5:1 contrast (WCAG AA). De felle --warm is enkel decoratie. */
+  --warm-ink: linear-gradient(100deg, #c2410c 0%, #d0186a 55%, #6c2bd9 100%);
   --warmth: 0;
   --radius: 22px;
   --shadow: 0 1px 2px rgb(23 19 26 / 6%), 0 12px 32px -14px rgb(23 19 26 / 24%);
@@ -101,7 +103,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .btn:hover { transform: translateY(-2px); }
 .btn:active { transform: translateY(0) scale(0.98); }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-.btn-warm { background: linear-gradient(100deg, var(--orange), var(--magenta) 45%, var(--purple) 75%, var(--orange)); background-size: 220% 100%; color: #fff; box-shadow: 0 10px 24px -10px rgb(229 51 122 / 70%); }
+.btn-warm { background: linear-gradient(100deg, #c2410c, #d0186a 45%, #6c2bd9 75%, #c2410c); background-size: 220% 100%; color: #fff; box-shadow: 0 10px 24px -10px rgb(229 51 122 / 70%); }
 .btn-warm:hover { color: #fff; background-position: 100% 0; box-shadow: 0 16px 30px -10px rgb(229 51 122 / 80%); }
 .btn-warm::after { /* een glimp licht die over de knop strijkt */
   content: ''; position: absolute; inset: 0; transform: translateX(-120%);
@@ -182,7 +184,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .hero-title .line { display: block; font-stretch: 115%; animation: thaw 1.3s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 110ms + 100ms); }
 .hero-title .big {
   font-stretch: 125%;
-  background: linear-gradient(100deg, var(--orange), var(--magenta) 40%, var(--purple) 70%, var(--orange));
+  background: linear-gradient(100deg, #c2410c, #d0186a 40%, #6c2bd9 70%, #c2410c);
   background-size: 220% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: thaw-big 1.3s var(--ease-out) both, shimmer 7s linear 1.8s infinite;
@@ -275,7 +277,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .day-chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 12px; margin-bottom: 8px; scrollbar-width: none; }
 .day-chips a { flex: none; padding: 8px 16px; border-radius: 999px; background: #fff; color: var(--ink); font-weight: 800; text-decoration: none; box-shadow: var(--shadow); transition: background 0.2s, color 0.2s; }
 .day-chips a:hover { background: var(--ink); color: #fff; }
-.day-chips a.is-today { background: var(--warm); color: #fff; }
+.day-chips a.is-today { background: var(--warm-ink); color: #fff; }
 .days { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
 .day { position: relative; background: #fff; border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); border: 2px solid transparent; display: flex; flex-direction: column; scroll-margin-top: 24px; transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out); }
 .day:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
@@ -295,7 +297,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .is-today { border-color: var(--orange) !important; box-shadow: 0 0 0 4px rgb(255 122 26 / 20%), var(--shadow); }
 .day.is-today::before { content: ''; position: absolute; inset: -2px; border-radius: inherit; z-index: -1; background: var(--warm); filter: blur(14px); opacity: 0.35; animation: glow 3s ease-in-out infinite; }
 @keyframes glow { 50% { opacity: 0.6; } }
-.badge { position: absolute; top: -12px; right: 16px; background: var(--warm); color: #fff; font-weight: 800; font-size: 0.8rem; padding: 4px 12px; border-radius: 999px; }
+.badge { position: absolute; top: -12px; right: 16px; background: var(--warm-ink); color: #fff; font-weight: 800; font-size: 0.8rem; padding: 4px 12px; border-radius: 999px; }
 
 .cta-band { margin-top: 32px; background: var(--ink); color: #fff; border-radius: var(--radius); padding: clamp(20px, 3vw, 28px) clamp(20px, 4vw, 36px); display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; justify-content: space-between; position: relative; overflow: hidden; }
 .cta-band::before { content: ''; position: absolute; width: 300px; height: 300px; right: -80px; top: -150px; border-radius: 50%; background: radial-gradient(circle, rgb(229 51 122 / 45%), transparent 70%); pointer-events: none; }
@@ -387,7 +389,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .amounts input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
 .amounts span { display: grid; place-items: center; min-height: 58px; border-radius: 14px; border: 2px solid var(--line); font-weight: 900; font-size: 1.2rem; background: #fff; transition: transform 0.25s var(--ease-out), background 0.2s, border-color 0.2s; }
 .amounts label:hover span { transform: translateY(-2px); border-color: var(--orange); }
-.amounts input:checked + span { background: var(--warm); color: #fff; border-color: transparent; transform: scale(1.04); box-shadow: 0 10px 20px -10px rgb(229 51 122 / 70%); }
+.amounts input:checked + span { background: var(--warm-ink); color: #fff; border-color: transparent; transform: scale(1.04); box-shadow: 0 10px 20px -10px rgb(229 51 122 / 70%); }
 .amounts input:focus-visible + span { outline: 3px solid var(--purple); outline-offset: 2px; }
 @media (max-width: 420px) { .amounts { grid-template-columns: repeat(2, 1fr); } }
 .field { display: grid; gap: 6px; margin-bottom: 16px; }
@@ -443,7 +445,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 @media (max-width: 860px) { .action-how { grid-template-columns: 1fr; } }
 .steps { list-style: none; counter-reset: step; padding: 0; margin: 0; display: grid; gap: 10px; }
 .steps li { counter-increment: step; position: relative; background: #fff; border-radius: 16px; padding: 14px 16px 14px 58px; box-shadow: 0 1px 2px rgb(0 0 0 / 6%); }
-.steps li::before { content: counter(step); position: absolute; left: 14px; top: 12px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--warm); color: #fff; font-weight: 900; }
+.steps li::before { content: counter(step); position: absolute; left: 14px; top: 12px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--warm-ink); color: #fff; font-weight: 900; }
 .rules { background: #fff; border-radius: 16px; padding: 4px 18px; box-shadow: 0 1px 2px rgb(0 0 0 / 6%); }
 .rules summary { cursor: pointer; font-weight: 800; padding: 12px 0; }
 .rules ul { padding-left: 1.1em; margin: 0 0 14px; color: var(--ink-2); font-size: 0.95rem; display: grid; gap: 6px; }
@@ -540,7 +542,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 
 .float-donate {
   position: fixed; right: 16px; bottom: 16px; z-index: 40; display: grid; justify-items: center; gap: 4px; min-width: 190px;
-  background: var(--warm); color: #fff; text-decoration: none; font-weight: 900; font-size: 1.05rem; line-height: 1.1;
+  background: var(--warm-ink); color: #fff; text-decoration: none; font-weight: 900; font-size: 1.05rem; line-height: 1.1;
   padding: 12px 22px; border-radius: 22px; box-shadow: 0 14px 30px -10px rgb(229 51 122 / 80%);
   animation: float-in 0.5s var(--ease-out) both, breathe 4s ease-in-out 1s infinite;
 }
@@ -580,7 +582,7 @@ dialog[open]::backdrop { animation: fade 0.3s ease; }
 .page-head { padding: 18px 0 0; position: relative; z-index: 2; }
 .page { padding-block: clamp(32px, 6vw, 72px); }
 .page h1 { font-size: clamp(2.4rem, 7vw, 4.8rem); }
-.page h1 .big { background: var(--warm); -webkit-background-clip: text; background-clip: text; color: transparent; font-stretch: 125%; }
+.page h1 .big { background: var(--warm-ink); -webkit-background-clip: text; background-clip: text; color: transparent; font-stretch: 125%; }
 .page-hero { padding-bottom: 0; }
 .prose { max-width: 72ch; }
 .prose h2 { font-size: 1.6rem; margin-top: 1.6em; }

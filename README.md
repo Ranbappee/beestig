@@ -68,6 +68,7 @@ Alle sleutels staan in Vercel onder Settings → Environment Variables. Lokaal s
 | `ADMIN_PASSWORD` | Wachtwoord voor `/admin` | ingesteld |
 | `SESSION_SECRET` | Accounts (ondertekende sessiecookie) | ingesteld |
 | `MCP_TOKEN` | Toegang voor Claude tot `/api/mcp` | ingesteld |
+| `CRON_SECRET` | Beveiligt de dagelijkse opruimtaak (`/api/cleanup`) | ingesteld (productie) |
 | `MAIL_REPLY_TO`, `NOTIFY_EMAIL` | Antwoorden en meldingen | `dekenijbeestig@gmail.com` |
 | `ADMIN_EMAILS` | Accounts die ook in `/admin` mogen (komma's ertussen) | optioneel |
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | Online geven | **nog te doen** |
@@ -81,6 +82,8 @@ Alle sleutels staan in Vercel onder Settings → Environment Variables. Lokaal s
 - kan je niet inloggen op de online site; lokaal toont de site dan zelf een testlink
 
 `/admin` toont bovenaan welke koppelingen al werken.
+
+**Opruimen:** elke nacht om 4 uur roept Vercel Cron `/api/cleanup` aan. Die wist verlopen inloglinks en oude rate-limit-tellers, en vanaf 1 april 2027 ook alle inschrijvingen en shifts (behalve sponsors), zoals de privacypagina belooft. Giften blijven voor de boekhouding.
 
 ### Stripe
 
@@ -170,11 +173,11 @@ Claude heeft 20 tools: overzicht, giften, inschrijvingen, acties, kassa, moderat
 ```powershell
 npm install
 copy .env.example .env.local   # en vul minstens DATABASE_URL in
-bun run dev                    # http://localhost:3000 (of: bun dev.mjs 3210)
+bun run dev                    # http://localhost:3000 (andere poort: bun dev.mjs 4321)
 npm test
 ```
 
-`dev.mjs` doet lokaal wat Vercel doet: `public/` serveren met nette URL's en `/actie/<naam>`, en de functies in `api/` draaien. Na een wijziging in `api/` herstart je de server.
+`dev.mjs` doet lokaal wat Vercel doet: `public/` serveren met nette URL's, `/actie/<naam>` en de headers uit `vercel.json` (ook de CSP), en de functies in `api/` draaien. Na een wijziging in `api/` herstart je de server.
 
 ## Opbouw van de code
 
@@ -192,6 +195,7 @@ api/                  één bestand per endpoint (Vercel-functie)
   _lib/projects.js    acties
   _lib/mail.js        mails
   _lib/throttle.js    rate limiting
+  _lib/cleanup.js     dagelijkse opruimtaak (bewaartermijn)
 public/               de site (HTML, CSS, JS, beelden, lettertype)
 test/                 node --test
 ```

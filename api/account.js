@@ -52,7 +52,8 @@ export async function GET(req) {
   const user = await currentUser(req);
   // ?me=1: alleen wie er ingelogd is (voor het menu op elke pagina); niet ingelogd is geen fout.
   if (new URL(req.url).searchParams.has('me')) return json({ user });
-  if (!user) return json({ user: null, accountsEnabled: accountsEnabled() }, 401);
+  // Niet ingelogd is geen fout: de pagina toont dan het inlogformulier.
+  if (!user) return json({ user: null, accountsEnabled: accountsEnabled() });
   return json(await accountData(user));
 }
 

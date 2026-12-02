@@ -154,13 +154,13 @@ function render(data) {
 
 async function load() {
   try {
-    render(await getJson('/api/account'));
+    const data = await getJson('/api/account');
+    if (data.user) return render(data);
+    show('login-view');
+    if (data.accountsEnabled === false) $('#login-form .form-error').textContent = 'Inloggen kan nog niet.';
   } catch (err) {
-    if (err.status === 401) show('login-view');
-    else {
-      show('login-view');
-      $('#login-form .form-error').textContent = err.data?.accountsEnabled === false ? 'Inloggen kan nog niet.' : err.message;
-    }
+    show('login-view');
+    $('#login-form .form-error').textContent = err.message;
   }
 }
 
