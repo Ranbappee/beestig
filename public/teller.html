@@ -25,7 +25,7 @@
       display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr auto auto; gap: 2.5vh 4vw; padding: 5vh 5vw;
       transition: background 2s;
     }
-    .brand { grid-column: 1 / -1; font-weight: 900; font-stretch: 120%; text-transform: uppercase; font-size: 3.4vh; letter-spacing: 0.02em; }
+    .brand { grid-column: 1 / -1; margin: 0; font-weight: 900; font-stretch: 120%; text-transform: uppercase; font-size: 3.4vh; letter-spacing: 0.02em; }
     .brand span { background: var(--warm); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .main { align-self: center; }
     .label { font-size: 3vh; font-weight: 700; opacity: 0.8; margin: 0; text-transform: uppercase; letter-spacing: 0.12em; }
@@ -55,7 +55,7 @@
   </style>
 </head>
 <body>
-  <div class="brand">Een Beestig <span>Warme Winter</span> · elke euro blijft in Gent</div>
+  <h1 class="brand">Een Beestig <span>Warme Winter</span> · elke euro blijft in Gent</h1>
   <div class="main">
     <p class="label" id="label">Samen al ingezameld</p>
     <p class="total" id="total">€ 0</p>
