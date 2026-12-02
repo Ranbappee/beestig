@@ -37,7 +37,7 @@ export const TOOLS = [
   {
     name: 'get_overview',
     title: 'Overzicht',
-    description: 'Teller (totaal, online, kassa, percentage van € 15.000), inschrijvingen per soort, acties die op goedkeuring wachten, nieuwsbriefabonnees en welke koppelingen ingesteld zijn.',
+    description: 'Teller (totaal, online, kassa, percentage van € 15.000), inschrijvingen per soort, acties die op goedkeuring wachten, nieuwsbriefabonnees, wachtende mails (mailWaiting) en welke koppelingen ingesteld zijn.',
     inputSchema: schema(),
     annotations: READ,
     handler: () => op.overview(),
@@ -210,6 +210,14 @@ export const TOOLS = [
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true },
     handler: (a, ctx) =>
       a.confirm === true ? op.sendPostOp({ id: a.post_id, test: a.test === true }, ctx.site) : { error: 'Zet confirm op true na bevestiging door de gebruiker.' },
+  },
+  {
+    name: 'send_waiting_mails',
+    title: 'Wachtende mails versturen',
+    description: 'Verstuur de mails die in de wachtrij staan (bevestigingen, meldingen, nieuwsbriefbevestigingen die vertrokken toen Resend nog niet werkte). Max 25 per keer; geeft terug hoeveel er nog wachten.',
+    inputSchema: schema(),
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true },
+    handler: () => op.flushMails(),
   },
   {
     name: 'list_shifts',

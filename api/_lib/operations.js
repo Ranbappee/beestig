@@ -10,7 +10,7 @@ import {
 } from './content.js';
 import { listRegistrations, registrationCounts, setRegistrationStatus, STATUSES } from './forms.js';
 import { addCashEntry, deleteCashEntry, donationTotals, getStripe, setDonationHidden } from './gifts.js';
-import { mailConfigured, sendMail } from './mail.js';
+import { flushOutbox, mailConfigured, sendMail, waitingMails } from './mail.js';
 import { deletePost, parsePost, savePost, sendPost, subscriberCounts } from './newsletter.js';
 import { approveAction, createProject, getProject, parseProjectFields, updateProject } from './projects.js';
 import { deleteShift, parseShift, saveShift, setSignupStatus, SIGNUP_STATUSES } from './shifts.js';
@@ -39,12 +39,13 @@ export function config() {
 }
 
 export async function overview() {
-  const [totals, registrations, subscribers, users, pending] = await Promise.all([
+  const [totals, registrations, subscribers, users, pending, mailWaiting] = await Promise.all([
     donationTotals(),
     registrationCounts(),
     subscriberCounts(),
     countUsers(),
     listRegistrations({ kind: 'actie', status: 'nieuw' }),
+    waitingMails(),
   ]);
   return {
     ok: true,
@@ -53,8 +54,15 @@ export async function overview() {
     pendingActions: pending.map((r) => ({ id: r.id, title: r.data.title, by: r.name, email: r.email, description: r.data.description })),
     subscribers,
     users,
+    mailWaiting,
     config: config(),
   };
+}
+
+/** Wachtende mails versturen (bv. meteen nadat Resend ingesteld is). */
+export async function flushMails() {
+  if (!mailConfigured()) return fail('Mail is nog niet ingesteld (RESEND_API_KEY en MAIL_FROM). De mails blijven veilig wachten.');
+  return { ok: true, ...(await flushOutbox()) };
 }
 
 export async function addCash({ label, amountEur, amountCents, project = 'warme-pot' }) {
@@ -158,7 +166,7 @@ export async function setSignupStatusOp({ id, status }) {
 export async function testMail(site) {
   const to = process.env.NOTIFY_EMAIL;
   if (!mailConfigured() || !to) return fail('Mail is nog niet ingesteld (RESEND_API_KEY, MAIL_FROM en NOTIFY_EMAIL).');
-  const ok = await sendMail({ to, subject: '[Beestig] Testmail', text: `Als je dit leest, werken de mails van de site.\n\nBeheer: ${site}/admin` });
+  const ok = await sendMail({ to, subject: '[Beestig] Testmail', text: `Als je dit leest, werken de mails van de site.\n\nBeheer: ${site}/admin` }, { queue: false });
   return ok ? { ok: true, to } : fail('Versturen mislukt, kijk de logs na in Vercel.', 502);
 }
 

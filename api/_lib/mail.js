@@ -1,5 +1,6 @@
+import { query } from './db.js';
 import { describe, FORMS } from './forms.js';
-import { euro } from './util.js';
+import { euro, newId } from './util.js';
 
 /*
  * Mails via Resend (https://resend.com). Zonder RESEND_API_KEY en MAIL_FROM wordt er
@@ -48,20 +49,76 @@ function payload({ to, subject, text, replyTo, headers, footerHtml }) {
   };
 }
 
-export async function sendMail(message) {
-  if (!mailConfigured() || !message.to) return false;
+/** Eén mail naar Resend. Null als het lukte, anders de fout. id = Idempotency-Key (geen dubbele mails). */
+async function deliver(message, id) {
   try {
     const res = await fetch(`${RESEND}/emails`, {
       method: 'POST',
-      headers: { authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+      headers: {
+        authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+        'content-type': 'application/json',
+        ...(id ? { 'idempotency-key': id } : {}),
+      },
       body: JSON.stringify(payload(message)),
     });
-    if (!res.ok) console.error('[mail]', res.status, await res.text());
-    return res.ok;
+    if (res.ok) return null;
+    const error = `${res.status} ${(await res.text()).slice(0, 300)}`;
+    console.error('[mail]', error);
+    return error;
   } catch (error) {
     console.error('[mail]', error);
-    return false;
+    return String(error?.message ?? error).slice(0, 300);
   }
+}
+
+/**
+ * Verstuurt een mail. Lukt dat niet (Resend nog niet ingesteld of even weg), dan komt ze in de
+ * wachtrij en vertrekt ze later via flushOutbox (beheer, Claude of de nachtelijke cron), zodat
+ * geen bevestiging verloren gaat. queue: false voor mails die later geen zin meer hebben
+ * (inloglinks, testmails). Geeft true als de mail nu meteen vertrokken is.
+ */
+export async function sendMail(message, { queue = true } = {}) {
+  if (!message.to) return false;
+  const error = mailConfigured() ? await deliver(message) : 'Resend is nog niet ingesteld';
+  if (!error) return true;
+  if (queue) {
+    // Een mislukte wachtrij mag een gift of inschrijving nooit breken.
+    await query('insert into mail_outbox (id, message, last_error) values ($1, $2::jsonb, $3)', [newId(), JSON.stringify(message), error]).catch(
+      (e) => console.error('[mail outbox]', e),
+    );
+  }
+  return false;
+}
+
+const MAX_ATTEMPTS = 5;
+
+export async function waitingMails() {
+  const [row] = await query(`select count(*)::int as n from mail_outbox where sent_at is null and attempts < ${MAX_ATTEMPTS}`);
+  return row.n;
+}
+
+/**
+ * Verstuurt wachtende mails, oudste eerst. Na 5 mislukte pogingen geven we een mail op.
+ * ponytail: één voor één met een korte pauze (Resend: 2 per seconde), max 25 per keer; bij
+ * een grote achterstand druk je in /admin gewoon opnieuw.
+ */
+export async function flushOutbox(limit = 25) {
+  if (!mailConfigured()) return { sent: 0, waiting: await waitingMails() };
+  const rows = await query(
+    `select id, message from mail_outbox where sent_at is null and attempts < ${MAX_ATTEMPTS} order by created_at limit $1`,
+    [limit],
+  );
+  let sent = 0;
+  for (const [i, row] of rows.entries()) {
+    if (i) await new Promise((resolve) => setTimeout(resolve, 550));
+    const error = await deliver(row.message, row.id);
+    if (error) await query('update mail_outbox set attempts = attempts + 1, last_error = $2 where id = $1', [row.id, error]);
+    else {
+      sent += 1;
+      await query('update mail_outbox set sent_at = now(), last_error = null where id = $1', [row.id]);
+    }
+  }
+  return { sent, waiting: await waitingMails() };
 }
 
 /** Veel mails tegelijk (nieuwsbrief): per 100 via de batch-API. Geeft het aantal verstuurde terug. */

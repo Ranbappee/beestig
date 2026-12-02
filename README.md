@@ -79,7 +79,8 @@ Alle sleutels staan in Vercel onder Settings → Environment Variables. Lokaal s
 
 **Zolang er geen Resend-key is:**
 - werkt alles, behalve de mails
-- kan je niet inloggen op de online site; lokaal toont de site dan zelf een testlink
+- gaan er geen mails verloren: bevestigingen, meldingen aan het team en de bevestigingsmails van de nieuwsbrief wachten in de database (`mail_outbox`). Zodra Resend ingesteld is, vertrekken ze met de knop **Nu versturen** in `/admin`, via Claude (`send_waiting_mails`) of vanzelf om 4 uur 's nachts. Een mislukte mail wordt tot 5 keer opnieuw geprobeerd, zonder dubbels (Idempotency-Key).
+- kan je niet inloggen op de online site; lokaal toont de site dan zelf een testlink. Inloglinks en testmails wachten niet: die verlopen of zijn achteraf zinloos.
 
 `/admin` toont bovenaan welke koppelingen al werken.
 
@@ -147,7 +148,7 @@ Daarna kan je dingen vragen als:
 - "Voeg zondag om 14 uur een optreden toe."
 - "Schrijf een bericht dat de line-up bekend is."
 
-Claude heeft 20 tools: overzicht, giften, inschrijvingen, acties, kassa, moderatie, programma, berichten en nieuwsbrief, en shifts. Ze roepen dezelfde code aan als `/admin`. Een nieuwsbrief versturen kan alleen met `confirm: true`, nadat de gebruiker bevestigd heeft. Deel het token alleen met het team.
+Claude heeft 21 tools: overzicht, giften, inschrijvingen, acties, kassa, moderatie, programma, berichten en nieuwsbrief, wachtende mails, en shifts. Ze roepen dezelfde code aan als `/admin`. Een nieuwsbrief versturen kan alleen met `confirm: true`, nadat de gebruiker bevestigd heeft. Deel het token alleen met het team.
 
 ## Lancering: checklist
 
@@ -193,7 +194,7 @@ api/                  één bestand per endpoint (Vercel-functie)
   _lib/content.js     programma en partners
   _lib/shifts.js      vrijwilligersshifts
   _lib/projects.js    acties
-  _lib/mail.js        mails
+  _lib/mail.js        mails en de wachtrij voor mails
   _lib/throttle.js    rate limiting
   _lib/cleanup.js     dagelijkse opruimtaak (bewaartermijn)
 public/               de site (HTML, CSS, JS, beelden, lettertype)

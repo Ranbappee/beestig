@@ -35,6 +35,7 @@ export async function GET(req) {
     subscribers,
     subscriberCounts: overview.subscribers,
     users: overview.users,
+    mailWaiting: overview.mailWaiting,
     config: overview.config,
     mcpTools: TOOLS.map(({ name, title, description }) => ({ name, title, description })),
   });
@@ -59,6 +60,7 @@ const ACTIONS = {
   'shift-delete': op.deleteShiftOp,
   'signup-status': op.setSignupStatusOp,
   'test-mail': (_b, site) => op.testMail(site),
+  'flush-mail': () => op.flushMails(),
 };
 
 /** POST /api/admin { action, ... } */

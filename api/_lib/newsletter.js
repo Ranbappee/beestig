@@ -119,7 +119,7 @@ export async function sendPost(id, site, { testTo = null, again = false } = {}) 
   const [post] = await query('select id, title, body, sent_at from posts where id = $1', [id]);
   if (!post) return { error: 'Bericht niet gevonden.', status: 404 };
   if (testTo) {
-    const ok = await sendMail({ to: testTo, ...newsletterMail({ post, site, unsubscribeUrl: `${site}/nieuws` }) });
+    const ok = await sendMail({ to: testTo, ...newsletterMail({ post, site, unsubscribeUrl: `${site}/nieuws` }) }, { queue: false });
     return ok ? { sent: 1, test: true } : { error: 'Testmail niet verstuurd (mail ingesteld?).', status: 502 };
   }
   if (post.sent_at && !again) return { error: 'Dit bericht is al verstuurd.', status: 409 };

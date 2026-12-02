@@ -3,7 +3,12 @@
   "regions": ["fra1"],
   "cleanUrls": true,
   "rewrites": [{ "source": "/actie/:slug", "destination": "/api/actie?slug=:slug" }],
-  "functions": { "api/actie.js": { "includeFiles": "public/actie.html" } },
+  "functions": {
+    "api/actie.js": { "includeFiles": "public/actie.html" },
+    "api/admin.js": { "maxDuration": 60 },
+    "api/mcp.js": { "maxDuration": 60 },
+    "api/cleanup.js": { "maxDuration": 60 }
+  },
   "crons": [{ "path": "/api/cleanup", "schedule": "0 4 * * *" }],
   "headers": [
     {

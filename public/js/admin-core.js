@@ -76,7 +76,7 @@ export const refresh = () => refresher();
 export async function act(body, done = 'Bewaard') {
   try {
     const result = await api('POST', body);
-    toast(done);
+    toast(typeof done === 'function' ? done(result) : done);
     await refresh();
     return result;
   } catch (error) {

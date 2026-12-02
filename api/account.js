@@ -74,7 +74,7 @@ export async function POST(req) {
     if (!ok) return json({ error: 'Te veel inlogpogingen. Probeer het over een kwartier opnieuw.' }, 429);
     const token = await createLoginToken(email);
     const link = `${site}/account?token=${token}`;
-    const mailed = await sendMail({ to: email, ...loginLink({ link }) });
+    const mailed = await sendMail({ to: email, ...loginLink({ link }) }, { queue: false });
     if (mailed) return json({ ok: true });
     // Alleen lokaal (nooit op Vercel): toon de link, zodat je zonder mailserver kan testen.
     if (!process.env.VERCEL) return json({ ok: true, devLink: link });

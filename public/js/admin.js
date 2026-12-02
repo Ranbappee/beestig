@@ -84,6 +84,10 @@ function renderOverview() {
     [c.siteUrl, c.siteUrl ? `Domein: ${c.siteUrl}` : 'SITE_URL niet gezet'],
   ];
   $('#config').innerHTML = chips.map(([ok, label]) => `<span class="chip ${ok ? 'ok' : ''}">${esc(label)}</span>`).join('');
+  const waiting = d.mailWaiting ?? 0;
+  $('#mail-waiting').hidden = !waiting;
+  $('#mail-waiting span').textContent = `${waiting === 1 ? '1 mail wacht' : `${waiting} mails wachten`} om te vertrekken${c.mail ? '.' : ' tot Resend ingesteld is.'}`;
+  $('#flush-mail').hidden = !c.mail;
 
   const pending = d.registrations.filter((r) => r.kind === 'actie' && r.status === 'nieuw').length;
   const fresh = d.registrations.filter((r) => r.status === 'nieuw' && r.kind !== 'actie').length;
@@ -266,6 +270,10 @@ $('#test-mail').addEventListener('click', async () => {
   } catch (error) {
     toast(error.message);
   }
+});
+
+$('#flush-mail').addEventListener('click', async () => {
+  await act({ action: 'flush-mail' }, (result) => `${result.sent} verstuurd${result.waiting ? `, nog ${result.waiting} wachtend: druk nog eens` : ''}`);
 });
 
 $('#export-registrations').addEventListener('click', () => {

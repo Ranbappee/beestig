@@ -139,6 +139,17 @@ const SCHEMA = [
   // ---------- rate limiting ----------
   `create table if not exists throttle (key text primary key, count int not null, reset_at timestamptz not null)`,
 
+  // ---------- mails die wachten (Resend nog niet ingesteld of even onbereikbaar) ----------
+  `create table if not exists mail_outbox (
+     id text primary key,
+     message jsonb not null,
+     created_at timestamptz not null default now(),
+     attempts int not null default 0,
+     last_error text,
+     sent_at timestamptz
+   )`,
+  `create index if not exists mail_outbox_waiting on mail_outbox (created_at) where sent_at is null`,
+
   // ---------- startinhoud (wordt nooit overschreven) ----------
   `insert into projects (slug, name, description, sort) values
      ('warme-pot', 'De Warme Pot', 'De algemene pot. Wordt verdeeld over Gent Samen Solidair, Exit vzw, Reno vzw en Hospitality Hotel.', 0),
