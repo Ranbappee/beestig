@@ -1,5 +1,5 @@
 // Lokaal: `bun run dev` → http://localhost:3000 (of `bun dev.mjs 3210`). Doet wat Vercel doet:
-// public/ serveren (cleanUrls en de /actie/-rewrite), api/*.js als functies draaien, en de
+// public/ serveren (cleanUrls), /actie/<naam> naar api/actie.js, api/*.js als functies draaien, en de
 // headers uit vercel.json zetten (ook de Content-Security-Policy, zodat je problemen lokaal ziet).
 import config from './vercel.json' with { type: 'json' };
 
@@ -16,7 +16,6 @@ function withHeaders(pathname, response) {
 }
 
 async function staticFile(pathname) {
-  if (pathname.startsWith('/actie/')) pathname = '/actie.html';
   const candidates = pathname.endsWith('/') ? [`${pathname}index.html`] : [pathname, `${pathname}.html`];
   for (const candidate of candidates) {
     const file = Bun.file(`public${candidate}`);
@@ -29,12 +28,14 @@ Bun.serve({
   port,
   async fetch(req) {
     const { pathname } = new URL(req.url);
-    if (!pathname.startsWith('/api/')) return withHeaders(pathname, await staticFile(pathname));
-    const mod = await import(`./api/${pathname.slice(5)}.js`).catch(() => null);
+    // De rewrite uit vercel.json: /actie/<naam> → /api/actie?slug=<naam>.
+    const api = pathname.startsWith('/actie/') ? `/api/actie?slug=${pathname.slice(7)}` : pathname;
+    if (!api.startsWith('/api/')) return withHeaders(pathname, await staticFile(pathname));
+    const mod = await import(`./api/${api.slice(5).split('?')[0]}.js`).catch(() => null);
     const handler = mod?.[req.method];
     if (!handler) return new Response('Not found', { status: 404 });
     try {
-      return withHeaders(pathname, await handler(req));
+      return withHeaders(pathname, await handler(api === pathname ? req : new Request(new URL(api, req.url), req)));
     } catch (error) {
       console.error(error);
       return Response.json({ error: 'internal_error' }, { status: 500 });

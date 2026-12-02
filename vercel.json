@@ -2,7 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "regions": ["fra1"],
   "cleanUrls": true,
-  "rewrites": [{ "source": "/actie/:slug", "destination": "/actie" }],
+  "rewrites": [{ "source": "/actie/:slug", "destination": "/api/actie?slug=:slug" }],
+  "functions": { "api/actie.js": { "includeFiles": "public/actie.html" } },
   "crons": [{ "path": "/api/cleanup", "schedule": "0 4 * * *" }],
   "headers": [
     {
