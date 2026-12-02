@@ -1,0 +1,4 @@
+*.ics text eol=crlf
+*.woff2 binary
+*.webp binary
+*.png binary

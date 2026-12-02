@@ -1,0 +1,13 @@
+{
+  "name": "beestig",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun dev.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.1.0",
+    "stripe": "^22.4.0"
+  }
+}

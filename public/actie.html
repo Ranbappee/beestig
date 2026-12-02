@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Actie · Een Beestig Warme Winter</title>
+  <meta name="description" content="Steun deze actie van Een Beestig Warme Winter. Alles gaat naar Gentse jongeren zonder thuis.">
+  <meta property="og:title" content="Steun deze actie · Een Beestig Warme Winter">
+  <meta property="og:description" content="Alles gaat naar Gentse jongeren zonder thuis. Samen naar € 15.000.">
+  <meta property="og:image" content="/og.png">
+  <meta name="theme-color" content="#cfeefb">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="hero page-hero">
+    <div class="paint paint-a" aria-hidden="true"></div>
+    <div class="paint paint-b" aria-hidden="true"></div>
+    <nav class="nav wrap" aria-label="Hoofdmenu">
+      <a class="nav-brand" href="/">Beestig<span>Warme Winter</span></a>
+      <div class="nav-links">
+        <a href="/#programma">Programma</a>
+        <a href="/#goede-doel">Goede doel</a>
+        <a class="pill" href="#geef">Geef</a>
+      </div>
+    </nav>
+    <div class="wrap page">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Een actie voor Gentse jongeren zonder thuis</p>
+      <h1 id="action-name">Een warme actie</h1>
+      <p class="small" id="action-owner" hidden></p>
+      <p class="lede" id="action-description"></p>
+      <div class="card-glass action-meter">
+        <div class="meter-head"><strong id="action-total">€ 0</strong> <span id="action-count">opgehaald via deze actie</span></div>
+        <p class="small">Samen al <strong data-total>€ 0</strong> van <span data-goal>€ 15.000</span> voor alle acties samen.</p>
+        <div class="meter" role="progressbar" aria-label="Ingezameld voor Een Beestig Warme Winter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+      </div>
+      <div class="share-row">
+        <a class="btn btn-warm btn-big" href="#geef">Geef voor deze actie</a>
+        <button class="btn btn-line" type="button" id="share">Deel deze actie</button>
+        <a class="btn btn-line" id="whatsapp" target="_blank" rel="noopener">Via WhatsApp</a>
+      </div>
+      <p class="small" id="share-status" role="status"></p>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <div class="notice card" id="not-found" hidden>
+      <h2>Deze actie bestaat niet (meer)</h2>
+      <p>Misschien is ze afgelopen, of klopt de link niet helemaal. Je kan wel nog altijd geven aan de Warme Pot.</p>
+      <a class="btn btn-warm" href="/#doneer">Naar de Warme Pot</a>
+    </div>
+
+    <section class="section" id="geef" aria-labelledby="geef-titel">
+      <h2 id="geef-titel">Geef voor deze actie</h2>
+      <div class="donate-grid">
+        <form class="card donate" id="donate-form" novalidate>
+          <p class="donate-closed" hidden>Online doneren gaat binnenkort open.</p>
+          <fieldset>
+            <legend>Hoeveel geef je?</legend>
+            <div class="amounts">
+              <label><input type="radio" name="amount" value="500"><span>€ 5</span></label>
+              <label><input type="radio" name="amount" value="1000"><span>€ 10</span></label>
+              <label><input type="radio" name="amount" value="2500" checked><span>€ 25</span></label>
+              <label><input type="radio" name="amount" value="5000"><span>€ 50</span></label>
+              <label><input type="radio" name="amount" value="10000"><span>€ 100</span></label>
+            </div>
+            <label class="field">Of kies zelf een bedrag (€)
+              <input name="custom" inputmode="decimal" autocomplete="off" placeholder="bv. 15">
+            </label>
+          </fieldset>
+          <label class="field"><span class="label-text">Je naam <span class="optional">(laat leeg om anoniem te geven)</span></span>
+            <input name="name" maxlength="60" autocomplete="name">
+          </label>
+          <label class="field"><span class="label-text">Een warme boodschap <span class="optional">(mag leeg)</span></span>
+            <input name="message" maxlength="140">
+          </label>
+          <button class="btn btn-warm btn-big" type="submit">Doneer</button>
+          <p class="form-error" role="alert"></p>
+          <p class="small pay-note">Je betaalt veilig via Stripe met Bancontact, kaart, Apple Pay of Google Pay. Alles gaat naar Gent Samen Solidair, Exit vzw, Reno vzw en Hospitality Hotel.</p>
+        </form>
+        <div>
+          <h3 class="wall-title">Giften voor deze actie</h3>
+          <ul class="wall" id="wall"><li class="wall-empty">Nog geen giften. Wordt jij de eerste?</li></ul>
+          <div class="card start-own">
+            <h3>Zelf ook iets doen?</h3>
+            <p>Start je eigen actie met een eigen pagina en teller.</p>
+            <button class="btn btn-line" type="button" data-form="actie">Start je eigen actie</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="waarom-titel">
+      <h2 id="waarom-titel">Waarom?</h2>
+      <p class="intro">Bij de laatste telling in Gent hadden 2.490 mensen geen vaste, veilige plek om te wonen. Ongeveer 1 op de 6 van hen was tussen 16 en 25 jaar oud. Met Een Beestig Warme Winter zamelen de cafés van de Oude Beestenmarkt geld in voor vier Gentse organisaties die jongeren zonder thuis helpen. Van 18 tot en met 22 december staat er een verwarmde kerstserre op het plein. <a href="/">Lees er alles over</a>.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p class="footer-title">Een Beestig Warme Winter</p>
+      <p>Een project van Dekenij Beestig vzw · <a href="/">Naar de site</a> · <a href="/privacy">Privacy</a> · <a href="mailto:dekenijbeestig@gmail.com">dekenijbeestig@gmail.com</a></p>
+    </div>
+  </footer>
+
+  <dialog id="form-dialog" aria-labelledby="dialog-title">
+    <button class="dialog-close" type="button" data-close aria-label="Sluiten">×</button>
+    <div class="dialog-body"></div>
+  </dialog>
+
+  <script type="module" src="/js/actie.js"></script>
+</body>
+</html>

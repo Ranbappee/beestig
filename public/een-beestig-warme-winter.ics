@@ -1,0 +1,59 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Dekenij Beestig//Een Beestig Warme Winter//NL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Een Beestig Warme Winter
+BEGIN:VEVENT
+UID:beestig-2026-12-18@beestig
+DTSTAMP:20261202T000000Z
+DTSTART:20261218T150000Z
+DTEND:20261218T230000Z
+SUMMARY:Een Beestig Warme Winter: de wArmste Après-Ski
+LOCATION:Oude Beestenmarkt, 9000 Gent
+DESCRIPTION:Afterwork in de Beestig Wünderbar en verzoeknummertjes voor he
+ t goede doel. Muziek tot 24 uur. Gratis toegang.
+END:VEVENT
+BEGIN:VEVENT
+UID:beestig-2026-12-19@beestig
+DTSTAMP:20261202T000000Z
+DTSTART:20261219T100000Z
+DTEND:20261219T220000Z
+SUMMARY:Een Beestig Warme Winter: de wArmste Party
+LOCATION:Oude Beestenmarkt, 9000 Gent
+DESCRIPTION:11-14 uur kerstbrunch voor de buurt (op inschrijving). 16-23 uu
+ r Xmas Open Air met 't Kanon x Amigo, Charlatan, Bolis Pupul en Lucky Tree
+ . Gratis toegang.
+END:VEVENT
+BEGIN:VEVENT
+UID:beestig-2026-12-20@beestig
+DTSTAMP:20261202T000000Z
+DTSTART:20261220T100000Z
+DTEND:20261220T210000Z
+SUMMARY:Een Beestig Warme Winter: Buurtfeest
+LOCATION:Oude Beestenmarkt, 9000 Gent
+DESCRIPTION:Familiedag met kerstkoor, winterbazaar en makersmarkt, de Kerst
+ man, kinderanimatie, kinderdisco en 's avonds de wArmste bands. Gratis toe
+ gang.
+END:VEVENT
+BEGIN:VEVENT
+UID:beestig-2026-12-21@beestig
+DTSTAMP:20261202T000000Z
+DTSTART:20261221T110000Z
+DTEND:20261221T210000Z
+SUMMARY:Een Beestig Warme Winter: de wArmste Bingo
+LOCATION:Oude Beestenmarkt, 9000 Gent
+DESCRIPTION:12-18 uur warmste soepverdeling tegen vrije bijdrage. 19-22 uur
+  Xmas Bingo (op inschrijving). Gratis toegang.
+END:VEVENT
+BEGIN:VEVENT
+UID:beestig-2026-12-22@beestig
+DTSTAMP:20261202T000000Z
+DTSTART:20261222T110000Z
+DTEND:20261222T210000Z
+SUMMARY:Een Beestig Warme Winter: de wArmste Quiz
+LOCATION:Oude Beestenmarkt, 9000 Gent
+DESCRIPTION:Overdag makersmarkt en kunstveiling. 19-22 uur Quizmas: de Bees
+ tige Quiz (op inschrijving). Gratis toegang.
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teller · Een Beestig Warme Winter</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* Voor het LED-scherm in de serre: groot, donker, leesbaar van ver. Open fullscreen (F11). */
+    @font-face { font-family: 'Archivo'; src: url('/fonts/archivo.woff2') format('woff2-variations'); font-weight: 100 900; font-stretch: 62% 125%; }
+    :root { --warm: linear-gradient(100deg, #ffc83d 0%, #ff7a1a 30%, #e5337a 65%, #6c2bd9 100%); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      font-family: 'Archivo', system-ui, sans-serif; color: #fff; overflow: hidden; cursor: none;
+      background: radial-gradient(circle at 85% 10%, rgb(255 122 26 / 45%), transparent 40%),
+                  radial-gradient(circle at 10% 90%, rgb(108 43 217 / 45%), transparent 45%), #120d16;
+      display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr auto; gap: 3vh 4vw; padding: 5vh 5vw;
+    }
+    .brand { grid-column: 1 / -1; font-weight: 900; font-stretch: 120%; text-transform: uppercase; font-size: 3.4vh; letter-spacing: 0.02em; }
+    .brand span { background: var(--warm); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .main { align-self: center; }
+    .label { font-size: 3vh; font-weight: 700; opacity: 0.8; margin: 0; text-transform: uppercase; letter-spacing: 0.12em; }
+    .total { font-size: 19vh; line-height: 1; font-weight: 900; font-stretch: 115%; margin: 1vh 0 3vh; font-variant-numeric: tabular-nums; }
+    .meter { height: 4.5vh; border-radius: 99px; background: rgb(255 255 255 / 14%); overflow: hidden; }
+    .meter span { display: block; height: 100%; width: 2%; background: var(--warm); border-radius: inherit; transition: width 2s cubic-bezier(.2,.8,.2,1); }
+    .sub { font-size: 3.4vh; font-weight: 700; margin-top: 2vh; }
+    .qr { align-self: center; text-align: center; background: #fff; color: #17131a; border-radius: 3vh; padding: 3vh; width: 34vh; }
+    .qr svg { width: 100%; height: auto; display: block; }
+    .qr p { margin: 1.5vh 0 0; font-weight: 900; font-size: 2.6vh; text-transform: uppercase; line-height: 1.1; }
+    .ticker { grid-column: 1 / -1; font-size: 3.2vh; font-weight: 700; min-height: 4.5vh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ticker q { opacity: 0.85; font-style: italic; }
+    .fade { animation: fade 0.8s ease; }
+    @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body>
+  <div class="brand">Een Beestig <span>Warme Winter</span> · voor Gentse jongeren zonder thuis</div>
+  <div class="main">
+    <p class="label" id="label">Samen al ingezameld</p>
+    <p class="total" id="total">€ 0</p>
+    <div class="meter"><span id="bar"></span></div>
+    <p class="sub" id="sub">van € 15.000</p>
+  </div>
+  <div class="qr" id="qr-box">
+    <div id="qr"></div>
+    <p>Scan en doneer</p>
+  </div>
+  <div class="ticker" id="ticker" aria-live="polite"></div>
+
+  <script type="module">
+    import qrcode from '/vendor/qrcode.mjs';
+    import { euro, getJson } from '/js/common.js';
+
+    // ?voor=slug toont de teller van één actie, ?qr=0 verbergt de QR-code.
+    const params = new URLSearchParams(location.search);
+    const voor = params.get('voor');
+    const target = voor ? `${location.origin}/actie/${encodeURIComponent(voor)}` : `${location.origin}/#doneer`;
+
+    if (params.get('qr') === '0') document.getElementById('qr-box').remove();
+    else {
+      const qr = qrcode(0, 'M');
+      qr.addData(target);
+      qr.make();
+      document.getElementById('qr').innerHTML = qr.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
+    }
+
+    let gifts = [];
+    let index = 0;
+
+    async function refresh() {
+      try {
+        const data = await getJson(`/api/donations${voor ? `?voor=${encodeURIComponent(voor)}` : ''}`);
+        const project = voor ? data.projects.find((p) => p.slug === voor) : null;
+        const total = project ? project.totalCents : data.totalCents;
+        document.getElementById('label').textContent = project ? project.name : 'Samen al ingezameld';
+        document.getElementById('total').textContent = euro(total);
+        document.getElementById('bar').style.width = `${Math.max(2, Math.min(100, (data.totalCents / data.goalCents) * 100))}%`;
+        document.getElementById('sub').textContent = project
+          ? `${data.count} giften · samen ${euro(data.totalCents)} van ${euro(data.goalCents)}`
+          : `van ${euro(data.goalCents)} · ${data.count} online giften`;
+        gifts = data.recent.slice(0, 8);
+      } catch {
+        // Wifi even weg: laat het laatste getal staan.
+      }
+    }
+
+    function tick() {
+      const ticker = document.getElementById('ticker');
+      if (!gifts.length) { ticker.textContent = 'Scan de QR-code en geef warmte. Alles gaat naar Gentse jongeren zonder thuis.'; return; }
+      const gift = gifts[index++ % gifts.length];
+      ticker.replaceChildren(`♥ ${gift.name || 'Iemand'} gaf ${euro(gift.amountCents)}${gift.project ? ` voor ${gift.project}` : ''} `);
+      if (gift.message) { const q = document.createElement('q'); q.textContent = gift.message; ticker.append(q); }
+      ticker.classList.remove('fade'); void ticker.offsetWidth; ticker.classList.add('fade');
+    }
+
+    await refresh();
+    tick();
+    setInterval(refresh, 15000);
+    setInterval(tick, 6000);
+  </script>
+</body>
+</html>

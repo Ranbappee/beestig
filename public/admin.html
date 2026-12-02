@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Beheer · Een Beestig Warme Winter</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    body { background: #f6f1ec; font-size: 15px; }
+    .admin-top { background: var(--ink); color: #fff; padding: 14px 0; position: sticky; top: 0; z-index: 10; }
+    .admin-top .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; justify-content: space-between; }
+    .admin-top a { color: #fff; text-decoration: none; font-weight: 700; }
+    .admin-top nav { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+    .admin-wrap { width: min(100% - 32px, 1280px); margin: 24px auto 80px; display: grid; gap: 24px; }
+    .panel { background: #fff; border-radius: 16px; padding: 20px; box-shadow: var(--shadow); }
+    .panel h2 { font-size: 1.4rem; text-transform: none; font-stretch: 100%; margin-bottom: 0.6em; }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+    .tile { background: var(--paper); border-radius: 12px; padding: 14px; }
+    .tile strong { display: block; font-size: 1.6rem; font-weight: 900; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { border-radius: 99px; padding: 4px 12px; font-weight: 700; font-size: 0.85rem; background: #fde2e2; color: #8a1c1c; }
+    .chip.ok { background: #dcf3e5; color: #155d34; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); }
+    .table-scroll { overflow-x: auto; }
+    .row-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+    .row-form .field { margin: 0; min-width: 160px; flex: 1; }
+    .row-form .btn { min-height: 48px; }
+    .muted { color: var(--ink-2); font-size: 0.85rem; }
+    .details { white-space: pre-wrap; font-size: 0.85rem; color: var(--ink-2); max-width: 420px; }
+    td select, td input { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); }
+    td input[type=text] { width: 100%; min-width: 140px; }
+    .linkish { background: none; border: 0; color: var(--orange-dark); font: inherit; font-weight: 700; cursor: pointer; padding: 0; text-decoration: underline; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+    .toolbar select { font: inherit; padding: 8px 10px; border-radius: 10px; border: 2px solid var(--line); }
+    #qr-out svg { width: 220px; height: 220px; }
+    .login { max-width: 420px; margin: 12vh auto; }
+    .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 99px; font-weight: 700; z-index: 30; }
+  </style>
+</head>
+<body>
+  <form class="panel login" id="login" hidden>
+    <h1 style="font-size:1.8rem">Beheer</h1>
+    <p class="muted">Een Beestig Warme Winter. Log in met het beheerwachtwoord.</p>
+    <label class="field">Wachtwoord <input type="password" name="password" autocomplete="current-password" required></label>
+    <button class="btn btn-warm" type="submit">Inloggen</button>
+    <p class="form-error" id="login-error" role="alert"></p>
+  </form>
+
+  <div id="app" hidden>
+    <header class="admin-top">
+      <div class="wrap">
+        <strong>Beestig beheer</strong>
+        <nav>
+          <a href="#overzicht">Overzicht</a><a href="#kassa">Kassa</a><a href="#acties">Acties</a>
+          <a href="#inschrijvingen">Inschrijvingen</a><a href="#giften">Giften</a><a href="#qr">QR-codes</a>
+          <a href="/" target="_blank">Site</a><a href="/teller" target="_blank">Teller</a>
+          <button class="linkish" type="button" id="logout" style="color:#fff">Uitloggen</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="admin-wrap">
+      <section class="panel" id="overzicht">
+        <h2>Overzicht</h2>
+        <div class="tiles" id="tiles"></div>
+        <h3 style="margin-top:20px">Koppelingen</h3>
+        <div class="chips" id="config"></div>
+        <p class="muted" style="margin-top:10px"><button class="linkish" type="button" id="test-mail">Stuur een testmail</button> naar het meldingsadres.</p>
+      </section>
+
+      <section class="panel" id="kassa">
+        <h2>Kassa: geld van ter plekke</h2>
+        <p class="muted">5% van bar en food, het donatievarken, quiz, bingo, soep, cash van eigen acties... Telt mee op de teller, maar komt niet op de warme muur.</p>
+        <form class="row-form" id="kassa-form">
+          <label class="field">Omschrijving <input name="label" maxlength="80" required placeholder="bv. Bar 5% vrijdag"></label>
+          <label class="field">Bedrag (€) <input name="amount" inputmode="decimal" required placeholder="bv. 312,50"></label>
+          <label class="field">Voor <select name="project" id="kassa-project"></select></label>
+          <button class="btn btn-warm" type="submit">Toevoegen</button>
+        </form>
+        <div class="table-scroll"><table id="kassa-table"></table></div>
+      </section>
+
+      <section class="panel" id="acties">
+        <h2>Acties</h2>
+        <p class="muted">Wat actief is, verschijnt in het doneerformulier en heeft een eigen pagina op /actie/&lt;link&gt;.</p>
+        <h3>Ingestuurde acties</h3>
+        <div class="table-scroll"><table id="pending-table"></table></div>
+        <h3 style="margin-top:20px">Alle acties</h3>
+        <div class="table-scroll"><table id="projects-table"></table></div>
+        <h3 style="margin-top:20px">Nieuwe actie</h3>
+        <form class="row-form" id="project-form">
+          <label class="field">Naam <input name="name" maxlength="60" required></label>
+          <label class="field" style="flex:2">Uitleg <input name="description" maxlength="300"></label>
+          <label class="field" style="max-width:110px">Volgorde <input name="sort" type="number" value="100"></label>
+          <button class="btn btn-warm" type="submit">Aanmaken</button>
+        </form>
+      </section>
+
+      <section class="panel" id="inschrijvingen">
+        <h2>Inschrijvingen</h2>
+        <div class="toolbar">
+          <select id="kind-filter"></select>
+          <span class="muted" id="kind-summary"></span>
+          <button class="btn btn-line btn-small" type="button" id="export-registrations">Download CSV</button>
+        </div>
+        <div class="table-scroll"><table id="registrations-table"></table></div>
+      </section>
+
+      <section class="panel" id="giften">
+        <h2>Giften</h2>
+        <div class="toolbar"><button class="btn btn-line btn-small" type="button" id="export-donations">Download CSV</button></div>
+        <div class="table-scroll"><table id="donations-table"></table></div>
+      </section>
+
+      <section class="panel" id="qr">
+        <h2>QR-codes</h2>
+        <p class="muted">Voor affiches, flyers en de tafels in de serre. Download als SVG (scherp op elk formaat).</p>
+        <form class="row-form" id="qr-form">
+          <label class="field" style="flex:3">Link <input name="url" id="qr-url"></label>
+          <button class="btn btn-warm" type="submit">Maak QR-code</button>
+        </form>
+        <p class="muted" id="qr-shortcuts"></p>
+        <div id="qr-out"></div>
+        <p><a class="btn btn-line btn-small" id="qr-download" download="qr-beestig.svg" hidden>Download SVG</a></p>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

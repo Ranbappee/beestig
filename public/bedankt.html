@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bedankt! · Een Beestig Warme Winter</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#cfeefb">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="hero page-hero">
+    <div class="paint paint-a" aria-hidden="true"></div>
+    <div class="paint paint-b" aria-hidden="true"></div>
+    <div class="paint paint-c" aria-hidden="true"></div>
+    <nav class="nav wrap" aria-label="Hoofdmenu">
+      <a class="nav-brand" href="/">Beestig<span>Warme Winter</span></a>
+      <div class="nav-links"><a href="/#programma">Programma</a><a class="pill" href="/">Naar de site</a></div>
+    </nav>
+    <div class="wrap page">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> <span id="status-line">Even kijken of je gift binnen is…</span></p>
+      <h1>Bedankt, dat is <span class="big">beestig</span> warm!</h1>
+      <p class="lede" id="thanks-text">Je gift helpt Gentse jongeren zonder thuis op weg naar een eigen plek.</p>
+      <div class="card-glass">
+        <div class="meter-head"><strong data-total>€ 0</strong> <span>van <span data-goal>€ 15.000</span> samen ingezameld</span></div>
+        <div class="meter" role="progressbar" aria-label="Ingezameld" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+      </div>
+      <h2 class="share-title">Maak je vrienden ook warm</h2>
+      <div class="share-row">
+        <button class="btn btn-warm" type="button" id="share">Deel de actie</button>
+        <a class="btn btn-line" id="whatsapp" target="_blank" rel="noopener">Via WhatsApp</a>
+        <a class="btn btn-line" href="/#programma">Bekijk het programma</a>
+      </div>
+      <p class="small" id="share-status" role="status"></p>
+      <p class="small" id="mail-note" hidden>Je krijgt een bedankmail met wat er met je geld gebeurt, en een betaalbewijs van Stripe. Niets gekregen? Kijk even in je spam.</p>
+    </div>
+  </header>
+  <script type="module" src="/js/bedankt.js"></script>
+</body>
+</html>
