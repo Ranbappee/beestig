@@ -66,6 +66,15 @@ Welke mails er vertrekken:
 - **Bij een inschrijving:** een bevestiging aan de inschrijver en een melding aan `NOTIFY_EMAIL`.
 - **Als een eigen actie online komt:** een mail aan de indiener met de link naar de eigen pagina.
 
+## Lancering: checklist
+
+- [ ] Teksten nagekeken en goedgekeurd (programma, artiesten, goede doelen, FAQ).
+- [ ] Stripe live keys en webhook ingesteld; één echte testgift gedaan en teruggestort.
+- [ ] Resend ingesteld; testmail ontvangen.
+- [ ] Domein gekoppeld in Vercel en `SITE_URL` ingevuld.
+- [ ] De regel `X-Robots-Tag: noindex` uit `vercel.json` gehaald, zodat Google de site mag tonen (staat er nu zolang de inhoud niet goedgekeurd is).
+- [ ] QR-codes voor affiches gemaakt via `/admin` (met het definitieve domein).
+
 ## Beheer (`/admin`)
 
 - **Kassa:** bedragen van ter plekke ingeven of wissen.
