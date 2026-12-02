@@ -1,12 +1,13 @@
-import { getStripe, json, siteUrl } from './_lib/donation.js';
-import { processPaidSession } from './_lib/gifts.js';
+import { getStripe, processPaidSession, recordRefund } from './_lib/gifts.js';
+import { json, siteUrl } from './_lib/http.js';
 
 const PAID_EVENTS = new Set(['checkout.session.completed', 'checkout.session.async_payment_succeeded']);
 
 /**
- * POST /api/stripe-webhook: bewaart betaalde giften en stuurt de bedankmail.
- * Bancontact kan asynchroon bevestigen, daarom ook async_payment_succeeded.
- * Een fout geeft 500, dan probeert Stripe het later opnieuw (de verwerking is idempotent).
+ * POST /api/stripe-webhook
+ *  - betaalde sessies → gift bewaren, bedankmail (Bancontact kan asynchroon bevestigen)
+ *  - charge.refunded  → het terugbetaalde deel telt niet meer mee op de teller
+ * Een fout geeft 500, dan probeert Stripe het later opnieuw; alles is idempotent.
  */
 export async function POST(req) {
   const stripe = getStripe();
@@ -20,6 +21,12 @@ export async function POST(req) {
     return json({ error: 'invalid_signature' }, 400);
   }
 
-  if (PAID_EVENTS.has(event.type)) await processPaidSession(event.data.object, siteUrl(req));
+  if (PAID_EVENTS.has(event.type)) {
+    await processPaidSession(event.data.object, siteUrl(req));
+  } else if (event.type === 'charge.refunded') {
+    const charge = event.data.object;
+    const paymentIntent = typeof charge.payment_intent === 'string' ? charge.payment_intent : charge.payment_intent?.id;
+    await recordRefund(paymentIntent, charge.amount_refunded);
+  }
   return json({ received: true });
 }

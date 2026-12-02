@@ -8,36 +8,53 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    /* Voor het LED-scherm in de serre: groot, donker, leesbaar van ver. Open fullscreen (F11). */
+    /* Voor het LED-scherm in de serre: groot, donker, leesbaar van ver. Open fullscreen (F11).
+       --warmth (0–1) groeit mee met het totaal: hoe meer geld, hoe warmer het scherm. */
     @font-face { font-family: 'Archivo'; src: url('/fonts/archivo.woff2') format('woff2-variations'); font-weight: 100 900; font-stretch: 62% 125%; }
-    :root { --warm: linear-gradient(100deg, #ffc83d 0%, #ff7a1a 30%, #e5337a 65%, #6c2bd9 100%); }
+    :root { --warm: linear-gradient(100deg, #ffc83d 0%, #ff7a1a 30%, #e5337a 65%, #6c2bd9 100%); --warmth: 0; }
     * { box-sizing: border-box; }
     html, body { margin: 0; height: 100%; }
     body {
       font-family: 'Archivo', system-ui, sans-serif; color: #fff; overflow: hidden; cursor: none;
-      background: radial-gradient(circle at 85% 10%, rgb(255 122 26 / 45%), transparent 40%),
-                  radial-gradient(circle at 10% 90%, rgb(108 43 217 / 45%), transparent 45%), #120d16;
-      display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr auto; gap: 3vh 4vw; padding: 5vh 5vw;
+      background:
+        radial-gradient(circle at 85% 10%, rgb(255 122 26 / calc(25% + var(--warmth) * 45%)), transparent 45%),
+        radial-gradient(circle at 10% 90%, rgb(108 43 217 / calc(30% + var(--warmth) * 30%)), transparent 50%),
+        radial-gradient(circle at 50% 120%, rgb(229 51 122 / calc(var(--warmth) * 45%)), transparent 55%),
+        #120d16;
+      display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr auto auto; gap: 2.5vh 4vw; padding: 5vh 5vw;
+      transition: background 2s;
     }
     .brand { grid-column: 1 / -1; font-weight: 900; font-stretch: 120%; text-transform: uppercase; font-size: 3.4vh; letter-spacing: 0.02em; }
     .brand span { background: var(--warm); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .main { align-self: center; }
     .label { font-size: 3vh; font-weight: 700; opacity: 0.8; margin: 0; text-transform: uppercase; letter-spacing: 0.12em; }
     .total { font-size: 19vh; line-height: 1; font-weight: 900; font-stretch: 115%; margin: 1vh 0 3vh; font-variant-numeric: tabular-nums; }
-    .meter { height: 4.5vh; border-radius: 99px; background: rgb(255 255 255 / 14%); overflow: hidden; }
-    .meter span { display: block; height: 100%; width: 2%; background: var(--warm); border-radius: inherit; transition: width 2s cubic-bezier(.2,.8,.2,1); }
+    .total.pop { animation: pop 0.9s cubic-bezier(.16,1,.3,1); }
+    @keyframes pop { 30% { transform: scale(1.06); text-shadow: 0 0 6vh rgb(255 200 61 / 80%); } }
+    .meter { height: 4.5vh; border-radius: 99px; background: rgb(255 255 255 / 14%); overflow: hidden; position: relative; }
+    .meter span { position: relative; display: block; height: 100%; width: 2%; background: var(--warm); border-radius: inherit; transition: width 2s cubic-bezier(.2,.8,.2,1); overflow: hidden; }
+    .meter span::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgb(255 255 255 / 45%), transparent); animation: sweep 3.5s ease-in-out infinite; }
+    @keyframes sweep { 60%, 100% { transform: translateX(100%); } }
     .sub { font-size: 3.4vh; font-weight: 700; margin-top: 2vh; }
     .qr { align-self: center; text-align: center; background: #fff; color: #17131a; border-radius: 3vh; padding: 3vh; width: 34vh; }
     .qr svg { width: 100%; height: auto; display: block; }
     .qr p { margin: 1.5vh 0 0; font-weight: 900; font-size: 2.6vh; text-transform: uppercase; line-height: 1.1; }
+    .now { grid-column: 1 / -1; font-size: 2.8vh; font-weight: 800; color: #ffc83d; min-height: 3.5vh; }
+    .now:empty { display: none; }
     .ticker { grid-column: 1 / -1; font-size: 3.2vh; font-weight: 700; min-height: 4.5vh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ticker q { opacity: 0.85; font-style: italic; }
     .fade { animation: fade 0.8s ease; }
     @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .milestone { position: fixed; inset: 0; display: grid; place-items: center; z-index: 10; pointer-events: none; }
+    .milestone div { background: var(--warm); color: #fff; font-weight: 900; font-stretch: 120%; text-transform: uppercase; font-size: 9vh; line-height: 1; padding: 4vh 6vh; border-radius: 4vh; text-align: center; box-shadow: 0 4vh 12vh rgb(0 0 0 / 50%); animation: celebrate 6s cubic-bezier(.16,1,.3,1) both; }
+    .milestone small { display: block; font-size: 3.4vh; font-weight: 700; font-stretch: 100%; text-transform: none; margin-top: 1.5vh; }
+    @keyframes celebrate { 0% { opacity: 0; transform: scale(0.6) rotate(-4deg); } 12% { opacity: 1; transform: scale(1.04) rotate(1deg); } 20%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-4vh); } }
+    .spark-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
-  <div class="brand">Een Beestig <span>Warme Winter</span> · voor Gentse jongeren zonder thuis</div>
+  <div class="brand">Een Beestig <span>Warme Winter</span> · elke euro blijft in Gent</div>
   <div class="main">
     <p class="label" id="label">Samen al ingezameld</p>
     <p class="total" id="total">€ 0</p>
@@ -46,13 +63,15 @@
   </div>
   <div class="qr" id="qr-box">
     <div id="qr"></div>
-    <p>Scan en doneer</p>
+    <p>Scan en geef</p>
   </div>
-  <div class="ticker" id="ticker" aria-live="polite"></div>
+  <div class="now" id="now"></div>
+  <div class="ticker" id="ticker" aria-live="off"></div>
 
   <script type="module">
     import qrcode from '/vendor/qrcode.mjs';
-    import { euro, getJson } from '/js/common.js';
+    import { euro, getJson, nowPlaying } from '/js/common.js';
+    import { sparkBurst } from '/js/motion.js';
 
     // ?voor=slug toont de teller van één actie, ?qr=0 verbergt de QR-code.
     const params = new URLSearchParams(location.search);
@@ -69,37 +88,88 @@
 
     let gifts = [];
     let index = 0;
+    let lastTotal = null;
+    let program = null;
+
+    function celebrate(amount) {
+      const box = document.createElement('div');
+      box.className = 'milestone';
+      box.innerHTML = '<div></div>';
+      box.firstElementChild.textContent = `${euro(amount)}!`;
+      const small = document.createElement('small');
+      small.textContent = 'Bedankt, dat is beestig warm';
+      box.firstElementChild.append(small);
+      document.body.append(box);
+      sparkBurst({ count: 220, spread: 1.4 });
+      setTimeout(() => sparkBurst({ x: innerWidth * 0.2, y: innerHeight * 0.4, count: 120 }), 700);
+      setTimeout(() => sparkBurst({ x: innerWidth * 0.8, y: innerHeight * 0.4, count: 120 }), 1300);
+      setTimeout(() => box.remove(), 6200);
+    }
 
     async function refresh() {
       try {
         const data = await getJson(`/api/donations${voor ? `?voor=${encodeURIComponent(voor)}` : ''}`);
         const project = voor ? data.projects.find((p) => p.slug === voor) : null;
         const total = project ? project.totalCents : data.totalCents;
+        const totalNode = document.getElementById('total');
         document.getElementById('label').textContent = project ? project.name : 'Samen al ingezameld';
-        document.getElementById('total').textContent = euro(total);
+        totalNode.textContent = euro(total);
         document.getElementById('bar').style.width = `${Math.max(2, Math.min(100, (data.totalCents / data.goalCents) * 100))}%`;
         document.getElementById('sub').textContent = project
-          ? `${data.count} giften · samen ${euro(data.totalCents)} van ${euro(data.goalCents)}`
+          ? `${project.count} giften · samen ${euro(data.totalCents)} van ${euro(data.goalCents)}`
           : `van ${euro(data.goalCents)} · ${data.count} online giften`;
+        document.documentElement.style.setProperty('--warmth', Math.min(1, data.totalCents / data.goalCents).toFixed(3));
         gifts = data.recent.slice(0, 8);
+
+        if (lastTotal !== null && total > lastTotal) {
+          // Nieuwe gift: het getal springt even op en er vliegen vonken.
+          totalNode.classList.remove('pop');
+          void totalNode.offsetWidth;
+          totalNode.classList.add('pop');
+          sparkBurst({ x: innerWidth * 0.3, y: innerHeight * 0.45, count: 70, spread: 0.9 });
+          index = 0;
+          tick();
+          // Elke nieuwe duizend euro: feest op het grote scherm.
+          const before = Math.floor(lastTotal / 100000);
+          const after = Math.floor(total / 100000);
+          if (after > before) celebrate(after * 100000);
+        }
+        lastTotal = total;
       } catch {
         // Wifi even weg: laat het laatste getal staan.
       }
+    }
+
+    async function refreshProgram() {
+      try {
+        program = (await getJson('/api/content?type=program')).program;
+      } catch {}
+      showNow();
+    }
+
+    function showNow() {
+      const node = document.getElementById('now');
+      if (!program) return;
+      const { now, next } = nowPlaying(program);
+      node.textContent = now.length ? `Nu: ${now.map((i) => i.title).join(' · ')}${next ? `   ·   straks ${next.starts}: ${next.title}` : ''}` : next ? `Straks ${next.starts}: ${next.title}` : '';
     }
 
     function tick() {
       const ticker = document.getElementById('ticker');
       if (!gifts.length) { ticker.textContent = 'Scan de QR-code en geef warmte. Alles gaat naar Gentse jongeren zonder thuis.'; return; }
       const gift = gifts[index++ % gifts.length];
-      ticker.replaceChildren(`♥ ${gift.name || 'Iemand'} gaf ${euro(gift.amountCents)}${gift.project ? ` voor ${gift.project}` : ''} `);
+      ticker.replaceChildren(`♥ ${gift.name || 'Iemand'} gaf ${gift.amountCents == null ? 'een warme gift' : euro(gift.amountCents)}${gift.project ? ` voor ${gift.project}` : ''} `);
       if (gift.message) { const q = document.createElement('q'); q.textContent = gift.message; ticker.append(q); }
       ticker.classList.remove('fade'); void ticker.offsetWidth; ticker.classList.add('fade');
     }
 
     await refresh();
+    await refreshProgram();
     tick();
     setInterval(refresh, 15000);
     setInterval(tick, 6000);
+    setInterval(showNow, 60000);
+    setInterval(refreshProgram, 10 * 60000);
   </script>
 </body>
 </html>

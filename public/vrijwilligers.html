@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vrijwilligers · Een Beestig Warme Winter</title>
+  <meta name="description" content="Help mee in de kerstserre op de Oude Beestenmarkt: kies een shift aan de bar, bij de soep, het onthaal of de opbouw.">
+  <meta property="og:title" content="Word vrijwilliger · Een Beestig Warme Winter">
+  <meta property="og:image" content="/og.png">
+  <meta name="theme-color" content="#cfeefb">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="subpage">
+  <header class="page-head">
+    <nav class="nav wrap" aria-label="Hoofdmenu">
+      <a class="nav-brand" href="/">Beestig<span>Warme Winter</span></a>
+      <div class="nav-links">
+        <a href="/#programma">Programma</a>
+        <a href="/nieuws">Nieuws</a>
+        <a href="/account" data-account-link>Inloggen</a>
+        <a class="pill" href="/#doneer">Geef</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap page" id="main">
+    <p class="kicker">Vrijwilligers</p>
+    <h1>Elke hand <span class="big">warmt</span> mee</h1>
+    <p class="lede">Een paar uur achter de bar, soep scheppen, mensen onthalen bij het donatievarken, of mee opbouwen en afbreken. Kies een shift die past. Je krijgt meteen een bevestiging per mail.</p>
+
+    <ul class="volunteer-perks">
+      <li><strong>Samen</strong> met de mensen van de cafés en de buurt</li>
+      <li><strong>Flexibel</strong> je kiest zelf welke shift(s) je doet</li>
+      <li><strong>Zinvol</strong> alles wat je mee mogelijk maakt, gaat naar jongeren zonder thuis</li>
+    </ul>
+
+    <div id="shifts" class="shift-days">
+      <p class="muted">De shifts laden…</p>
+    </div>
+
+    <div class="card cta-card">
+      <h2 class="h3">Geen passende shift?</h2>
+      <p>Laat weten wanneer je kan en wat je graag doet. We zoeken samen een plekje.</p>
+      <button class="btn btn-line" type="button" data-form="vrijwilliger">Ik help graag mee</button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap"><p>Een Beestig Warme Winter · <a href="/">Naar de site</a> · <a href="/privacy">Privacy</a></p></div>
+  </footer>
+
+  <dialog id="shift-dialog" aria-labelledby="shift-title">
+    <button class="dialog-close" type="button" data-close aria-label="Sluiten">×</button>
+    <div class="dialog-body">
+      <h2 id="shift-title">Shift</h2>
+      <p class="dialog-intro" id="shift-when"></p>
+      <form id="shift-form" novalidate>
+        <input type="hidden" name="shiftId">
+        <label class="field"><span class="label-text">Je naam</span><input name="name" autocomplete="name" maxlength="80" required></label>
+        <label class="field"><span class="label-text">E-mailadres</span><input type="email" name="email" autocomplete="email" required></label>
+        <label class="field"><span class="label-text">Gsm-nummer <span class="optional">(handig tijdens de vijf dagen)</span></span><input name="phone" autocomplete="tel" maxlength="30"></label>
+        <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn btn-warm" type="submit">Schrijf me in</button>
+        <p class="form-error" role="alert"></p>
+      </form>
+      <div id="shift-done" hidden>
+        <p><strong>Top, je staat ingeschreven!</strong> <span id="shift-mail"></span></p>
+        <button class="btn btn-line" type="button" data-close>Sluiten</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="form-dialog" aria-labelledby="dialog-title">
+    <button class="dialog-close" type="button" data-close aria-label="Sluiten">×</button>
+    <div class="dialog-body"></div>
+  </dialog>
+
+  <script type="module" src="/js/vrijwilligers.js"></script>
+</body>
+</html>

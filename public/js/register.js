@@ -21,7 +21,7 @@ function fieldNode(key, field) {
   const hint = field.hint ? el('span', { class: 'hint' }, field.hint) : null;
 
   if (field.checkbox) {
-    return el('label', { class: 'check' }, el('input', { type: 'checkbox', name: key, id }), ' ', field.label, hint);
+    return el('label', { class: 'check' }, el('input', { type: 'checkbox', name: key, id, required: field.required }), ' ', el('span', {}, field.label), hint);
   }
   if (field.multi) {
     return el(

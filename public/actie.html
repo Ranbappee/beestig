@@ -12,8 +12,9 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
+<body class="subpage">
   <header class="hero page-hero">
     <div class="paint paint-a" aria-hidden="true"></div>
     <div class="paint paint-b" aria-hidden="true"></div>
@@ -21,24 +22,28 @@
       <a class="nav-brand" href="/">Beestig<span>Warme Winter</span></a>
       <div class="nav-links">
         <a href="/#programma">Programma</a>
-        <a href="/#goede-doel">Goede doel</a>
+        <a href="/#acties">Alle acties</a>
+        <a href="/account" data-account-link>Inloggen</a>
         <a class="pill" href="#geef">Geef</a>
       </div>
     </nav>
     <div class="wrap page">
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Een actie voor Gentse jongeren zonder thuis</p>
-      <h1 id="action-name">Een warme actie</h1>
-      <p class="small" id="action-owner" hidden></p>
-      <p class="lede" id="action-description"></p>
-      <div class="card-glass action-meter">
+      <p class="eyebrow intro-in" style="--i:0"><span class="dot" aria-hidden="true"></span> Een actie voor Gentse jongeren zonder thuis</p>
+      <h1 class="intro-in" style="--i:1" id="action-name">Een warme actie</h1>
+      <p class="small intro-in" style="--i:2" id="action-owner" hidden></p>
+      <div class="lede intro-in" style="--i:2" id="action-description"></div>
+      <div class="card-glass action-meter intro-in" style="--i:3">
         <div class="meter-head"><strong id="action-total">€ 0</strong> <span id="action-count">opgehaald via deze actie</span></div>
+        <div class="meter" id="action-goal-meter" hidden><span></span></div>
+        <p class="small" id="action-goal-text" hidden></p>
         <p class="small">Samen al <strong data-total>€ 0</strong> van <span data-goal>€ 15.000</span> voor alle acties samen.</p>
-        <div class="meter" role="progressbar" aria-label="Ingezameld voor Een Beestig Warme Winter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
       </div>
-      <div class="share-row">
+      <div class="share-row intro-in" style="--i:4">
         <a class="btn btn-warm btn-big" href="#geef">Geef voor deze actie</a>
-        <button class="btn btn-line" type="button" id="share">Deel deze actie</button>
-        <a class="btn btn-line" id="whatsapp" target="_blank" rel="noopener">Via WhatsApp</a>
+        <a class="btn btn-line" id="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-line" id="facebook" target="_blank" rel="noopener">Facebook</a>
+        <a class="btn btn-line" id="mail">E-mail</a>
+        <button class="btn btn-line" type="button" id="share">Link kopiëren</button>
       </div>
       <p class="small" id="share-status" role="status"></p>
     </div>
@@ -52,20 +57,19 @@
     </div>
 
     <section class="section" id="geef" aria-labelledby="geef-titel">
-      <h2 id="geef-titel">Geef voor deze actie</h2>
+      <h2 id="geef-titel" data-reveal>Geef voor deze actie</h2>
       <div class="donate-grid">
-        <form class="card donate" id="donate-form" novalidate>
-          <p class="donate-closed" hidden>Online doneren gaat binnenkort open.</p>
+        <form class="card donate" id="donate-form" novalidate data-reveal>
+          <p class="donate-closed" hidden>Online geven gaat binnenkort open.</p>
           <fieldset>
             <legend>Hoeveel geef je?</legend>
             <div class="amounts">
-              <label><input type="radio" name="amount" value="500"><span>€ 5</span></label>
               <label><input type="radio" name="amount" value="1000"><span>€ 10</span></label>
               <label><input type="radio" name="amount" value="2500" checked><span>€ 25</span></label>
               <label><input type="radio" name="amount" value="5000"><span>€ 50</span></label>
               <label><input type="radio" name="amount" value="10000"><span>€ 100</span></label>
             </div>
-            <label class="field">Of kies zelf een bedrag (€)
+            <label class="field"><span class="label-text">Of kies zelf een bedrag (€, vanaf € 2)</span>
               <input name="custom" inputmode="decimal" autocomplete="off" placeholder="bv. 15">
             </label>
           </fieldset>
@@ -75,14 +79,23 @@
           <label class="field"><span class="label-text">Een warme boodschap <span class="optional">(mag leeg)</span></span>
             <input name="message" maxlength="140">
           </label>
-          <button class="btn btn-warm btn-big" type="submit">Doneer</button>
+          <div class="options">
+            <label class="check"><input type="checkbox" name="hideAmount"> <span>Toon mijn bedrag niet</span></label>
+            <label class="check"><input type="checkbox" name="newsletter"> <span>Hou me op de hoogte via de nieuwsbrief</span></label>
+          </div>
+          <button class="btn btn-warm btn-big" type="submit">Geef<span data-submit-amount></span></button>
           <p class="form-error" role="alert"></p>
-          <p class="small pay-note">Je betaalt veilig via Stripe met Bancontact, kaart, Apple Pay of Google Pay. Alles gaat naar Gent Samen Solidair, Exit vzw, Reno vzw en Hospitality Hotel.</p>
+          <p class="small pay-note"><svg class="lock" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7zm2 0h4V5a2 2 0 0 0-4 0z"/></svg> Veilig betalen via Stripe met Bancontact, kaart, Apple Pay of Google Pay. Alles gaat naar Gent Samen Solidair, Exit vzw, Reno vzw en Hospitality Hotel.</p>
+          <p class="small">Voor giften aan deze actie krijg je geen fiscaal attest.</p>
         </form>
         <div>
-          <h3 class="wall-title">Giften voor deze actie</h3>
+          <h3 class="wall-title" data-reveal>Giften voor deze actie</h3>
           <ul class="wall" id="wall"><li class="wall-empty">Nog geen giften. Wordt jij de eerste?</li></ul>
-          <div class="card start-own">
+          <div class="card start-own" data-reveal>
+            <h3>Organiseer je deze actie?</h3>
+            <p>Breng de opbrengst binnen vóór 31 december: geef ze hier online (met je naam, bv. "Opbrengst taartenverkoop"), of breng cash binnen in de serre, dan tellen wij het mee. Je pagina aanpassen kan via <a href="/account">je account</a>.</p>
+          </div>
+          <div class="card start-own" data-reveal>
             <h3>Zelf ook iets doen?</h3>
             <p>Start je eigen actie met een eigen pagina en teller.</p>
             <button class="btn btn-line" type="button" data-form="actie">Start je eigen actie</button>
@@ -91,13 +104,14 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="waarom-titel">
+    <section class="section" aria-labelledby="waarom-titel" data-reveal>
       <h2 id="waarom-titel">Waarom?</h2>
-      <p class="intro">Bij de laatste telling in Gent hadden 2.490 mensen geen vaste, veilige plek om te wonen. Ongeveer 1 op de 6 van hen was tussen 16 en 25 jaar oud. Met Een Beestig Warme Winter zamelen de cafés van de Oude Beestenmarkt geld in voor vier Gentse organisaties die jongeren zonder thuis helpen. Van 18 tot en met 22 december staat er een verwarmde kerstserre op het plein. <a href="/">Lees er alles over</a>.</p>
+      <p class="intro">Bij de laatste telling in Gent hadden 2.490 mensen geen vaste, veilige plek om te wonen. Ongeveer 1 op de 6 van hen was tussen 16 en 25 jaar oud. Met Een Beestig Warme Winter zamelen de cafés van de Oude Beestenmarkt geld in voor vier Gentse organisaties die jongeren zonder thuis helpen. Elke euro blijft in Gent. Van 18 tot en met 22 december staat er een verwarmde kerstserre op het plein. <a href="/">Lees er alles over</a>.</p>
     </section>
   </main>
 
   <footer class="footer">
+    <div class="footer-glow" aria-hidden="true"></div>
     <div class="wrap">
       <p class="footer-title">Een Beestig Warme Winter</p>
       <p>Een project van Dekenij Beestig vzw · <a href="/">Naar de site</a> · <a href="/privacy">Privacy</a> · <a href="mailto:dekenijbeestig@gmail.com">dekenijbeestig@gmail.com</a></p>

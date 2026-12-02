@@ -1,5 +1,5 @@
-import { euro } from './donation.js';
-import { FORMS, describe } from './forms.js';
+import { describe, FORMS } from './forms.js';
+import { euro } from './util.js';
 
 /*
  * Mails via Resend (https://resend.com). Zonder RESEND_API_KEY en MAIL_FROM wordt er
@@ -10,14 +10,15 @@ import { FORMS, describe } from './forms.js';
 const SIGNATURE = 'Warme groeten,\nCafé Copain, BarBroos, CLAW, Café Guido en de Dekenij Beestig';
 const FOOTER = 'Een Beestig Warme Winter · Oude Beestenmarkt, Gent · vr 18 t.e.m. di 22 december 2026';
 const CAUSES = 'Gent Samen Solidair, Exit vzw, Reno vzw en Hospitality Hotel';
+const RESEND = 'https://api.resend.com';
 
 export const mailConfigured = () => Boolean(process.env.RESEND_API_KEY && process.env.MAIL_FROM);
 
-const escapeHtml = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 /** Platte tekst → eenvoudige, warme HTML-mail. Links worden klikbaar. */
-export function toHtml(text) {
-  const body = text
+export function toHtml(text, { footerHtml = '' } = {}) {
+  const body = String(text)
     .split(/\n{2,}/)
     .map((block) => {
       const html = escapeHtml(block)
@@ -31,24 +32,29 @@ export function toHtml(text) {
 <div style="height:10px;border-radius:10px;background:linear-gradient(90deg,#6cc6ee,#ff7a1a,#e5337a,#6c2bd9)"></div>
 <h1 style="font-family:'Arial Black',Arial,sans-serif;font-size:26px;line-height:1.05;margin:20px 0 18px;text-transform:uppercase">Een Beestig Warme Winter</h1>
 <div style="font-size:16px;line-height:1.55">${body}</div>
-<p style="font-size:12px;color:#6b5f66;border-top:1px solid #f0dccb;padding-top:12px;margin-top:24px">${escapeHtml(FOOTER)}</p>
+<p style="font-size:12px;color:#6b5f66;border-top:1px solid #f0dccb;padding-top:12px;margin-top:24px">${escapeHtml(FOOTER)}${footerHtml}</p>
 </div></body></html>`;
 }
 
-export async function sendMail({ to, subject, text, replyTo }) {
-  if (!mailConfigured() || !to) return false;
+function payload({ to, subject, text, replyTo, headers, footerHtml }) {
+  return {
+    from: process.env.MAIL_FROM,
+    to: [to],
+    subject,
+    text: `${text}\n\n--\n${FOOTER}`,
+    html: toHtml(text, { footerHtml }),
+    reply_to: replyTo || process.env.MAIL_REPLY_TO || undefined,
+    headers,
+  };
+}
+
+export async function sendMail(message) {
+  if (!mailConfigured() || !message.to) return false;
   try {
-    const res = await fetch('https://api.resend.com/emails', {
+    const res = await fetch(`${RESEND}/emails`, {
       method: 'POST',
       headers: { authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'content-type': 'application/json' },
-      body: JSON.stringify({
-        from: process.env.MAIL_FROM,
-        to: [to],
-        subject,
-        text: `${text}\n\n--\n${FOOTER}`,
-        html: toHtml(text),
-        reply_to: replyTo || process.env.MAIL_REPLY_TO || undefined,
-      }),
+      body: JSON.stringify(payload(message)),
     });
     if (!res.ok) console.error('[mail]', res.status, await res.text());
     return res.ok;
@@ -56,6 +62,27 @@ export async function sendMail({ to, subject, text, replyTo }) {
     console.error('[mail]', error);
     return false;
   }
+}
+
+/** Veel mails tegelijk (nieuwsbrief): per 100 via de batch-API. Geeft het aantal verstuurde terug. */
+export async function sendBatch(messages) {
+  if (!mailConfigured()) return 0;
+  let sent = 0;
+  for (let i = 0; i < messages.length; i += 100) {
+    const chunk = messages.slice(i, i + 100).map(payload);
+    try {
+      const res = await fetch(`${RESEND}/emails/batch`, {
+        method: 'POST',
+        headers: { authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+        body: JSON.stringify(chunk),
+      });
+      if (res.ok) sent += chunk.length;
+      else console.error('[mail batch]', res.status, await res.text());
+    } catch (error) {
+      console.error('[mail batch]', error);
+    }
+  }
+  return sent;
 }
 
 /* ---------- de mails zelf ---------- */
@@ -123,6 +150,8 @@ ${site}/actie/${slug}
 
 Deel die link met je vrienden, familie, collega's of in je WhatsApp-groepen. Alles wat via jouw pagina binnenkomt, telt mee voor de € 15.000 voor Gentse jongeren zonder thuis. Je krijgt een mailtje bij elke gift.
 
+Je pagina aanpassen (uitleg, doelbedrag)? Log in met dit e-mailadres op ${site}/account
+
 Haal je ook cash op? Breng het binnen in de kerstserre op de Oude Beestenmarkt (18 t.e.m. 22 december), dan tellen wij het mee voor jouw actie.
 
 ${SIGNATURE}`,
@@ -139,6 +168,68 @@ ${donorName || 'Iemand'} gaf net ${euro(amountCents)} voor je actie "${projectNa
 Bekijk je teller: ${site}/actie/${slug}
 
 Bedankt dat je mee warmte deelt!
+
+${SIGNATURE}`,
+  };
+}
+
+export function loginLink({ link }) {
+  return {
+    subject: 'Je inloglink voor Een Beestig Warme Winter',
+    text: `Hallo!
+
+Klik op deze link om in te loggen. Hij werkt één keer en is 20 minuten geldig:
+${link}
+
+Vroeg je dit niet aan? Dan mag je deze mail gewoon negeren.
+
+${SIGNATURE}`,
+  };
+}
+
+export function subscribeConfirm({ link }) {
+  return {
+    subject: 'Bevestig je inschrijving op de nieuwsbrief',
+    text: `Hallo!
+
+Nog één klik en je krijgt het nieuws van Een Beestig Warme Winter: het programma, de line-up, hoeveel we samen ophalen en waar het geld naartoe gaat.
+
+Bevestig hier: ${link}
+
+Vroeg je dit niet aan? Dan hoef je niets te doen: zonder bevestiging sturen we je niets.
+
+${SIGNATURE}`,
+  };
+}
+
+export function newsletterMail({ post, site, unsubscribeUrl }) {
+  return {
+    subject: post.title,
+    text: `${post.title}
+
+${post.body}
+
+Meer op ${site}
+
+${SIGNATURE}
+
+Geen nieuws meer van ons? Schrijf je uit: ${unsubscribeUrl}`,
+  };
+}
+
+export function shiftConfirmation({ name, shift, site }) {
+  const day = new Date(`${shift.day}T12:00:00+01:00`).toLocaleDateString('nl-BE', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Brussels' });
+  return {
+    subject: `Je shift: ${shift.role} op ${day}`,
+    text: `Dag ${name},
+
+Super dat je meehelpt! Je staat ingeschreven voor:
+
+${shift.role}
+${day}, van ${shift.starts} tot ${shift.ends}
+Kerstserre op de Oude Beestenmarkt, Gent
+
+Meld je bij aankomst aan de bar. Kan je toch niet? Annuleer via ${site}/account of antwoord op deze mail, dan zoeken we iemand anders.
 
 ${SIGNATURE}`,
   };

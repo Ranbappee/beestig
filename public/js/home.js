@@ -1,4 +1,20 @@
-import { $, $$, euro, getJson, markDonationsClosed, renderCounter, renderWall, todayInGent, wireDonateForm } from './common.js';
+import {
+  $,
+  $$,
+  el,
+  euro,
+  getJson,
+  initAccountNav,
+  markDonationsClosed,
+  nowPlaying,
+  postJson,
+  renderCounter,
+  renderProgram,
+  renderWall,
+  todayInGent,
+  wireDonateForm,
+} from './common.js';
+import { giftTicker, heroParticles, reveal, sparkBurst, thermometer } from './motion.js';
 import { wireRegistrations } from './register.js';
 
 const params = new URLSearchParams(location.search);
@@ -6,6 +22,7 @@ const form = $('#donate-form');
 const select = $('#project');
 let projects = [];
 let firstLoad = true;
+let lastTotal = null;
 
 /* ---------- teller, acties en warme muur ---------- */
 
@@ -22,38 +39,48 @@ function selectProject(slug) {
 }
 
 function renderActions() {
-  const list = $('#actions');
-  list.replaceChildren(
-    ...projects.map((p) => {
-      const li = document.createElement('li');
-      li.className = 'action';
-      const title = document.createElement('h3');
-      const link = document.createElement('a');
-      link.href = p.slug === 'warme-pot' ? '#doneer' : `/actie/${encodeURIComponent(p.slug)}`;
-      link.textContent = p.name;
-      title.append(link);
-      const text = document.createElement('p');
-      text.textContent = p.description;
-      const total = document.createElement('p');
-      total.className = 'action-total';
-      total.textContent = `${euro(p.totalCents)} · ${p.count === 1 ? '1 gift' : `${p.count} giften`}`;
-      if (p.ownerName) {
-        const by = document.createElement('p');
-        by.className = 'small';
-        by.textContent = `Een actie van ${p.ownerName}`;
-        li.append(title, by, text, total);
-      } else {
-        li.append(title, text, total);
-      }
-      const give = document.createElement('a');
-      give.className = 'btn btn-line btn-small';
-      give.href = '#doneer';
-      give.dataset.project = p.slug;
-      give.textContent = 'Geef hiervoor';
-      li.append(give);
-      return li;
+  $('#actions').replaceChildren(
+    ...projects.map((p, i) => {
+      const href = p.slug === 'warme-pot' ? '#doneer' : `/actie/${encodeURIComponent(p.slug)}`;
+      const pct = p.goalCents ? Math.min(100, (p.totalCents / p.goalCents) * 100) : null;
+      return el(
+        'li',
+        { class: 'action', 'data-reveal': '', style: `--i:${i % 4}` },
+        el('h3', {}, el('a', { href }, p.name)),
+        p.ownerName ? el('p', { class: 'small' }, `Een actie van ${p.ownerName}`) : null,
+        el('p', {}, p.description),
+        el('p', { class: 'action-total' }, euro(p.totalCents), p.goalCents ? el('span', { class: 'muted' }, ` van ${euro(p.goalCents)}`) : null, el('span', { class: 'muted' }, ` · ${p.count === 1 ? '1 gift' : `${p.count} giften`}`)),
+        pct !== null ? el('div', { class: 'meter meter-small', style: `--fill:${pct}%` }, el('span')) : null,
+        el('a', { class: 'btn btn-line btn-small', href: '#doneer', dataset: { project: p.slug } }, 'Geef hiervoor'),
+      );
     }),
   );
+  reveal();
+}
+
+function renderMilestones(total) {
+  $$('.milestones li').forEach((li) => {
+    const reached = total >= Number(li.dataset.at);
+    // Alleen een nieuwe mijlpaal wordt aangekondigd (schermlezers krijgen geen melding per tik).
+    if (reached && !li.classList.contains('is-reached') && lastTotal !== null) {
+      $('#milestone-live').textContent = `Mijlpaal bereikt: ${li.textContent}!`;
+      sparkBurst({ count: 120 });
+    }
+    li.classList.toggle('is-reached', reached);
+  });
+}
+
+/** Sociale bewijskracht in het formulier zelf: wat er al is, wat er nog moet, wie het laatst gaf. */
+function renderProof(data) {
+  const proof = $('#donate-proof');
+  const left = data.goalCents - data.totalCents;
+  const last = data.recent[0];
+  const parts = [
+    left > 0 ? `Al ${euro(data.totalCents)} binnen, nog ${euro(left)} te gaan` : `Doel bereikt! Elke extra euro maakt het nog warmer`,
+    last ? `laatste gift: ${last.name || 'iemand'}${last.amountCents == null ? '' : `, ${euro(last.amountCents)}`}` : null,
+  ].filter(Boolean);
+  proof.textContent = parts.join(' · ');
+  proof.hidden = data.totalCents === 0 && !last;
 }
 
 async function loadSummary() {
@@ -61,14 +88,22 @@ async function loadSummary() {
     const data = await getJson('/api/donations');
     projects = data.projects;
     renderCounter(data);
+    renderMilestones(data.totalCents);
+    renderProof(data);
     renderWall($('#wall'), data.recent);
+    giftTicker($('#ticker'), data.recent);
+    // De warmte volgt het geld: hoe dichter bij € 15.000, hoe warmer de kleuren.
+    document.documentElement.style.setProperty('--warmth', Math.min(1, data.totalCents / data.goalCents).toFixed(3));
     const current = select.value;
     select.replaceChildren(...projects.map((p) => new Option(p.name, p.slug)));
     // ?voor=slug kiest bij de eerste keer de actie; daarna blijft de keuze van de bezoeker staan.
     selectProject(firstLoad && params.get('voor') ? params.get('voor') : current);
-    firstLoad = false;
     renderActions();
     if (!data.donationsOpen) markDonationsClosed(form);
+    // Er kwam net een gift bij terwijl de pagina openstond: even vonken.
+    if (lastTotal !== null && data.totalCents > lastTotal) sparkBurst({ x: innerWidth - 120, y: innerHeight - 60, count: 50, spread: 0.7 });
+    lastTotal = data.totalCents;
+    firstLoad = false;
   } catch {
     // Geen verbinding met de teller: de pagina blijft gewoon bruikbaar.
   }
@@ -82,63 +117,171 @@ document.addEventListener('click', (event) => {
   if (link) selectProject(link.dataset.project);
 });
 
-wireDonateForm(form);
-wireRegistrations();
-loadSummary();
-setInterval(() => document.visibilityState === 'visible' && loadSummary(), 30_000);
+/* ---------- programma uit de database, en wat er nu bezig is ---------- */
 
-if (params.has('bedankt')) $('#bedankt').hidden = false;
+let programDays = null;
+
+function updateNowBar() {
+  if (!programDays) return;
+  const { now, next } = nowPlaying(programDays);
+  const bar = $('#now-bar');
+  if (!now.length && !next) {
+    bar.hidden = true;
+    return;
+  }
+  const text = now.length
+    ? `Nu in de serre: ${now.map((i) => i.title).join(' · ')}${next ? ` · straks: ${next.title} (${next.starts})` : ''}`
+    : `Vandaag: ${next.title} om ${next.starts}`;
+  $('#now-text').textContent = text;
+  bar.hidden = false;
+}
+
+async function loadContent() {
+  try {
+    const { program, posts, partners } = await getJson('/api/content?type=program,posts,partners');
+    if (program.length) {
+      programDays = program;
+      renderProgram($('#days'), program);
+      updateNowBar();
+      setInterval(updateNowBar, 60_000);
+    }
+    renderNews(posts);
+    renderPartners(partners);
+    reveal();
+  } catch {
+    // De statische versie in de HTML blijft staan.
+  }
+}
+
+function renderNews(posts) {
+  if (!posts.length) return;
+  $('#nieuws').hidden = false;
+  const date = (iso) => new Date(iso).toLocaleDateString('nl-BE', { day: 'numeric', month: 'long', timeZone: 'Europe/Brussels' });
+  $('#news').replaceChildren(
+    ...posts.slice(0, 3).map((post, i) =>
+      el(
+        'li',
+        { class: 'news-card', 'data-reveal': '', style: `--i:${i}` },
+        el('p', { class: 'kicker' }, date(post.publishedAt ?? post.createdAt)),
+        el('h3', {}, el('a', { href: `/nieuws#${post.id}` }, post.title)),
+        el('p', {}, post.body.length > 180 ? `${post.body.slice(0, 180).trim()}…` : post.body),
+      ),
+    ),
+  );
+}
+
+const TIER_NAMES = { diamond: 'Presenting partner', goud: 'Goud', zilver: 'Zilver', brons: 'Brons', partner: 'Partners' };
+
+function renderPartners(partners) {
+  if (!partners.length) return;
+  const tiers = [...new Set(partners.map((p) => p.tier))];
+  $('#partners').replaceChildren(
+    ...tiers.map((tier) =>
+      el(
+        'div',
+        { class: `partner-tier tier-${tier}` },
+        el('p', { class: 'kicker' }, TIER_NAMES[tier] ?? tier),
+        el(
+          'ul',
+          { class: 'partner-logos' },
+          ...partners
+            .filter((p) => p.tier === tier)
+            .map((p) => {
+              const content = p.logoUrl ? el('img', { src: p.logoUrl, alt: p.name, loading: 'lazy' }) : el('span', { class: 'partner-name' }, p.name);
+              return el('li', {}, p.url ? el('a', { href: p.url, target: '_blank', rel: 'noopener' }, content) : content);
+            }),
+        ),
+      ),
+    ),
+    el('p', { class: 'small' }, 'Ook jouw logo hier? ', el('a', { href: '#', dataset: { form: 'sponsor' } }, 'Word sponsor'), '.'),
+  );
+}
+
+/* ---------- nieuwsbrief ---------- */
+
+$('#nb-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const nb = event.target;
+  $('.form-error', nb).textContent = '';
+  $('.form-ok', nb).textContent = '';
+  try {
+    const result = await postJson('/api/newsletter', { email: nb.email.value, website: nb.website.value, source: 'home' });
+    $('.form-ok', nb).textContent =
+      result.status === 'confirmed' ? 'Je was al ingeschreven. Tot in je mailbox!' : result.mailed ? 'Check je mailbox en bevestig je inschrijving.' : 'Bedankt! We hebben je inschrijving genoteerd.';
+    nb.reset();
+  } catch (err) {
+    $('.form-error', nb).textContent = err.message;
+  }
+});
 
 /* ---------- aftellen en "vandaag" ---------- */
 
 const today = todayInGent();
-const start = '2026-12-18';
-const end = '2026-12-22';
 const countdown = $('#countdown');
-if (today < start) {
-  const days = Math.round((Date.parse(start) - Date.parse(today)) / 86_400_000);
+if (today < '2026-12-18') {
+  const days = Math.round((Date.parse('2026-12-18') - Date.parse(today)) / 86_400_000);
   countdown.textContent = days === 1 ? 'Morgen is het zover! Vr 18 t.e.m. di 22 december' : `Nog ${days} dagen · vr 18 t.e.m. di 22 december`;
-} else if (today <= end) {
+} else if (today <= '2026-12-22') {
   countdown.textContent = 'Nu open op de Oude Beestenmarkt!';
 } else {
   countdown.textContent = 'Bedankt voor de warme winter! De teller loopt nog even door.';
 }
-const todayCard = $(`.day[data-date="${today}"], .day-zero[data-date="${today}"]`);
-if (todayCard) {
-  todayCard.classList.add('is-today');
-  const badge = document.createElement('span');
-  badge.className = 'badge';
-  badge.textContent = 'Vandaag';
-  todayCard.prepend(badge);
-}
+const zero = $(`.day-zero[data-date="${today}"]`);
+if (zero) zero.classList.add('is-today');
+$(`[data-chip="${today}"]`)?.classList.add('is-today');
+
+/* ---------- lint met giften: pauzeerbaar (WCAG 2.2.2) ---------- */
+
+$('.ticker-toggle').addEventListener('click', (event) => {
+  const button = event.currentTarget;
+  const paused = button.getAttribute('aria-pressed') !== 'true';
+  button.setAttribute('aria-pressed', String(paused));
+  button.setAttribute('aria-label', paused ? 'Laat het lint met giften weer lopen' : 'Pauzeer het lint met giften');
+  button.firstElementChild.textContent = paused ? '▶' : '❚❚';
+  $('#ticker').classList.toggle('is-paused', paused);
+});
 
 /* ---------- grondplan: zone en uitleg lichten samen op ---------- */
 
 function highlight(zone) {
-  $$('.zone, .legend > div').forEach((el) => el.classList.toggle('is-active', zone !== null && el.dataset.zone === zone));
+  $$('.zone, .legend > div').forEach((node) => node.classList.toggle('is-active', zone !== null && node.dataset.zone === zone));
 }
-$$('.zone').forEach((el) => {
-  const zone = el.dataset.zone;
-  el.addEventListener('mouseenter', () => highlight(zone));
-  el.addEventListener('focus', () => highlight(zone));
-  el.addEventListener('click', () => {
+$$('.zone').forEach((node) => {
+  const zone = node.dataset.zone;
+  node.addEventListener('mouseenter', () => highlight(zone));
+  node.addEventListener('focus', () => highlight(zone));
+  node.addEventListener('click', () => {
     highlight(zone);
     $(`.legend > div[data-zone="${zone}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   });
 });
-$$('.legend > div').forEach((el) => {
-  el.addEventListener('mouseenter', () => highlight(el.dataset.zone));
-  el.addEventListener('click', () => highlight(el.dataset.zone));
+$$('.legend > div').forEach((node) => {
+  node.addEventListener('mouseenter', () => highlight(node.dataset.zone));
+  node.addEventListener('click', () => highlight(node.dataset.zone));
 });
 $('.plan')?.addEventListener('mouseleave', () => highlight(null));
 
 /* ---------- zwevende doneerknop: na de hero, niet bij het formulier ---------- */
 
 const floating = $('#float-donate');
-const seen = { hero: true, donate: false };
+const seen = new Map([[$('#top'), true]]);
 const observer = new IntersectionObserver((entries) => {
-  for (const entry of entries) seen[entry.target.id === 'top' ? 'hero' : 'donate'] = entry.isIntersecting;
-  floating.hidden = seen.hero || seen.donate;
+  for (const entry of entries) seen.set(entry.target, entry.isIntersecting);
+  // Niet tonen bij de hero, het geefformulier of de footer: daar staat al een knop.
+  floating.hidden = [...seen.values()].some(Boolean);
 });
-observer.observe($('#top'));
-observer.observe($('#doneer'));
+for (const target of [$('#top'), $('#doneer'), $('.footer')]) observer.observe(target);
+
+/* ---------- start ---------- */
+
+if (params.has('bedankt')) $('#bedankt').hidden = false;
+document.documentElement.classList.add('js');
+wireDonateForm(form);
+wireRegistrations();
+initAccountNav();
+heroParticles($('#hero-canvas'));
+thermometer($('#thermo'));
+reveal();
+loadSummary();
+loadContent();
+setInterval(() => document.visibilityState === 'visible' && loadSummary(), 30_000);

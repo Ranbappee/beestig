@@ -1,5 +1,5 @@
-import { summary } from './_lib/db.js';
-import { GOAL_CENTS, getStripe, json } from './_lib/donation.js';
+import { GOAL_CENTS, getStripe, summary } from './_lib/gifts.js';
+import { json } from './_lib/http.js';
 import { mailConfigured } from './_lib/mail.js';
 
 /** GET /api/donations[?voor=slug] → teller, totalen per actie en de warme muur. */

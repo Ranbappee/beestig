@@ -1,106 +1,197 @@
 # Een Beestig Warme Winter
 
-Site van de kerstserre op de Oude Beestenmarkt in Gent (vr 18 t.e.m. di 22 december 2026), met online doneren voor Gentse jongeren zonder thuis.
+De site van de kerstserre op de Oude Beestenmarkt in Gent (vr 18 t.e.m. di 22 december 2026). Er wordt online gegeven voor Gentse jongeren zonder thuis, en er zijn accounts, een nieuwsbrief, een programma dat je zelf beheert, vrijwilligersshifts, en beheer via Claude (MCP).
 
-Een statische site (`public/`) met een paar functies (`api/`) op Vercel, een Neon-database en Stripe voor de giften. Geen framework en geen build-stap: wat in `public/` staat, is de site.
+## Technisch
 
-## Wat zit erin
+- **Site:** statisch in `public/`, zonder framework en zonder build-stap.
+- **Functies:** in `api/`, op Vercel.
+- **Database:** Neon (Postgres). De tabellen maken en migreren zichzelf.
+- **Betalingen:** Stripe Checkout.
+- **Mails:** Resend.
+
+## Pagina's
 
 | Pagina | Wat |
 |---|---|
-| `/` | Alles: uitleg, programma, grondplan, eten en drinken, goede doel, doneren, acties, inschrijven, buren, praktisch, sponsors, FAQ, EN/FR |
-| `/actie/<naam>` | Eigen pagina per actie, met teller, deelknoppen en giften voor die actie |
+| `/` | Alles over het event: uitleg, programma (uit de database), grondplan, eten en drinken, goede doel, geven, acties, inschrijven, nieuws, buren, praktisch, sponsors, FAQ, EN/FR |
+| `/actie/<naam>` | Pagina per actie, met eigen teller, doel en deelknoppen |
 | `/bedankt` | Na het betalen: kijkt de betaling na, telt ze meteen mee, deelknoppen |
-| `/teller` | Voor het LED-scherm in de serre: groot totaal, QR-code, laatste giften. `?voor=<actie>` voor één actie, `?qr=0` zonder QR |
-| `/admin` | Beheer (wachtwoord): kassa, acties, inschrijvingen, giften, CSV, QR-codes, testmail |
+| `/nieuws` | Berichten en inschrijven op de nieuwsbrief |
+| `/vrijwilligers` | Vrijwilligers kiezen een shift; volle shifts zijn dicht |
+| `/account` | Inloggen met een link (geen wachtwoord) |
+| `/teller` | Voor het LED-scherm in de serre |
+| `/admin` | Beheer |
 | `/privacy` | Privacyverklaring |
-| `/een-beestig-warme-winter.ics` | Alle vijf de dagen in je agenda |
 
-## Zo werkt doneren
+**Wat je in je account kan:**
+- je giften, inschrijvingen en shifts zien
+- je eigen actie bewerken
+- de nieuwsbrief aan- of uitzetten
+- je gegevens downloaden of je account wissen
 
-1. De bezoeker kiest een bedrag en een actie (`De Warme Pot` of een andere) en gaat naar **Stripe Checkout** (Bancontact, kaart, Apple Pay, Google Pay).
-2. Na betalen komt hij op `/bedankt`. Die pagina vraagt Stripe of de betaling rond is en telt de gift meteen mee.
-3. De **webhook** (`/api/stripe-webhook`) doet hetzelfde. Wie eerst komt, telt. Een gift wordt nooit dubbel geteld en er gaat maar één bedankmail uit.
-4. De gift komt in Neon. De teller, de warme muur en het LED-scherm tonen hem binnen ongeveer 10 seconden.
+**Wat er op het LED-scherm (`/teller`) staat:**
+- het totaal, een QR-code, de laatste giften en wat er nu bezig is
+- een feestje bij elke € 1.000
+- `?voor=<actie>` toont één actie, `?qr=0` laat de QR-code weg
 
-Geld van ter plekke (5% van bar en food, het donatievarken, quiz, bingo, soep, cash van eigen acties) geef je in via **/admin → Kassa**. Dat telt mee op de teller, maar komt niet op de warme muur.
+## Beweging en ontwerp
+
+Het concept is "van koud naar warm". Alles valt terug op een rustige versie bij `prefers-reduced-motion`, en alles pauzeert buiten beeld.
+
+- **Hero:** sneeuw valt en smelt, warme vonken stijgen op, en de titel "ontdooit" via de breedte-as van Archivo.
+- **Thermometer:** aan de rechterkant van het scherm, gaat van −4° naar 22° naarmate je verder scrolt.
+- **De warmte volgt het geld:** hoe dichter bij € 15.000, hoe warmer de kleuren (`--warmth`).
+- **Binnenkomen bij het scrollen:** elementen schuiven in beeld, de teller telt op, het grondplan tekent zichzelf.
+- **Lint met de laatste giften:** het heeft een pauzeknop (WCAG 2.2.2).
+- **Vonkenregen:** na een gift en bij mijlpalen.
+- **Tussen pagina's:** vloeiende overgangen met view transitions.
+
+## Zo werkt geven
+
+1. De bezoeker kiest een bedrag (€ 10 / **€ 25** / € 50 / € 100, of een eigen bedrag vanaf € 2) en kiest waarvoor: de Warme Pot of een actie. Daarna opent **Stripe Checkout**.
+2. Na het betalen vraagt `/bedankt` aan Stripe of de betaling rond is en telt de gift meteen mee.
+3. De **webhook** doet hetzelfde. Wie eerst komt, telt. Een gift telt nooit dubbel en er gaat maar één bedankmail uit.
+4. Een **terugbetaling** (`charge.refunded`) gaat automatisch van de teller af.
+
+Wie geeft, kan anoniem blijven, het bedrag verbergen en zich inschrijven op de nieuwsbrief. Links in een naam of boodschap worden geweigerd, tegen spam op de muur. Een ongepaste boodschap verberg je met één klik in `/admin`.
+
+Geld van ter plekke geef je in via **/admin → Kassa**: 5% van de bar en de foodstanden, het donatievarken, quiz, bingo, soep en cash van eigen acties.
 
 ## Instellen
 
-Alle sleutels staan in Vercel → Settings → Environment Variables (lokaal in `.env.local`, zie `.env.example`).
+Alle sleutels staan in Vercel onder Settings → Environment Variables. Lokaal staan ze in `.env.local`; zie `.env.example`.
 
 | Variabele | Waarvoor | Status |
 |---|---|---|
-| `DATABASE_URL` | Neon (pooled connection string). De tabellen maken zichzelf aan. | ingesteld |
+| `DATABASE_URL` | Neon | ingesteld |
 | `ADMIN_PASSWORD` | Wachtwoord voor `/admin` | ingesteld |
-| `STRIPE_SECRET_KEY` | Stripe → Developers → API keys. Eerst `sk_test_...`, bij de lancering `sk_live_...` | **nog te doen** |
-| `STRIPE_WEBHOOK_SECRET` | Zie hieronder | **nog te doen** |
-| `RESEND_API_KEY` | Resend → API keys, voor bevestigings- en bedankmails | **nog te doen** |
-| `MAIL_FROM` | Bv. `Een Beestig Warme Winter <hallo@jouwdomein.be>`. Het domein moet geverifieerd zijn in Resend | **nog te doen** |
-| `MAIL_REPLY_TO` | Waar antwoorden op mails heen gaan | `dekenijbeestig@gmail.com` |
-| `NOTIFY_EMAIL` | Krijgt een melding bij elke inschrijving | `dekenijbeestig@gmail.com` |
-| `SITE_URL` | Het definitieve domein, bv. `https://beestig.gent` (voor links in mails) | **zodra er een domein is** |
+| `SESSION_SECRET` | Accounts (ondertekende sessiecookie) | ingesteld |
+| `MCP_TOKEN` | Toegang voor Claude tot `/api/mcp` | ingesteld |
+| `MAIL_REPLY_TO`, `NOTIFY_EMAIL` | Antwoorden en meldingen | `dekenijbeestig@gmail.com` |
+| `ADMIN_EMAILS` | Accounts die ook in `/admin` mogen (komma's ertussen) | optioneel |
+| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | Online geven | **nog te doen** |
+| `RESEND_API_KEY`, `MAIL_FROM` | Alle mails: bedankt, bevestigingen, inloglinks, nieuwsbrief | **nog te doen** |
+| `SITE_URL` | Het definitieve domein, voor links in mails | **zodra er een domein is** |
 
-Zonder Stripe-key toont de site "online doneren gaat binnenkort open". Zonder Resend werkt alles, alleen zonder mails. In `/admin` zie je bovenaan welke koppelingen al werken.
+**Zolang er geen Stripe-key is:** de site toont "online geven gaat binnenkort open".
+
+**Zolang er geen Resend-key is:**
+- werkt alles, behalve de mails
+- kan je niet inloggen op de online site; lokaal toont de site dan zelf een testlink
+
+`/admin` toont bovenaan welke koppelingen al werken.
 
 ### Stripe
 
-1. Maak (of gebruik) het Stripe-account van de organisator, **Dekenij Beestig vzw**.
-2. Zet onder Settings → Payment methods **Bancontact** aan (en eventueel Apple Pay en Google Pay).
-3. Kopieer de secret key naar `STRIPE_SECRET_KEY`.
-4. Developers → Webhooks → Add endpoint: `https://<domein>/api/stripe-webhook`, met de events
-   `checkout.session.completed` en `checkout.session.async_payment_succeeded`.
-   Kopieer de signing secret (`whsec_...`) naar `STRIPE_WEBHOOK_SECRET`.
-5. Doe een testgift met testkaart `4242 4242 4242 4242`, kijk na of hij op de teller en in `/admin` verschijnt, en wis hem daarna in Neon.
+1. Gebruik het Stripe-account van de organisator, **Dekenij Beestig vzw**.
+2. Zet **Bancontact** aan (Settings → Payment methods), en eventueel Apple Pay en Google Pay.
+3. Vul `STRIPE_SECRET_KEY` in.
+4. Ga naar Developers → Webhooks en maak een endpoint aan: `https://<domein>/api/stripe-webhook`. Kies de events `checkout.session.completed`, `checkout.session.async_payment_succeeded` en `charge.refunded`. Zet de signing secret in `STRIPE_WEBHOOK_SECRET`.
+5. Doe een testgift met kaart `4242 4242 4242 4242`. Kijk na of ze op de teller en in `/admin` staat, en wis ze daarna in Neon.
 6. Wissel naar de live keys.
 
-### Resend (mails)
+### Resend
 
-1. Voeg het domein toe in Resend en zet de DNS-records die Resend geeft.
+1. Voeg het domein toe in Resend en zet de DNS-records.
 2. Vul `RESEND_API_KEY` en `MAIL_FROM` in.
-3. In `/admin` → "Stuur een testmail".
+3. Klik in `/admin` op "Stuur een testmail".
 
-Welke mails er vertrekken:
-- **Na een gift:** een bedankmail aan de gever, met wat er met het geld gebeurt.
-- **Bij een gift voor een eigen actie:** een melding aan de organisator van die actie.
-- **Bij een inschrijving:** een bevestiging aan de inschrijver en een melding aan `NOTIFY_EMAIL`.
-- **Als een eigen actie online komt:** een mail aan de indiener met de link naar de eigen pagina.
-
-## Lancering: checklist
-
-- [ ] Teksten nagekeken en goedgekeurd (programma, artiesten, goede doelen, FAQ).
-- [ ] Stripe live keys en webhook ingesteld; één echte testgift gedaan en teruggestort.
-- [ ] Resend ingesteld; testmail ontvangen.
-- [ ] Domein gekoppeld in Vercel en `SITE_URL` ingevuld.
-- [ ] De regel `X-Robots-Tag: noindex` uit `vercel.json` gehaald, zodat Google de site mag tonen (staat er nu zolang de inhoud niet goedgekeurd is).
-- [ ] QR-codes voor affiches gemaakt via `/admin` (met het definitieve domein).
+**Welke mails er vertrekken:**
+- **Bedankt:** na een gift.
+- **Melding aan de organisator:** bij een gift voor een eigen actie.
+- **Bevestiging en melding aan het team:** bij een inschrijving of shift.
+- **Inloglink:** als iemand wil inloggen.
+- **Nieuwsbrief:** eerst een bevestigingsmail (dubbele opt-in). Elke nieuwsbrief heeft een uitschrijflink en één-klik-uitschrijven (RFC 8058).
+- **Actie online:** als een eigen actie goedgekeurd is, krijgt de indiener een mail met de link naar de eigen pagina.
 
 ## Beheer (`/admin`)
 
-- **Kassa:** bedragen van ter plekke ingeven of wissen.
+Inloggen kan met `ADMIN_PASSWORD`, of met een account waarvan het adres in `ADMIN_EMAILS` staat.
+
+- **Overzicht:** de teller, inschrijvingen per soort, accounts, abonnees en welke koppelingen werken.
+- **Kassa en giften:**
+  - geld van ter plekke ingeven
+  - online giften bekijken
+  - een boodschap verbergen
+  - een CSV downloaden
 - **Acties:**
-  - ingestuurde acties nakijken en met één klik online zetten (de indiener krijgt een mail);
-  - acties aanpassen, sluiten of zelf aanmaken.
-- **Inschrijvingen:** per soort (brunch, quiz, bingo, makersmarkt, vrijwilligers, acties, sponsors, berichten), met het aantal personen, een status (nieuw, bevestigd, wachtlijst, ...) en een CSV-download.
-- **Giften:** alle giften, met CSV voor de boekhouding.
-- **QR-codes:** voor affiches en tafels, te downloaden als SVG.
+  - ingestuurde acties met één klik online zetten (de indiener krijgt een mail)
+  - naam, uitleg, doel en volgorde aanpassen
+  - een actie openen of sluiten
+- **Programma:** onderdelen per dag toevoegen, bewerken of wissen, en het thema en de voetnoot van elke dag. Het programma op de site en de "nu bezig"-balk volgen meteen.
+- **Berichten en nieuwsbrief:** een bericht schrijven en publiceren, een test sturen en het daarna versturen naar alle bevestigde abonnees. Je kan ook de abonnees als CSV downloaden.
+- **Inschrijvingen:** per soort, met het aantal personen, een status en een CSV.
+- **Vrijwilligers:**
+  - shifts maken (dag, uren, taak, aantal plaatsen)
+  - zien wie erin staat en de status aanpassen
+  - het rooster als CSV downloaden
+- **Partners:** logo's per pakket (Diamond, Goud, Zilver, Brons, Partner). Ze komen op de site.
+- **QR-codes:** voor affiches en tafels, als SVG.
+- **Claude (MCP):** de koppelinstructies.
+
+## Beheer via Claude (MCP)
+
+`/api/mcp` is een MCP-server (Streamable HTTP, stateless). Verbinden met Claude Code:
+
+```
+claude mcp add --transport http beestig https://<domein>/api/mcp --header "Authorization: Bearer <MCP_TOKEN>"
+```
+
+Daarna kan je dingen vragen als:
+- "Hoeveel hebben we vandaag opgehaald?"
+- "Zet de taartenactie van Veerle online."
+- "Voeg zondag om 14 uur een optreden toe."
+- "Schrijf een bericht dat de line-up bekend is."
+
+Claude heeft 20 tools: overzicht, giften, inschrijvingen, acties, kassa, moderatie, programma, berichten en nieuwsbrief, en shifts. Ze roepen dezelfde code aan als `/admin`. Een nieuwsbrief versturen kan alleen met `confirm: true`, nadat de gebruiker bevestigd heeft. Deel het token alleen met het team.
+
+## Lancering: checklist
+
+- [ ] Teksten nagekeken en goedgekeurd: programma, artiesten, goede doelen, FAQ.
+- [ ] Stripe live: keys, webhook en een echte testgift (en die terugbetaald).
+- [ ] Resend ingesteld, testmail ontvangen, inloggen getest op de online site.
+- [ ] Domein gekoppeld in Vercel en `SITE_URL` ingevuld.
+- [ ] De regel `X-Robots-Tag: noindex` uit `vercel.json` gehaald. Die staat er nu zolang de inhoud niet goedgekeurd is.
+- [ ] QR-codes voor affiches gemaakt via `/admin`, met het definitieve domein.
+- [ ] Shifts voor vrijwilligers ingegeven.
+- [ ] Partnerlogo's ingegeven.
 
 ## Teksten aanpassen
 
-- **Programma, uitleg en FAQ:** `public/index.html`.
-- **Formulieren:**
-  - velden, uitleg, deadlines en bevestigingsteksten staan in `api/_lib/forms.js`;
-  - de site bouwt de formulieren daaruit op.
+- **Programma, berichten, acties en partners:** in `/admin` of via Claude, zonder code.
+- **Uitleg, FAQ en vaste teksten:** `public/index.html`.
+- **Formulieren** (velden, uitleg, deadlines, bevestigingen): `api/_lib/forms.js`.
 - **Mails:** `api/_lib/mail.js`.
-- **Doel (€ 15.000):** `GOAL_CENTS` in `api/_lib/donation.js`.
+- **Doel (€ 15.000):** `GOAL_CENTS` in `api/_lib/gifts.js`.
 
 ## Lokaal draaien
 
 ```powershell
 npm install
-copy .env.example .env.local   # en vul DATABASE_URL en ADMIN_PASSWORD in
-bun run dev                    # http://localhost:3000
+copy .env.example .env.local   # en vul minstens DATABASE_URL in
+bun run dev                    # http://localhost:3000 (of: bun dev.mjs 3210)
 npm test
 ```
 
-`dev.mjs` doet lokaal wat Vercel doet: `public/` serveren (met nette URL's en `/actie/<naam>`) en de functies in `api/` draaien. Na een wijziging in `api/` herstart je de server.
+`dev.mjs` doet lokaal wat Vercel doet: `public/` serveren met nette URL's en `/actie/<naam>`, en de functies in `api/` draaien. Na een wijziging in `api/` herstart je de server.
+
+## Opbouw van de code
+
+```
+api/                  één bestand per endpoint (Vercel-functie)
+  _lib/db.js          verbinding met Neon en schema
+  _lib/operations.js  alle beheerhandelingen, gedeeld door /admin en /api/mcp
+  _lib/mcp.js         de MCP-tools en het JSON-RPC-protocol
+  _lib/gifts.js       giften, Stripe en teller
+  _lib/forms.js       inschrijfformulieren
+  _lib/accounts.js    accounts en sessies
+  _lib/newsletter.js  nieuwsbrief en berichten
+  _lib/content.js     programma en partners
+  _lib/shifts.js      vrijwilligersshifts
+  _lib/projects.js    acties
+  _lib/mail.js        mails
+  _lib/throttle.js    rate limiting
+public/               de site (HTML, CSS, JS, beelden, lettertype)
+test/                 node --test
+```

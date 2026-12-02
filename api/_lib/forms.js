@@ -1,4 +1,5 @@
-import { clean } from './donation.js';
+import { query } from './db.js';
+import { clean, containsLink, EMAIL, newId, normalizeEmail } from './util.js';
 
 /*
  * Alle inschrijfformulieren. De site bouwt de velden op uit deze lijst (GET /api/register),
@@ -9,6 +10,9 @@ const name = { label: 'Je naam', max: 80, required: true, autocomplete: 'name' }
 const email = { label: 'E-mailadres', email: true, required: true, autocomplete: 'email' };
 const phone = { label: 'Gsm-nummer', max: 30, autocomplete: 'tel', hint: 'Mag leeg blijven.' };
 const neighbour = { label: 'Ik woon in de buurt van de Oude Beestenmarkt', checkbox: true, hint: 'Buren krijgen voorrang.' };
+const newsletter = { label: 'Hou me op de hoogte via de nieuwsbrief', checkbox: true };
+
+export const STATUSES = ['nieuw', 'bevestigd', 'wachtlijst', 'geannuleerd', 'afgehandeld', 'online'];
 
 export const FORMS = {
   brunch: {
@@ -22,6 +26,7 @@ export const FORMS = {
       people: { label: 'Met hoeveel kom je?', int: [1, 10], required: true },
       street: { label: 'In welke straat woon je?', max: 80, hint: 'Zo weten we welke buren er komen. Mag leeg blijven.' },
       notes: { label: 'Dieetwensen of allergieën', max: 300, multiline: true },
+      newsletter,
     },
   },
   quiz: {
@@ -35,6 +40,7 @@ export const FORMS = {
       email,
       people: { label: 'Aantal spelers', int: [1, 8], required: true },
       neighbour,
+      newsletter,
     },
   },
   bingo: {
@@ -47,6 +53,7 @@ export const FORMS = {
       email,
       people: { label: 'Met hoeveel kom je?', int: [1, 8], required: true },
       neighbour,
+      newsletter,
     },
   },
   makers: {
@@ -65,7 +72,7 @@ export const FORMS = {
   },
   vrijwilliger: {
     title: 'Word vrijwilliger',
-    intro: 'Een uurtje achter de bar, soep scheppen, opbouwen of afbreken: elke hand helpt.',
+    intro: 'Een uurtje achter de bar, soep scheppen, opbouwen of afbreken: elke hand helpt. Liever meteen een shift kiezen? Dat kan op de vrijwilligerspagina.',
     closes: '2026-12-22T12:00:00+01:00',
     confirmation: 'Wat fijn dat je wilt helpen! We nemen contact met je op met de praktische afspraken en het dienstrooster.',
     fields: {
@@ -89,7 +96,14 @@ export const FORMS = {
       title: { label: 'Naam van je actie', max: 60, required: true, hint: 'Bijvoorbeeld: Taarten van Veerle' },
       name,
       email,
-      description: { label: 'Wat ga je doen?', max: 500, required: true, multiline: true },
+      description: { label: 'Wat ga je doen, en waarom?', max: 500, required: true, multiline: true },
+      where: { label: 'Waar en wanneer?', max: 200, hint: 'Bijvoorbeeld: zaterdag 19 december aan de kerk van Sint-Jacobs. Mag leeg blijven.' },
+      goal: { label: 'Hoeveel wil je ophalen? (€)', int: [0, 100000], hint: 'Mag leeg blijven. Dan tonen we geen doel.' },
+      rules: {
+        label: 'Ik ga akkoord met de spelregels: de netto-opbrengst gaat volledig naar het goede doel, ik regel zelf eventuele vergunningen, mijn actie heeft geen politieke, religieuze of commerciële boodschap, en het team mag een actie weigeren of offline halen.',
+        checkbox: true,
+        required: true,
+      },
     },
   },
   sponsor: {
@@ -118,8 +132,6 @@ export const FORMS = {
   },
 };
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
 /** Valideert een inschrijving: { error } of { kind, data }. */
 export function parseRegistration(body, now = new Date()) {
   const form = FORMS[body?.kind];
@@ -132,6 +144,7 @@ export function parseRegistration(body, now = new Date()) {
 
     if (field.checkbox) {
       data[key] = raw === true || raw === 'on' || raw === 'true';
+      if (field.required && !data[key]) return { error: 'Vink het akkoord aan om verder te gaan.' };
       continue;
     }
     if (field.multi) {
@@ -161,6 +174,10 @@ export function parseRegistration(body, now = new Date()) {
       data[key] = value;
     }
   }
+  // Eigen acties worden publiek: geen spamlinks.
+  if (body.kind === 'actie' && (containsLink(data.title) || containsLink(data.description))) {
+    return { error: 'Links zijn niet toegestaan in de naam of uitleg van je actie.' };
+  }
   return { kind: body.kind, data };
 }
 
@@ -185,4 +202,51 @@ export function describe(kind, data) {
       return `${field.label}: ${shown}`;
     })
     .join('\n');
+}
+
+/* ---------- opslag ---------- */
+
+export async function insertRegistration(kind, data) {
+  const id = newId();
+  await query(
+    `insert into registrations (id, kind, name, email, people, data) values ($1, $2, $3, $4, $5, $6)`,
+    [id, kind, data.name ?? null, data.email ? normalizeEmail(data.email) : null, data.people ?? null, JSON.stringify(data)],
+  );
+  return id;
+}
+
+export async function getRegistration(id) {
+  const [row] = await query('select id, kind, name, email, data, status from registrations where id = $1', [id]);
+  return row ?? null;
+}
+
+export async function setRegistrationStatus(id, status) {
+  if (!STATUSES.includes(status)) return false;
+  const rows = await query(`update registrations set status = $2 where id = $1 returning id`, [id, status]);
+  return rows.length > 0;
+}
+
+export async function listRegistrations({ kind = null, status = null, limit = 5000 } = {}) {
+  const rows = await query(
+    `select id, kind, name, email, people, data, status, created_at from registrations
+     where ($1::text is null or kind = $1) and ($2::text is null or status = $2)
+     order by created_at desc limit $3`,
+    [kind, status, limit],
+  );
+  return rows.map((r) => ({ id: r.id, kind: r.kind, name: r.name, email: r.email, people: r.people, data: r.data, status: r.status, createdAt: r.created_at }));
+}
+
+export async function registrationsForEmail(email) {
+  const rows = await query(
+    `select id, kind, people, data, status, created_at from registrations where email = $1 order by created_at desc`,
+    [normalizeEmail(email)],
+  );
+  return rows.map((r) => ({ id: r.id, kind: r.kind, title: FORMS[r.kind]?.title ?? r.kind, people: r.people, status: r.status, createdAt: r.created_at, summary: describe(r.kind, r.data) }));
+}
+
+/** Per soort: aantal actieve inschrijvingen en personen (zonder geannuleerde). */
+export async function registrationCounts() {
+  const rows = await query(`select kind, count(*)::int as count, coalesce(sum(people), 0)::int as people
+     from registrations where status <> 'geannuleerd' group by kind`);
+  return Object.fromEntries(rows.map((r) => [r.kind, { count: r.count, people: r.people }]));
 }

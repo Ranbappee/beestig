@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { FORMS, describe, parseRegistration, publicForms } from '../api/_lib/forms.js';
-import { slugify } from '../api/_lib/donation.js';
+import { slugify } from '../api/_lib/util.js';
 
 const before = new Date('2026-12-02T12:00:00+01:00');
 
@@ -12,8 +12,16 @@ test('brunch: geldige inschrijving wordt opgeschoond', () => {
   );
   assert.deepEqual(result, {
     kind: 'brunch',
-    data: { name: 'An Peeters', email: 'an@example.be', people: 3, street: 'Reep', notes: 'Veggie\nen glutenvrij' },
+    data: { name: 'An Peeters', email: 'an@example.be', people: 3, street: 'Reep', notes: 'Veggie\nen glutenvrij', newsletter: false },
   });
+});
+
+test('eigen actie: links in naam of uitleg worden geweigerd, doel is optioneel', () => {
+  const base = { kind: 'actie', title: 'Taarten van Veerle', name: 'Veerle', email: 'v@b.be', description: 'Ik bak taarten.', rules: true };
+  assert.match(parseRegistration({ ...base, rules: false }, before).error, /akkoord/);
+  assert.equal(parseRegistration(base, before).data.goal, undefined);
+  assert.equal(parseRegistration({ ...base, goal: '500' }, before).data.goal, 500);
+  assert.match(parseRegistration({ ...base, description: 'Bestel op www.taart.be' }, before).error, /Links/);
 });
 
 test('verplichte velden, foute mail en aantallen worden geweigerd', () => {

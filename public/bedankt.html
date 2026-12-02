@@ -9,6 +9,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
   <header class="hero page-hero">
@@ -30,11 +31,16 @@
       <h2 class="share-title">Maak je vrienden ook warm</h2>
       <div class="share-row">
         <button class="btn btn-warm" type="button" id="share">Deel de actie</button>
-        <a class="btn btn-line" id="whatsapp" target="_blank" rel="noopener">Via WhatsApp</a>
-        <a class="btn btn-line" href="/#programma">Bekijk het programma</a>
+        <a class="btn btn-line" id="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-line" id="facebook" target="_blank" rel="noopener">Facebook</a>
       </div>
       <p class="small" id="share-status" role="status"></p>
       <p class="small" id="mail-note" hidden>Je krijgt een bedankmail met wat er met je geld gebeurt, en een betaalbewijs van Stripe. Niets gekregen? Kijk even in je spam.</p>
+      <div class="account-grid next-steps">
+        <a class="card next-card" href="/#acties"><strong>Zelf iets doen?</strong><span>Start je eigen actie met een eigen pagina en teller.</span></a>
+        <a class="card next-card" href="/#programma"><strong>Kom langs</strong><span>18 t.e.m. 22 december op de Oude Beestenmarkt. Bekijk het programma.</span></a>
+        <a class="card next-card" href="/vrijwilligers"><strong>Help mee</strong><span>Kies een shift aan de bar, bij de soep of het onthaal.</span></a>
+      </div>
     </div>
   </header>
   <script type="module" src="/js/bedankt.js"></script>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mijn account · Een Beestig Warme Winter</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#cfeefb">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="subpage">
+  <header class="page-head">
+    <nav class="nav wrap" aria-label="Hoofdmenu">
+      <a class="nav-brand" href="/">Beestig<span>Warme Winter</span></a>
+      <div class="nav-links">
+        <a href="/#programma">Programma</a>
+        <a href="/nieuws">Nieuws</a>
+        <a href="/vrijwilligers">Vrijwilligers</a>
+        <a class="pill" href="/#doneer">Geef</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap page" id="main">
+    <!-- Inloggen -->
+    <section id="login-view" class="narrow" hidden>
+      <p class="kicker">Mijn Beestig</p>
+      <h1>Log in</h1>
+      <p class="lede">Geen wachtwoord nodig. Vul je e-mailadres in, dan krijg je een link om in te loggen. Zo zie je je giften, inschrijvingen en shifts, en beheer je je eigen actie.</p>
+      <form class="card" id="login-form" novalidate>
+        <label class="field"><span class="label-text">E-mailadres</span>
+          <input type="email" name="email" autocomplete="email" required>
+        </label>
+        <button class="btn btn-warm btn-big" type="submit">Stuur me een inloglink</button>
+        <p class="form-error" role="alert"></p>
+      </form>
+      <div class="card notice-ok" id="login-sent" hidden>
+        <h2>Check je mailbox</h2>
+        <p>We stuurden een inloglink naar <strong id="sent-to"></strong>. Hij is 20 minuten geldig en werkt één keer. Niets gekregen? Kijk even in je spam.</p>
+        <p class="small" id="dev-link" hidden></p>
+      </div>
+    </section>
+
+    <!-- Bezig met inloggen -->
+    <section id="verify-view" class="narrow" hidden>
+      <h1>Even inloggen…</h1>
+      <p class="form-error" id="verify-error" role="alert"></p>
+      <p id="verify-retry" hidden><a class="btn btn-line" href="/account">Vraag een nieuwe link</a></p>
+    </section>
+
+    <!-- Ingelogd -->
+    <section id="account-view" hidden>
+      <p class="kicker">Mijn Beestig</p>
+      <h1 id="hello">Hallo!</h1>
+      <p class="lede" id="account-summary"></p>
+
+      <div class="account-grid">
+        <div class="card">
+          <h2 class="h3">Mijn gegevens</h2>
+          <form id="profile-form" novalidate>
+            <label class="field"><span class="label-text">E-mailadres</span><input type="email" name="email" disabled></label>
+            <label class="field"><span class="label-text">Naam</span><input name="name" maxlength="80" autocomplete="name"></label>
+            <label class="check"><input type="checkbox" name="newsletter"> Ik krijg graag de nieuwsbrief</label>
+            <button class="btn btn-warm" type="submit">Bewaar</button>
+            <p class="form-error" role="alert"></p>
+            <p class="small form-ok" role="status"></p>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 class="h3">Mijn giften</h2>
+          <ul class="list" id="my-donations"></ul>
+        </div>
+      </div>
+
+      <section class="account-block" id="my-projects-block" hidden>
+        <h2>Mijn acties</h2>
+        <div class="account-grid" id="my-projects"></div>
+      </section>
+
+      <div class="account-grid">
+        <section class="card">
+          <h2 class="h3">Mijn inschrijvingen</h2>
+          <ul class="list" id="my-registrations"></ul>
+        </section>
+        <section class="card">
+          <h2 class="h3">Mijn shifts</h2>
+          <ul class="list" id="my-shifts"></ul>
+          <p class="small"><a href="/vrijwilligers">Kies een (extra) shift</a></p>
+        </section>
+      </div>
+
+      <section class="card danger-zone">
+        <h2 class="h3">Je gegevens</h2>
+        <p>Download alles wat we van je bewaren, of wis je account. Giften blijven voor de boekhouding bestaan, maar zonder naam, e-mail of boodschap.</p>
+        <p class="cta-row">
+          <button class="btn btn-line" type="button" id="export">Download mijn gegevens</button>
+          <button class="btn btn-line" type="button" id="logout">Uitloggen</button>
+          <button class="btn btn-danger" type="button" id="delete">Wis mijn account</button>
+        </p>
+        <p class="form-error" id="danger-error" role="alert"></p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap"><p>Een Beestig Warme Winter · <a href="/">Naar de site</a> · <a href="/privacy">Privacy</a></p></div>
+  </footer>
+
+  <script type="module" src="/js/account.js"></script>
+</body>
+</html>

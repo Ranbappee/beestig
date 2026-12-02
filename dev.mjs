@@ -1,6 +1,6 @@
 // Lokaal: `bun run dev` → http://localhost:3000. Doet wat Vercel doet: public/ serveren
 // (met cleanUrls en de /actie/-rewrite uit vercel.json) en api/*.js als functies draaien.
-const port = Number(process.env.PORT) || 3000;
+const port = Number(process.env.PORT || process.argv[2]) || 3000;
 
 async function staticFile(pathname) {
   if (pathname.startsWith('/actie/')) pathname = '/actie.html';

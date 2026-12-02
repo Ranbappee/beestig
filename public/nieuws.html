@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nieuws · Een Beestig Warme Winter</title>
+  <meta name="description" content="Het laatste nieuws van Een Beestig Warme Winter op de Oude Beestenmarkt in Gent, en de nieuwsbrief.">
+  <meta property="og:title" content="Nieuws · Een Beestig Warme Winter">
+  <meta property="og:image" content="/og.png">
+  <meta name="theme-color" content="#cfeefb">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="subpage">
+  <header class="page-head">
+    <nav class="nav wrap" aria-label="Hoofdmenu">
+      <a class="nav-brand" href="/">Beestig<span>Warme Winter</span></a>
+      <div class="nav-links">
+        <a href="/#programma">Programma</a>
+        <a href="/vrijwilligers">Vrijwilligers</a>
+        <a href="/account" data-account-link>Inloggen</a>
+        <a class="pill" href="/#doneer">Geef</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap page" id="main">
+    <p class="kicker">Nieuws</p>
+    <h1>Wat er warm wordt</h1>
+    <p class="lede">De line-up, de stand van de teller, wie er meedoet en waar het geld naartoe gaat. Het laatste nieuws staat bovenaan.</p>
+
+    <div class="news-layout">
+      <ol class="posts" id="posts">
+        <li class="post-empty">Nog geen nieuws. Schrijf je in op de nieuwsbrief, dan hoor je het als eerste.</li>
+      </ol>
+
+      <aside class="card newsletter" id="nieuwsbrief" aria-labelledby="nb-titel">
+        <div class="notice" id="nb-status" role="status" hidden></div>
+        <h2 class="h3" id="nb-titel">Nieuwsbrief</h2>
+        <p>Een paar warme mails: het programma, de line-up en hoeveel we samen ophaalden. Geen spam, uitschrijven met één klik.</p>
+        <form id="nb-form" novalidate>
+          <label class="field"><span class="label-text">E-mailadres</span><input type="email" name="email" autocomplete="email" required></label>
+          <label class="field"><span class="label-text">Voornaam <span class="optional">(mag leeg)</span></span><input name="name" autocomplete="given-name" maxlength="80"></label>
+          <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn btn-warm" type="submit">Hou me op de hoogte</button>
+          <p class="form-error" role="alert"></p>
+          <p class="small">Je krijgt eerst een mail om te bevestigen. <a href="/privacy">Privacy</a></p>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap"><p>Een Beestig Warme Winter · <a href="/">Naar de site</a> · <a href="/privacy">Privacy</a></p></div>
+  </footer>
+
+  <script type="module" src="/js/nieuws.js"></script>
+</body>
+</html>

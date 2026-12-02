@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /account
 Disallow: /bedankt
 Disallow: /teller
 Disallow: /api/

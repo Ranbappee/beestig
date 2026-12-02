@@ -1,4 +1,5 @@
-import { $, euro, getJson, markDonationsClosed, renderCounter, renderWall, share, wireDonateForm } from './common.js';
+import { $, euro, getJson, initAccountNav, markDonationsClosed, paragraphs, renderCounter, renderWall, share, wireDonateForm } from './common.js';
+import { reveal } from './motion.js';
 import { wireRegistrations } from './register.js';
 
 const slug = decodeURIComponent(location.pathname.split('/').filter(Boolean)[1] ?? '');
@@ -7,6 +8,8 @@ const form = $('#donate-form');
 
 wireDonateForm(form, { project: slug });
 wireRegistrations();
+initAccountNav();
+reveal();
 
 async function load() {
   let data;
@@ -25,7 +28,7 @@ async function load() {
 
   document.title = `${project.name} · Een Beestig Warme Winter`;
   $('#action-name').textContent = project.name;
-  $('#action-description').textContent = project.description;
+  $('#action-description').replaceChildren(...paragraphs(project.description || ''));
   if (project.ownerName) {
     const owner = $('#action-owner');
     owner.textContent = `Een actie van ${project.ownerName}`;
@@ -33,12 +36,25 @@ async function load() {
   }
   $('#action-total').textContent = euro(project.totalCents);
   $('#action-count').textContent = `opgehaald via deze actie · ${project.count === 1 ? '1 gift' : `${project.count} giften`}`;
-  renderCounter(data);
+  // Eerst de algemene teller (alle acties samen), daarna de doelbalk van deze actie zelf.
+  renderCounter(data, $('.action-meter'));
+  if (project.goalCents) {
+    const pct = Math.min(100, (project.totalCents / project.goalCents) * 100);
+    const meter = $('#action-goal-meter');
+    meter.style.setProperty('--fill', `${pct}%`);
+    meter.hidden = false;
+    const left = project.goalCents - project.totalCents;
+    const text = $('#action-goal-text');
+    text.textContent = left > 0 ? `Doel: ${euro(project.goalCents)} · nog ${euro(left)} te gaan` : `Doel van ${euro(project.goalCents)} bereikt! Elke extra euro is mooi meegenomen.`;
+    text.hidden = false;
+  }
   renderWall($('#wall'), data.recent);
   if (!data.donationsOpen) markDonationsClosed(form);
 
   const text = `Ik steun "${project.name}" voor Gentse jongeren zonder thuis. Doe je mee?`;
   $('#whatsapp').href = `https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`;
+  $('#facebook').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+  $('#mail').href = `mailto:?subject=${encodeURIComponent(project.name)}&body=${encodeURIComponent(`${text}\n\n${url}`)}`;
   $('#share').onclick = async () => {
     const result = await share({ title: project.name, text, url });
     if (result) $('#share-status').textContent = result === 'link gekopieerd' ? 'Link gekopieerd. Plak hem waar je wilt!' : 'Bedankt om te delen!';
