@@ -188,7 +188,7 @@ export function publicForms(now = new Date()) {
   return Object.fromEntries(
     Object.entries(FORMS).map(([kind, { title, intro, closes, confirmation, fields }]) => [
       kind,
-      { title, intro, confirmation, closed: Boolean(closes && now > new Date(closes)), fields },
+      { title, intro, confirmation, closes: closes ?? null, closed: Boolean(closes && now > new Date(closes)), fields },
     ]),
   );
 }

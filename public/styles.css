@@ -619,6 +619,114 @@ dialog[open]::backdrop { animation: fade 0.3s ease; }
 @media (max-width: 560px) { .shift { grid-template-columns: 1fr; } }
 .cta-card { display: grid; gap: 4px; justify-items: start; }
 
+/* ---------- programma (/programma) ---------- */
+
+.prog-hero .page { padding-bottom: clamp(28px, 5vw, 56px); }
+.prog-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.prog-now { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+.prog-now p { margin: 0; }
+.prog-now-dot { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--magenta); box-shadow: 0 0 0 0 rgb(229 51 122 / 60%); animation: prog-pulse 1.8s ease-out infinite; }
+@keyframes prog-pulse { to { box-shadow: 0 0 0 14px rgb(229 51 122 / 0%); } }
+
+/* Kleverige dagkiezer */
+.prog-days { position: sticky; top: 0; z-index: 40; background: rgb(255 250 244 / 82%); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgb(236 223 213 / 80%); }
+.prog-days-inner { display: flex; gap: 8px; overflow-x: auto; padding-block: 10px; scrollbar-width: none; }
+.prog-days-inner::-webkit-scrollbar { display: none; }
+.prog-days a { flex: none; display: grid; line-height: 1.15; padding: 8px 16px; border-radius: 16px; text-decoration: none; color: var(--ink); background: #fff; box-shadow: var(--shadow); transition: background 0.25s, color 0.25s, transform 0.25s var(--ease-out); }
+.prog-days a b { font-weight: 900; font-stretch: 110%; text-transform: uppercase; font-size: 0.95rem; }
+.prog-days a span { font-size: 0.8rem; color: var(--ink-2); }
+.prog-days a:hover { transform: translateY(-2px); }
+.prog-days a.is-active { background: var(--ink); color: #fff; }
+.prog-days a.is-active span { color: rgb(255 255 255 / 80%); }
+.prog-days a.is-today { box-shadow: 0 0 0 2px #d0186a, var(--shadow); }
+html:has(.prog-days) { scroll-padding-top: 84px; }
+
+/* Inschrijfkaarten */
+.prog-signup { padding-bottom: 0; }
+.signup-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; }
+.signup-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; background: #fff; border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); overflow: hidden; transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out); }
+.signup-card::before { content: ''; position: absolute; inset: 0 0 auto; height: 6px; background: var(--warm); }
+.signup-card:hover { transform: translateY(-4px) rotate(-0.4deg); box-shadow: var(--shadow-lift); }
+.signup-card h3 { font-size: 1.25rem; font-stretch: 108%; font-weight: 900; margin: 0; }
+.signup-when { margin: 4px 0 0; font-weight: 800; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; color: #d0186a; }
+.signup-text { margin: 0; color: var(--ink-2); font-size: 0.97rem; }
+.signup-deadline { margin: auto 0 8px; font-size: 0.88rem; font-weight: 700; color: var(--ink-2); padding-top: 6px; }
+.signup-card.is-closed { opacity: 0.7; }
+.signup-card.is-closed::before { background: var(--line); }
+.signup-volunteer::before { background: linear-gradient(90deg, var(--sky), var(--blue)); }
+.signup-card.is-loading { min-height: 200px; background: linear-gradient(100deg, #fff 30%, #fff4ea 50%, #fff 70%) 0 0 / 200% 100%; animation: prog-shimmer 1.4s linear infinite; }
+@keyframes prog-shimmer { to { background-position: -200% 0; } }
+
+/* Dagen: elk een eigen kleur */
+.prog { list-style: none; padding: 0; margin: 0; display: grid; gap: clamp(28px, 5vw, 48px); }
+.prog-day { --c1: #c2410c; --c2: #d0186a; --soft: #fff1e6; position: relative; background: #fff; border-radius: calc(var(--radius) + 6px); padding: clamp(20px, 4vw, 40px); box-shadow: var(--shadow); scroll-margin-top: 90px; overflow: hidden; }
+.prog-day::before { content: ''; position: absolute; inset: 0 0 auto; height: 8px; background: linear-gradient(90deg, var(--c1), var(--c2)); }
+.prog-day::after { content: ''; position: absolute; width: 340px; height: 340px; right: -120px; top: -140px; border-radius: 50%; background: radial-gradient(circle, var(--soft), transparent 70%); pointer-events: none; }
+.prog-day[data-hue="0"] { --c1: #1f5fbf; --c2: #0e7490; --soft: #e1f3fb; }
+.prog-day[data-hue="1"] { --c1: #d0186a; --c2: #6c2bd9; --soft: #fde7f1; }
+.prog-day[data-hue="2"] { --c1: #c2410c; --c2: #b45309; --soft: #fff1dc; }
+.prog-day[data-hue="3"] { --c1: #b45309; --c2: #d0186a; --soft: #fff0e6; }
+.prog-day[data-hue="4"] { --c1: #6c2bd9; --c2: #1f5fbf; --soft: #efe8fc; }
+.prog-day-zero { --c1: #0e7490; --c2: #59bde9; --soft: #e4f6fd; background: rgb(255 255 255 / 70%); border: 2px dashed var(--ice-2); box-shadow: none; }
+.prog-day.is-today { box-shadow: 0 0 0 3px var(--c1), var(--shadow-lift); }
+.prog-day.is-past { opacity: 0.72; }
+.prog-day .badge { position: static; display: inline-block; margin-bottom: 6px; }
+
+.prog-day-head { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px clamp(16px, 3vw, 32px); margin-bottom: clamp(16px, 3vw, 28px); }
+.prog-date { display: flex; align-items: center; gap: 10px; margin: 0; }
+.prog-num { font-size: clamp(4rem, 11vw, 7rem); line-height: 0.85; font-weight: 900; font-stretch: 125%; letter-spacing: -0.04em; background: linear-gradient(160deg, var(--c1), var(--c2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.prog-wd { font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem; color: var(--c1); line-height: 1.3; }
+.prog-day-head h3 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.6rem); font-stretch: 115%; text-transform: uppercase; font-weight: 900; line-height: 1; }
+.prog-day-head .a { color: var(--orange); }
+.prog-sub { margin: 6px 0 0; color: var(--ink-2); }
+.prog-tag-line { display: inline-block; margin: 8px 0 0; font-size: 0.82rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--c1); background: var(--soft); border-radius: 999px; padding: 3px 12px; }
+.prog-zero-text { position: relative; z-index: 1; margin: 0; max-width: 70ch; color: var(--ink-2); }
+
+/* Tijdlijn */
+.prog-line { --time-w: 82px; position: relative; z-index: 1; list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.prog-line::before { content: ''; position: absolute; left: calc(var(--time-w) + 13px); top: 8px; bottom: 8px; width: 3px; border-radius: 3px; background: linear-gradient(var(--c1), var(--c2)); transform-origin: top; }
+.prog-item { position: relative; display: grid; grid-template-columns: var(--time-w) 1fr; gap: 0 30px; align-items: start; }
+.prog-item::before { content: ''; position: absolute; left: calc(var(--time-w) + 7px); top: 20px; width: 15px; height: 15px; border-radius: 50%; background: #fff; border: 3px solid var(--c1); box-sizing: border-box; transition: transform 0.3s var(--ease-out), background 0.3s; }
+.prog-item:hover::before { transform: scale(1.3); background: var(--c1); }
+.prog-item.is-hl::before { background: var(--c2); border-color: var(--c2); }
+.prog-item.is-now::before { background: var(--magenta); border-color: var(--magenta); animation: prog-pulse 1.8s ease-out infinite; }
+.prog-time { margin: 14px 0 0; text-align: right; font-weight: 900; font-variant-numeric: tabular-nums; font-size: 1.15rem; line-height: 1.1; color: var(--ink); }
+.prog-time span { display: block; font-size: 0.8rem; font-weight: 700; color: var(--ink-2); margin-top: 3px; }
+.prog-card { position: relative; background: var(--soft); border-radius: 18px; padding: 14px 18px 16px; transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), background 0.35s; }
+.prog-card:hover { transform: translateX(4px); background: #fff; box-shadow: var(--shadow); }
+.prog-item.is-hl .prog-card { background: linear-gradient(120deg, var(--soft), #fff 70%); box-shadow: inset 0 0 0 2px var(--c2); }
+.prog-item.is-now .prog-card { background: #fff; box-shadow: 0 0 0 2px var(--magenta), var(--shadow-lift); }
+.prog-card h4 { margin: 0; font-size: 1.2rem; font-weight: 900; font-stretch: 106%; line-height: 1.2; }
+.prog-desc { margin: 4px 0 0; color: var(--ink-2); font-size: 0.98rem; }
+.prog-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 10px 0 0; }
+.prog-actions:empty { display: none; }
+.prog-cal { font-size: 0.92rem; color: var(--c1); }
+.prog-closed { font-size: 0.9rem; font-weight: 700; color: var(--ink-2); }
+.prog-live { position: static; display: inline-block; margin-bottom: 6px; background: var(--magenta); }
+.prog-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; }
+.tag { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; background: #fff; color: var(--ink); }
+.tag-hot { background: var(--c1); color: #fff; }
+.tag-sign { color: #d0186a; box-shadow: inset 0 0 0 1.5px #d0186a; }
+.tag-give { color: var(--orange-dark); box-shadow: inset 0 0 0 1.5px var(--orange-dark); }
+.prog-loading { color: var(--ink-2); }
+.prog-cta { padding-top: 0; }
+
+/* De tijdlijn tekent zich terwijl je scrolt (waar de browser het kan). */
+@supports (animation-timeline: view()) {
+  .prog-line::before { animation: prog-draw linear both; animation-timeline: view(); animation-range: entry 10% cover 55%; }
+  @keyframes prog-draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+}
+
+@media (max-width: 600px) {
+  .prog-line { --time-w: 0px; }
+  .prog-line::before { left: 6px; }
+  .prog-item { grid-template-columns: 1fr; padding-left: 28px; }
+  .prog-item::before { left: 0; top: 4px; }
+  .prog-time { margin: 0 0 4px; text-align: left; font-size: 1rem; }
+  .prog-time span { display: inline; margin-left: 6px; }
+  .prog-day::after { width: 220px; height: 220px; }
+}
+
 /* ---------- vonkenregen ---------- */
 
 .spark-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 150; }
@@ -633,3 +741,5 @@ dialog[open]::backdrop { animation: fade 0.3s ease; }
   .ticker-track li[aria-hidden] { display: none; }
   @view-transition { navigation: none; }
 }
+
+.prog-more { margin: 24px 0 0; display: flex; justify-content: center; }

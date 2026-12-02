@@ -226,7 +226,7 @@ export async function initAccountNav() {
 
 /* ---------- programma ---------- */
 
-const minutes = (hhmm) => (/^\d{2}:\d{2}$/.test(hhmm) ? Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3)) : null);
+export const minutes = (hhmm) => (/^\d{2}:\d{2}$/.test(hhmm) ? Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3)) : null);
 
 /** Een programmalink: form:<soort>, project:<slug>, https://..., #anker of /pad. */
 export function programLink(item) {

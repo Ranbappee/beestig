@@ -14,6 +14,7 @@ De site van de kerstserre op de Oude Beestenmarkt in Gent (vr 18 t.e.m. di 22 de
 
 | Pagina | Wat |
 |---|---|
+| `/programma` | Volledig programma per dag: tijdlijn, inschrijven, "in je agenda" per onderdeel |
 | `/` | Alles over het event: uitleg, programma (uit de database), grondplan, eten en drinken, goede doel, geven, acties, inschrijven, nieuws, buren, praktisch, sponsors, FAQ, EN/FR |
 | `/actie/<naam>` | Pagina per actie, met eigen teller, doel en deelknoppen |
 | `/bedankt` | Na het betalen: kijkt de betaling na, telt ze meteen mee, deelknoppen |
