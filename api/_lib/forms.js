@@ -40,6 +40,7 @@ export const TICKET_LINKS = { bingo: null, quiz: null };
 
 export const FORMS = {
   brunch: {
+    approvedText: 'Goed nieuws: je inschrijving voor de kerstbrunch is goedgekeurd. Je bent welkom!\n\nZaterdag 19 december, van 11 tot 14 uur, in de kerstserre op de Oude Beestenmarkt. De brunch is gratis.',
     title: 'Kerstbrunch voor de buurt',
     intro:
       'Zaterdag 19 december, van 11 tot 14 uur, in de kerstserre. Gratis, alleen voor wie in de buurt van de Oude Beestenmarkt woont.',
@@ -143,6 +144,34 @@ export const FORMS = {
       },
     },
   },
+  plein: {
+    title: 'Iets doen op het plein',
+    intro: 'Wil je zelf iets doen op het plein of in de kerstserre, ten voordele van het goede doel? Een optreden, een workshop, iets verkopen, een animatie voor kinderen, een inzameling? Vertel ons wat je wilt doen en op welke dag. Je aanvraag is pas definitief als de organisatie ze goedkeurt.',
+    approval: true,
+    approvedText: 'Je voorstel om iets te doen op het plein is goedgekeurd. We nemen nog contact met je op om de praktische afspraken vast te leggen: het juiste uur, de plek en wat je nodig hebt.',
+    confirmation: 'Bedankt voor je voorstel! Je aanvraag is nog niet definitief: we bekijken ze met de organisatie en laten je zo snel mogelijk weten of het past. Je krijgt een mail zodra ze goedgekeurd is.',
+    fields: {
+      name,
+      email,
+      phone: { ...phone, hint: 'Handig om snel af te spreken.' },
+      group: { label: 'Namens wie? (vereniging, school, groep of bedrijf)', max: 100, hint: 'Laat leeg als je het alleen doet.' },
+      what: { label: 'Wat wil je doen?', max: 80, required: true, hint: 'Kort, bijvoorbeeld: kerstliedjes zingen met ons koor' },
+      description: { label: 'Vertel er meer over', max: 800, required: true, multiline: true, hint: 'Wat gebeurt er precies, voor wie, en hoe brengt het iets op voor het goede doel?' },
+      days: {
+        label: 'Op welke dag(en)? (één of meer)',
+        multi: ['Do 17 december', 'Vr 18 december', 'Za 19 december', 'Zo 20 december', 'Ma 21 december', 'Di 22 december'],
+        required: true,
+      },
+      time: { label: 'Welk uur en hoe lang?', max: 120, hint: 'Bijvoorbeeld: zaterdag rond 15 uur, een half uur.' },
+      people: { label: 'Met hoeveel personen ben je?', int: [1, 100], required: true },
+      needs: { label: 'Wat heb je nodig?', multi: ['Een plek in de serre', 'Een plek buiten op het plein', 'Het podium of geluid', 'Stroom', 'Een tafel en stoelen', 'Niets speciaals'] },
+      rules: {
+        label: 'Ik ga akkoord: de opbrengst gaat volledig naar het goede doel, mijn activiteit heeft geen politieke, religieuze of commerciële boodschap, en de organisatie beslist of en wanneer ze past in het programma.',
+        checkbox: true,
+        required: true,
+      },
+    },
+  },
   sponsor: {
     title: 'Sponsor worden',
     intro: 'Zet je naam bij iets warms. Laat je gegevens achter, dan nemen we contact met je op.',
@@ -212,7 +241,7 @@ export function parseRegistration(body, now = new Date()) {
     }
   }
   // Eigen acties worden publiek: geen spamlinks.
-  if (body.kind === 'actie' && (containsLink(data.title) || containsLink(data.description))) {
+  if ((body.kind === 'actie' || body.kind === 'plein') && (containsLink(data.title) || containsLink(data.what) || containsLink(data.description))) {
     return { error: 'Links zijn niet toegestaan in de naam of uitleg van je actie.' };
   }
   return { kind: body.kind, data };

@@ -192,14 +192,12 @@ export function registrationApproved({ kind, data, site }) {
     subject: `Goedgekeurd: ${form.title}`,
     text: `Dag ${data.name || ''},
 
-Goed nieuws: je inschrijving voor de ${form.title.toLowerCase()} is goedgekeurd. Je bent welkom!
-
-Zaterdag 19 december, van 11 tot 14 uur, in de kerstserre op de Oude Beestenmarkt. De brunch is gratis.
+${form.approvedText ?? `Goed nieuws: je inschrijving voor "${form.title}" is goedgekeurd.`}
 
 Dit hebben we genoteerd:
 ${describe(kind, data)}
 
-Kan je toch niet komen? Antwoord gewoon op deze mail, dan geven we je plaats aan een andere buur.
+${kind === 'brunch' ? 'Kan je toch niet komen? Antwoord gewoon op deze mail, dan geven we je plaats aan een andere buur.' : 'Vragen of iets veranderd? Antwoord gewoon op deze mail.'}
 
 Het volledige programma vind je op ${site}/programma
 

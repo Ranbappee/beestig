@@ -61,9 +61,9 @@ export const TOOLS = [
   {
     name: 'list_registrations',
     title: 'Inschrijvingen',
-    description: 'Inschrijvingen voor brunch, quiz, bingo, makersmarkt, vrijwilligers, eigen acties, sponsors en contactberichten.',
+    description: 'Inschrijvingen voor brunch, quiz, bingo, makersmarkt, vrijwilligers, eigen acties, aanvragen om iets te doen op het plein, sponsors en contactberichten.',
     inputSchema: schema({
-      kind: str('Soort', { enum: ['brunch', 'quiz', 'bingo', 'makers', 'vrijwilliger', 'actie', 'sponsor', 'contact'] }),
+      kind: str('Soort', { enum: ['brunch', 'quiz', 'bingo', 'makers', 'vrijwilliger', 'actie', 'plein', 'sponsor', 'contact'] }),
       status: str('Status', { enum: STATUSES }),
       limit: int('Hoeveel (standaard 100, max 1000)', { minimum: 1, maximum: 1000 }),
       include_emails: bool('Ook e-mailadressen tonen'),
@@ -151,7 +151,7 @@ export const TOOLS = [
   {
     name: 'save_program_item',
     title: 'Programmaonderdeel maken of aanpassen',
-    description: 'Maak of wijzig een onderdeel van het programma. Link: form:brunch|quiz|bingo|makers|vrijwilliger|actie|sponsor|contact, project:<slug>, https://... of #anker.',
+    description: 'Maak of wijzig een onderdeel van het programma. Link: form:brunch|quiz|bingo|makers|vrijwilliger|actie|plein|sponsor|contact, project:<slug>, https://... of #anker.',
     inputSchema: schema(
       {
         id: str('Id van een bestaand onderdeel (leeg = nieuw)'),

@@ -226,6 +226,13 @@ function renderPartners(partners) {
     el('p', { class: 'small' }, 'Ook jouw logo hier? ', el('a', { href: '#', dataset: { form: 'sponsor' } }, 'Word sponsor'), '.'),
   );
   $$('[data-cowork] .cowork-logos').forEach((node) => node.replaceChildren(...coworkList(partners)));
+
+  // Advertentieplek midden op de pagina: zolang er geen eigen advertentie staat, het logo van de Diamond-partner.
+  const diamond = partners.find((p) => p.tier === 'diamond');
+  const ad = $('[data-ad-diamond]');
+  if (diamond && ad?.querySelector('.ad-ph')) {
+    ad.replaceChildren(el('p', { class: 'ad-label' }, 'In samenwerking met'), el('div', { class: 'ad-partner' }, partnerNode(diamond)));
+  }
 }
 
 /* ---------- nieuwsbrief ---------- */

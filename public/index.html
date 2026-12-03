@@ -229,6 +229,16 @@
       </dl>
     </section>
 
+    <!-- ============ ADVERTENTIE BEESTIG DIAMOND ============ -->
+    <!-- PLAATSHOUDER advertentie van de Diamond-sponsor, midden op de pagina.
+         Zodra er een Diamond-partner is (in /admin → Partners), toont de site hier automatisch zijn logo met link.
+         Een echte advertentie (beeld van 1600 × 400 pixels, liggend) zet je in public/img/ en vervang je hieronder door:
+         <a href="https://…" rel="noopener sponsored" target="_blank"><img src="/img/advertentie-diamond.jpg" width="1600" height="400" alt="…"></a> -->
+    <aside class="section-tight wrap ad-diamond" aria-label="Advertentie van onze Diamond-sponsor" data-ad-diamond data-reveal>
+      <p class="ad-label">In samenwerking met</p>
+      <a class="ad-ph" href="#sponsors"><strong>Advertentie Beestig Diamond</strong><span>Jouw boodschap hier, midden op de site. Bekijk de sponsorpakketten.</span></a>
+    </aside>
+
     <!-- ============ ETEN & DRINKEN ============ -->
     <section class="section wrap" id="eten" aria-labelledby="eten-titel">
       <div class="split split-reverse">
@@ -412,7 +422,12 @@
           </ul>
         </details>
       </div>
-      <p class="cta-row"><button class="btn btn-warm" type="button" data-form="actie">Start je eigen actie</button></p>
+      <div class="plein-ask" data-reveal>
+        <h3>Liever iets doen op het plein zelf?</h3>
+        <p>Een optreden met je koor, een workshop, iets verkopen of een animatie voor kinderen, in de serre of op het plein, ten voordele van het goede doel? Vertel ons wat je wilt doen en op welke dag. De organisatie bekijkt elke aanvraag en laat je weten of en wanneer het past.</p>
+        <p class="approval-note"><strong>Pas definitief na goedkeuring.</strong> Je krijgt een mail zodra je aanvraag goedgekeurd is.</p>
+      </div>
+      <p class="cta-row"><button class="btn btn-warm" type="button" data-form="actie">Start je eigen actie</button> <button class="btn btn-line" type="button" data-form="plein">Iets doen op het plein</button></p>
     </section>
 
     <!-- ============ NIEUWS ============ -->
@@ -569,7 +584,7 @@
             <tr><th scope="row">Beestig Brons</th><td class="price">€ 500</td><td>Gereserveerde plek met hapjes en € 250 drankbudget. Logo online, offline, op het LED-scherm en op sociale media.</td><td class="site-spot">"Met dank aan": klein logo op de sponsorwand</td></tr>
             <tr><th scope="row">Beestig Zilver</th><td class="price">€ 1.500</td><td>Alles van Brons, € 750 drankbudget en een video van max. 10 seconden op het LED-scherm.</td><td class="site-spot">"Met dank aan": middelgroot logo op de sponsorwand</td></tr>
             <tr class="is-hot"><th scope="row">Beestig Goud</th><td class="price">€ 3.000</td><td>Alles van Zilver, foodtruckmaaltijden, € 1.500 drankbudget en een brand activatie op het plein.</td><td class="site-spot">"In samenwerking met": logo met link bovenaan de site, onderaan de pagina en groot op de sponsorwand</td></tr>
-            <tr><th scope="row">Beestig Diamond</th><td class="price">€ 5.000</td><td>Alles van Goud, € 2.500 drankbudget, en je bent presenting partner.</td><td class="site-spot">"In samenwerking met": het grootste logo, als eerste bovenaan de site, onderaan de pagina en op de sponsorwand</td></tr>
+            <tr><th scope="row">Beestig Diamond</th><td class="price">€ 5.000</td><td>Alles van Goud, € 2.500 drankbudget, en je bent presenting partner.</td><td class="site-spot">"In samenwerking met": het grootste logo, als eerste bovenaan de site, onderaan de pagina en op de sponsorwand, plus een advertentie midden op de site</td></tr>
           </tbody>
         </table>
         <p class="cta-row center"><button class="btn btn-warm btn-big" type="button" data-form="sponsor">Ik wil sponsoren</button></p>
@@ -681,7 +696,7 @@
         <details id="faq-attest"><summary>Krijg ik een fiscaal attest?</summary><p>Nee. In België krijg je alleen belastingvermindering voor een gift van minstens € 40 per jaar aan een <strong>erkende instelling</strong> die een fiscaal attest uitreikt. Je gift gaat eerst naar Dekenij Beestig vzw, die de opbrengst daarna verdeelt over de vier goede doelen. Dekenij Beestig vzw kan geen fiscaal attest uitreiken, dus een gift via deze site geeft geen belastingvermindering. Je krijgt wel een bedankmail en een <strong>betaalbewijs</strong> dat je kan downloaden.</p></details>
         <details><summary>Ik ben zelfstandige. Kan ik mijn gift in mijn boekhouding zetten?</summary><p>Na je gift kan je een betaalbewijs downloaden met het bedrag, de datum, een referentie en de ontvanger. Daar kan je je bedrijfsnaam bij zetten. Of je de gift als kost mag inbrengen, hangt af van je situatie: vraag het na bij je boekhouder. Wil je in ruil zichtbaarheid voor je zaak? Kijk dan bij de <a href="#sponsors">sponsorpakketten</a>.</p></details>
         <details><summary>Kan ik ook cash geven?</summary><p>Ja, in het donatievarken in de serre of aan de bar. Wat ter plekke binnenkomt, tellen we elke dag mee op de teller.</p></details>
-        <details><summary>Ik wil zelf iets organiseren voor het goede doel. Kan dat?</summary><p>Graag! <a href="#" data-form="actie">Start je eigen actie</a>. Je krijgt een eigen pagina met teller die je kan delen, en via je account pas je ze zelf aan. Haal je cash op? Breng het binnen in de serre, dan tellen wij het mee voor jouw actie.</p></details>
+        <details><summary>Ik wil zelf iets organiseren voor het goede doel. Kan dat?</summary><p>Graag! Wil je iets doen op het plein of in de serre, zoals een optreden of een workshop? <a href="#" data-form="plein">Vraag het hier aan</a>: het is pas definitief na goedkeuring door de organisatie. Doe je iets elders, zoals taarten bakken of een loopje? <a href="#" data-form="actie">Start je eigen actie</a>. Je krijgt een eigen pagina met teller die je kan delen, en via je account pas je ze zelf aan. Haal je cash op? Breng het binnen in de serre, dan tellen wij het mee voor jouw actie.</p></details>
         <details><summary>Waarom zou ik een account maken?</summary><p>Hoeft niet. Maar met een account zie je je giften, inschrijvingen en shifts op één plek, en beheer je je eigen actie. Je logt in met een link in je mailbox, zonder wachtwoord. <a href="/account">Naar mijn account</a></p></details>
         <details><summary>Is het geschikt voor kinderen?</summary><p>Zeker. Zondag 20 december is het familiedag, met de Kerstman, kinderanimatie, grime en een kinderdisco.</p></details>
         <details><summary>Waarom zeggen jullie "jongeren zonder thuis" en niet "daklozen"?</summary><p>Omdat de meeste jongeren zonder thuis niet op straat slapen. Ze logeren bij vrienden, in de opvang of ergens tijdelijk. Ze hebben wel een dak, maar geen thuis.</p></details>

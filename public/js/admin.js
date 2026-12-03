@@ -12,6 +12,7 @@ const KINDS = {
   makers: 'Makersmarkt',
   vrijwilliger: 'Vrijwilligers',
   actie: 'Eigen acties',
+  plein: 'Iets doen op het plein',
   sponsor: 'Sponsors',
   contact: 'Berichten',
 };
