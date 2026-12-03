@@ -14,44 +14,79 @@ const newsletter = { label: 'Hou me op de hoogte via de nieuwsbrief', checkbox: 
 
 export const STATUSES = ['nieuw', 'bevestigd', 'wachtlijst', 'geannuleerd', 'afgehandeld', 'online'];
 
+/*
+ * De straten van de buurt rond de Oude Beestenmarkt (rood op het buurtplan van de organisatie).
+ * Alleen wie hier woont, kan zich inschrijven voor de kerstbrunch. Dezelfde lijst staat op de
+ * homepagina (#buurt); een test kijkt na dat beide gelijk blijven.
+ */
+export const NEIGHBOURHOOD_STREETS = [
+  'Bisdomkaai',
+  'Gebroeders van Eyckstraat',
+  'Gildestraat',
+  'Keizer Karelstraat',
+  'Kruideniersstraat',
+  'Oude Beestenmarkt',
+  'Pieter de Keyserestraat',
+  'Reep',
+  'Sint-Jacobsnieuwstraat',
+  'Zilverenberg',
+];
+
+/*
+ * Ticketbalie: zodra er een ticketpagina is, zet je de link hier (https://…). Dan toont het formulier
+ * een knop om meteen te betalen. Zolang het null is, schrijft men in en stuurt de organisatie een betaallink.
+ */
+export const TICKET_LINKS = { bingo: null, quiz: null };
+
 export const FORMS = {
   brunch: {
     title: 'Kerstbrunch voor de buurt',
-    intro: 'Zaterdag 19 december, van 11 tot 14 uur, in de kerstserre. Vrije bijdrage voor het goede doel.',
+    intro:
+      'Zaterdag 19 december, van 11 tot 14 uur, in de kerstserre. Gratis, alleen voor wie in de buurt van de Oude Beestenmarkt woont.',
     closes: '2026-12-16T23:59:59+01:00',
-    confirmation: 'Je bent ingeschreven voor de kerstbrunch op zaterdag 19 december, van 11 tot 14 uur, in de kerstserre op de Oude Beestenmarkt. De brunch is met vrije bijdrage: wat je geeft, gaat naar het goede doel.',
+    approval: true,
+    confirmation:
+      'We hebben je aanvraag voor de kerstbrunch goed ontvangen. Let op: ze is nog niet definitief. De organisatie kijkt eerst na of je in de buurt woont. Je krijgt een mail zodra je inschrijving goedgekeurd is. De brunch is zaterdag 19 december, van 11 tot 14 uur, in de kerstserre op de Oude Beestenmarkt, en is gratis.',
     fields: {
       name,
       email,
-      people: { label: 'Met hoeveel kom je?', int: [1, 10], required: true },
-      street: { label: 'In welke straat woon je?', max: 80, hint: 'Zo weten we welke buren er komen. Mag leeg blijven.' },
+      street: { label: 'Je straat', choice: NEIGHBOURHOOD_STREETS, required: true, autocomplete: 'address-line1', hint: 'Alleen de straten van de buurt. Je straat staat er niet bij? Stuur ons een bericht.' },
+      number: { label: 'Huisnummer (en bus)', max: 12, required: true, hint: 'Bijvoorbeeld: 12 of 4/001' },
+      people: { label: 'Met hoeveel personen kom je?', int: [1, 10], required: true },
       notes: { label: 'Dieetwensen of allergieën', max: 300, multiline: true },
       newsletter,
     },
   },
   quiz: {
     title: 'Quizmas: de Beestige Quiz',
-    intro: 'Dinsdag 22 december, van 19 tot 22 uur. De opbrengst van de inschrijvingen gaat naar het goede doel.',
+    intro: 'Dinsdag 22 december, van 19 tot 22 uur. Inschrijven kost € 20 per ploeg van maximaal 4 personen. Alles gaat naar het goede doel.',
     closes: '2026-12-22T16:00:00+01:00',
-    confirmation: 'We hebben je ploeg genoteerd voor Quizmas op dinsdag 22 december om 19 uur. De plaatsen zijn beperkt en buren krijgen voorrang: we bevestigen je plaats en de prijs per ploeg per mail.',
+    price: '€ 20 per ploeg (max. 4 personen)',
+    ticketUrl: TICKET_LINKS.quiz,
+    confirmation:
+      'We hebben je ploeg genoteerd voor Quizmas op dinsdag 22 december om 19 uur. Je plaats is pas zeker als je betaald hebt: we sturen je een betaallink van € 20 per ploeg. De plaatsen zijn beperkt en buren krijgen voorrang.',
     fields: {
       team: { label: 'Naam van je ploeg', max: 60, required: true },
       name,
       email,
-      people: { label: 'Aantal spelers', int: [1, 8], required: true },
+      people: { label: 'Aantal spelers (maximaal 4)', int: [1, 4], required: true },
       neighbour,
       newsletter,
     },
   },
   bingo: {
     title: 'Xmas Bingo',
-    intro: 'Maandag 21 december, van 19 tot 22 uur. De opbrengst van de kaarten gaat naar het goede doel.',
+    intro: 'Maandag 21 december, van 19 tot 22 uur. 10 rondes, met prijzen. Kies: € 25 all-in voor alle 10 rondes (vooraf betalen), of € 3 per ronde (ter plaatse betalen). Alles gaat naar het goede doel.',
     closes: '2026-12-21T16:00:00+01:00',
-    confirmation: 'We hebben je genoteerd voor de Xmas Bingo op maandag 21 december om 19 uur. De plaatsen zijn beperkt en buren krijgen voorrang: we bevestigen je plaats per mail.',
+    price: '€ 25 all-in (10 rondes) of € 3 per ronde',
+    ticketUrl: TICKET_LINKS.bingo,
+    confirmation:
+      'We hebben je genoteerd voor de Xmas Bingo op maandag 21 december om 19 uur. Koos je all-in (€ 25)? Dan sturen we je een betaallink, en je plaats is zeker zodra je betaald hebt. Koos je per ronde (€ 3)? Dan betaal je ter plaatse. De plaatsen zijn beperkt en buren krijgen voorrang.',
     fields: {
       name,
       email,
       people: { label: 'Met hoeveel kom je?', int: [1, 8], required: true },
+      ticket: { label: 'Hoe speel je?', choice: ['All-in: 10 rondes voor € 25, vooraf betalen', 'Per ronde: € 3, ter plaatse betalen'], required: true },
       neighbour,
       newsletter,
     },
@@ -72,7 +107,7 @@ export const FORMS = {
   },
   vrijwilliger: {
     title: 'Word vrijwilliger',
-    intro: 'Een uurtje achter de bar, soep scheppen, opbouwen of afbreken: elke hand helpt. Liever meteen een shift kiezen? Dat kan op de vrijwilligerspagina.',
+    intro: 'Duid aan op welke dagen je kan: één dag of meer. Een shift duurt 8 uur. Per dag krijg je € 40 vrijwilligersvergoeding, een maaltijd en drankbonnen. Liever meteen een shift kiezen? Dat kan op de vrijwilligerspagina.',
     closes: '2026-12-22T12:00:00+01:00',
     confirmation: 'Wat fijn dat je wilt helpen! We nemen contact met je op met de praktische afspraken en het dienstrooster.',
     fields: {
@@ -80,7 +115,7 @@ export const FORMS = {
       email,
       phone: { ...phone, hint: 'Handig om je snel te bereiken tijdens de vijf dagen.' },
       days: {
-        label: 'Wanneer kan je?',
+        label: 'Op welke dagen kan je? (één of meer)',
         multi: ['Opbouw (14–17 december)', 'Vr 18 december', 'Za 19 december', 'Zo 20 december', 'Ma 21 december', 'Di 22 december', 'Afbraak (23 december)'],
         required: true,
       },
@@ -186,9 +221,19 @@ export function parseRegistration(body, now = new Date()) {
 /** Wat de browser nodig heeft om de formulieren te tonen. */
 export function publicForms(now = new Date()) {
   return Object.fromEntries(
-    Object.entries(FORMS).map(([kind, { title, intro, closes, confirmation, fields }]) => [
+    Object.entries(FORMS).map(([kind, { title, intro, closes, confirmation, fields, approval, price, ticketUrl }]) => [
       kind,
-      { title, intro, confirmation, closes: closes ?? null, closed: Boolean(closes && now > new Date(closes)), fields },
+      {
+        title,
+        intro,
+        confirmation,
+        closes: closes ?? null,
+        closed: Boolean(closes && now > new Date(closes)),
+        fields,
+        approval: Boolean(approval),
+        price: price ?? null,
+        ticketUrl: ticketUrl ?? null,
+      },
     ]),
   );
 }
@@ -243,7 +288,25 @@ export async function registrationsForEmail(email) {
     `select id, kind, people, data, status, created_at from registrations where email = $1 order by created_at desc`,
     [normalizeEmail(email)],
   );
-  return rows.map((r) => ({ id: r.id, kind: r.kind, title: FORMS[r.kind]?.title ?? r.kind, people: r.people, status: r.status, createdAt: r.created_at, summary: describe(r.kind, r.data) }));
+  return rows.map((r) => ({
+    id: r.id,
+    kind: r.kind,
+    title: FORMS[r.kind]?.title ?? r.kind,
+    people: r.people,
+    status: r.status,
+    statusLabel: statusLabel(r.kind, r.status),
+    createdAt: r.created_at,
+    summary: describe(r.kind, r.data),
+  }));
+}
+
+/** Leesbare status voor de bezoeker. Bij de kerstbrunch: pas definitief na goedkeuring. */
+export function statusLabel(kind, status) {
+  if (!FORMS[kind]?.approval) return status;
+  if (status === 'nieuw') return 'wacht op goedkeuring';
+  if (status === 'bevestigd') return 'goedgekeurd';
+  if (status === 'afgehandeld') return 'niet goedgekeurd';
+  return status;
 }
 
 /** Per soort: aantal actieve inschrijvingen en personen (zonder geannuleerde). */

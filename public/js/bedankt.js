@@ -29,6 +29,8 @@ async function checkGift(attempt = 0) {
       shareText = `Ik steunde "${gift.projectName}" voor Gentse jongeren zonder thuis. Doe je mee?`;
       wireShare();
     }
+    $('#receipt-link a').href = `/betaalbewijs?session_id=${encodeURIComponent(sessionId)}`;
+    $('#receipt-link').hidden = false;
     sparkBurst({ y: innerHeight * 0.35, count: 140 });
     loadCounter();
   } else if (gift.status === 'processing' && attempt < 10) {

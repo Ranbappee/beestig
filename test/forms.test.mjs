@@ -7,12 +7,12 @@ const before = new Date('2026-12-02T12:00:00+01:00');
 
 test('brunch: geldige inschrijving wordt opgeschoond', () => {
   const result = parseRegistration(
-    { kind: 'brunch', name: '  An Peeters ', email: 'An@Example.BE', people: '3', street: 'Reep', notes: 'Veggie\nen glutenvrij' },
+    { kind: 'brunch', name: '  An Peeters ', email: 'An@Example.BE', people: '3', street: 'Reep', number: ' 12 ', notes: 'Veggie\nen glutenvrij' },
     before,
   );
   assert.deepEqual(result, {
     kind: 'brunch',
-    data: { name: 'An Peeters', email: 'an@example.be', people: 3, street: 'Reep', notes: 'Veggie\nen glutenvrij', newsletter: false },
+    data: { name: 'An Peeters', email: 'an@example.be', street: 'Reep', number: '12', people: 3, notes: 'Veggie\nen glutenvrij', newsletter: false },
   });
 });
 
@@ -25,17 +25,18 @@ test('eigen actie: links in naam of uitleg worden geweigerd, doel is optioneel',
 });
 
 test('verplichte velden, foute mail en aantallen worden geweigerd', () => {
-  assert.match(parseRegistration({ kind: 'brunch', email: 'a@b.be', people: 2 }, before).error, /naam/i);
-  assert.match(parseRegistration({ kind: 'brunch', name: 'A', email: 'geen-mail', people: 2 }, before).error, /e-mail/i);
-  assert.match(parseRegistration({ kind: 'brunch', name: 'A', email: 'a@b.be', people: 0 }, before).error, /tussen/);
-  assert.match(parseRegistration({ kind: 'brunch', name: 'A', email: 'a@b.be', people: 2.5 }, before).error, /tussen/);
+  const adres = { street: 'Gildestraat', number: '3' };
+  assert.match(parseRegistration({ kind: 'brunch', email: 'a@b.be', people: 2, ...adres }, before).error, /naam/i);
+  assert.match(parseRegistration({ kind: 'brunch', name: 'A', email: 'geen-mail', people: 2, ...adres }, before).error, /e-mail/i);
+  assert.match(parseRegistration({ kind: 'brunch', name: 'A', email: 'a@b.be', people: 0, ...adres }, before).error, /tussen/);
+  assert.match(parseRegistration({ kind: 'brunch', name: 'A', email: 'a@b.be', people: 2.5, ...adres }, before).error, /tussen/);
   assert.ok(parseRegistration({ kind: 'bestaat-niet' }, before).error);
   assert.ok(parseRegistration(null, before).error);
 });
 
 test('na de deadline is de brunch dicht, de rest niet', () => {
   const late = new Date('2026-12-17T08:00:00+01:00');
-  assert.match(parseRegistration({ kind: 'brunch', name: 'A', email: 'a@b.be', people: 2 }, late).error, /afgesloten/);
+  assert.match(parseRegistration({ kind: 'brunch', name: 'A', email: 'a@b.be', people: 2, street: 'Reep', number: '1' }, late).error, /afgesloten/);
   assert.equal(publicForms(late).brunch.closed, true);
   assert.equal(publicForms(late).quiz.closed, false);
   assert.ok(parseRegistration({ kind: 'contact', name: 'A', email: 'a@b.be', topic: 'Pers', message: 'Hallo' }, late).data);

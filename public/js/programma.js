@@ -1,6 +1,7 @@
 // /programma: het volledige programma als tijdlijn per dag, met inschrijven en "in je agenda".
 import { $, $$, el, getJson, initAccountNav, minutes, nowInGent, nowPlaying } from './common.js';
 import { reveal } from './motion.js';
+import { cafeBlock, DAYS } from './per-cafe.js';
 import { wireRegistrations } from './register.js';
 
 const PLACE = 'Kerstserre, Oude Beestenmarkt, 9000 Gent';
@@ -127,6 +128,7 @@ function renderDay(day, index, forms, { date, now }) {
       ),
     ),
     items.length ? el('ol', { class: 'prog-line' }, ...items) : el('p', { class: 'prog-desc' }, 'Het programma van deze dag volgt.'),
+    cafeBlock(day.day),
   );
 }
 
@@ -216,9 +218,15 @@ async function init() {
   countdown(date);
   const [content, forms] = await Promise.all([getJson('/api/content?type=program').catch(() => null), getJson('/api/register').catch(() => null)]);
   $('#prog-loading').remove();
+  // Dag 0 (donderdag) staat vast in de HTML; ook daar komt het blok per café bij.
+  $('#dag-2026-12-17').append(cafeBlock('2026-12-17'));
   if (!content?.program?.length) {
     $('#prog-error').hidden = false;
     $('#signup-grid').replaceChildren();
+    // Zonder programma toch de dagen tonen, met de plaatsen per café en voor het goede doel.
+    const empty = DAYS.slice(1).map((day) => ({ day, title: longDate(day, { weekday: 'long', day: 'numeric', month: 'long' }), items: [] }));
+    $('#prog').append(...empty.map((day, i) => renderDay(day, i, forms, { date, now: [] })));
+    reveal();
     return;
   }
   const days = content.program;

@@ -17,7 +17,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" type="image/webp" href="/img/drukte.webp" imagesrcset="/img/drukte-600.webp 600w, /img/drukte.webp 933w" imagesizes="(max-width: 860px) 82vw, 34vw">
+  <link rel="preload" as="image" type="image/jpeg" href="/img/beestig-festival.jpg" imagesrcset="/img/beestig-festival-800.jpg 800w, /img/beestig-festival.jpg 1400w" imagesizes="(max-width: 860px) 82vw, 34vw">
   <link rel="stylesheet" href="/styles.css">
   <script>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json">
@@ -72,10 +72,11 @@
     </a>
 
     <nav class="nav wrap" aria-label="Hoofdmenu">
-      <a class="nav-brand" href="#top">Beestig<span>Warme Winter</span></a>
+      <a class="nav-brand" href="#top"><img class="nav-logo" src="/img/logo-dekenij.png" width="321" height="400" alt="">Beestig<span>Warme Winter</span></a>
       <div class="nav-links">
         <a href="#programma">Programma</a>
         <a href="#praktisch">Praktisch</a>
+        <a href="#buurt">Buren</a>
         <a href="#goede-doel">Goede doel</a>
         <a href="/nieuws">Nieuws</a>
         <a href="/vrijwilligers">Vrijwilligers</a>
@@ -86,6 +87,7 @@
 
     <div class="hero-body wrap">
       <div class="hero-text">
+        <p class="hero-brand intro-in" style="--i:0"><img src="/img/logo-dekenij.png" width="321" height="400" alt="Dekenij Beestig"><span>een project van<br><strong>Dekenij Beestig</strong></span></p>
         <p class="eyebrow intro-in" style="--i:0"><span class="dot" aria-hidden="true"></span> <span id="countdown">Vr 18 t.e.m. di 22 december 2026</span></p>
         <h1 class="hero-title">
           <span class="line" style="--i:1">Een</span>
@@ -103,6 +105,8 @@
           <a class="btn btn-warm btn-big" href="#doneer">Geef warmte</a>
           <a class="btn btn-line" href="#programma">Bekijk het programma</a>
         </p>
+        <!-- PLAATSHOUDER presenting partner (Beestig Diamond). Wordt automatisch gevuld vanuit /admin → Partners (pakket Diamond). -->
+        <p class="presenting intro-in" style="--i:9" data-presenting><span>Mogelijk gemaakt door</span> <a href="#sponsors" class="presenting-ph">jouw zaak? Word presenting partner</a></p>
         <ul class="facts intro-in" style="--i:9" aria-label="In het kort">
           <li><strong>Waar</strong> Oude Beestenmarkt, Gent</li>
           <li><strong>Wanneer</strong> 18 t.e.m. 22 december</li>
@@ -111,8 +115,8 @@
         </ul>
       </div>
       <figure class="hero-photos intro-in" style="--i:4">
-        <img class="photo-main" src="/img/drukte.webp" srcset="/img/drukte-600.webp 600w, /img/drukte.webp 933w" sizes="(max-width: 860px) 82vw, 34vw" width="933" height="1400" fetchpriority="high" alt="Een volle, warm verlichte bar met mensen die samen klinken en drankjes delen.">
-        <img class="photo-small" src="/img/proost.webp" srcset="/img/proost-600.webp 600w, /img/proost.webp 1100w" sizes="(max-width: 860px) 42vw, 18vw" width="1100" height="1375" alt="Handen die met bierglazen klinken in de winterzon.">
+        <img class="photo-main" src="/img/beestig-festival.jpg" srcset="/img/beestig-festival-800.jpg 800w, /img/beestig-festival.jpg 1400w" sizes="(max-width: 860px) 82vw, 34vw" width="1400" height="933" fetchpriority="high" alt="Beestig op de Oude Beestenmarkt tijdens de Gentse Feesten: een volle plein voor het houten podium, iedereen met de handen in de lucht.">
+        <img class="photo-small" src="/img/plein-800.webp" srcset="/img/plein-800.webp 800w, /img/plein.webp 1600w" sizes="(max-width: 860px) 42vw, 18vw" width="1600" height="1200" alt="De terrassen op de Oude Beestenmarkt in de zon, tussen de bomen.">
         <figcaption class="sticker">Elke drank<br>helpt mee</figcaption>
       </figure>
     </div>
@@ -156,6 +160,7 @@
         <p class="kicker">Programma</p>
         <h2 id="programma-titel">Elke dag een ander verhaal</h2>
         <p class="intro">De toegang is gratis. Elke dag neemt een Gentse radio de serre over en kan je verzoeknummertjes aanvragen voor het goede doel, en stelt een van de vier organisaties zich voor. Het programma groeit nog: kom gerust terug.</p>
+        <p class="intro small">Op de <a href="/programma">programmapagina</a> zie je per dag ook wat er bij elk café te doen is, en welk goed doel die dag in de kijker staat.</p>
       </div>
 
       <div class="day-zero" data-date="2026-12-17" data-reveal>
@@ -186,7 +191,7 @@
       </ol>
 
       <div class="prog-after" data-reveal>
-        <p class="signup-line"><span>Inschrijven voor</span> <a href="#" data-form="brunch">de kerstbrunch</a>, <a href="#" data-form="bingo">de bingo</a>, <a href="#" data-form="quiz">de quiz</a> of <a href="#" data-form="makers">een standje op de makersmarkt</a>.</p>
+        <p class="signup-line"><span>Inschrijven voor</span> <a href="#buurt">de kerstbrunch</a> (gratis, voor buren), <a href="#" data-form="bingo">de bingo</a>, <a href="#" data-form="quiz">de quiz</a> of <a href="#" data-form="makers">een standje op de makersmarkt</a>.</p>
         <a class="btn btn-line" href="/programma">Volledig programma <span aria-hidden="true">→</span></a>
       </div>
     </section>
@@ -196,100 +201,30 @@
       <div data-reveal>
         <p class="kicker">Grondplan</p>
         <h2 id="grondplan-titel">Zo ziet de serre eruit</h2>
-        <p class="intro">Een verwarmde kerstserre van 65 bij 12 meter, tussen de twee rijen bomen op het plein. Tik of ga met je muis over een plek voor meer uitleg.</p>
-        <p class="swipe-hint" aria-hidden="true">← Schuif opzij om het hele plan te zien →</p>
+        <p class="intro">Een verwarmde kerstserre van 65 bij 12 meter, tussen de twee rijen bomen op het plein.</p>
       </div>
 
-      <div class="plan-scroll" tabindex="0" aria-label="Grondplan, scroll opzij om alles te zien" data-reveal>
-        <svg class="plan" viewBox="-9 -5 80 21.5" role="img" aria-labelledby="plan-title">
-          <title id="plan-title">Grondplan van de kerstserre op de Oude Beestenmarkt</title>
-          <defs>
-            <pattern id="hatch" width="0.8" height="0.8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <line x1="0" y1="0" x2="0" y2="0.8" stroke="#c9b9ad" stroke-width="0.25"/>
-            </pattern>
-          </defs>
-
-          <text class="plan-note" x="0" y="-3.9">↑ Gevels en terrassen van de cafés</text>
-          <rect x="0" y="-3.4" width="65" height="1" fill="url(#hatch)"/>
-          <g class="trees" aria-hidden="true">
-            <circle cx="2" cy="-1.2" r="0.5"/><circle cx="14" cy="-1.2" r="0.5"/><circle cx="26" cy="-1.2" r="0.5"/><circle cx="38" cy="-1.2" r="0.5"/><circle cx="50" cy="-1.2" r="0.5"/><circle cx="62" cy="-1.2" r="0.5"/>
-            <circle cx="2" cy="13.2" r="0.5"/><circle cx="14" cy="13.2" r="0.5"/><circle cx="26" cy="13.2" r="0.5"/><circle cx="38" cy="13.2" r="0.5"/><circle cx="50" cy="13.2" r="0.5"/><circle cx="62" cy="13.2" r="0.5"/>
-          </g>
-
-          <rect class="tent" x="0" y="0" width="65" height="12" rx="0.3" pathLength="1"/>
-          <text class="plan-big" x="32.5" y="7.4" text-anchor="middle">VERWARMDE KERSTSERRE</text>
-
-          <g class="zone" data-zone="terras" tabindex="0" role="button" aria-label="Terras">
-            <rect class="z-terras" x="6" y="0" width="52" height="5"/>
-            <g class="passage"><rect x="6.5" y="0" width="3" height="5"/><rect x="18.5" y="0" width="3" height="5"/><rect x="30.5" y="0" width="3" height="5"/><rect x="42.5" y="0" width="3" height="5"/><rect x="54.5" y="0" width="3" height="5"/></g>
-            <text x="15" y="2.9" text-anchor="middle">Terras</text>
-            <text x="27" y="2.9" text-anchor="middle">Terras</text>
-            <text x="39" y="2.9" text-anchor="middle">Terras</text>
-            <text x="51" y="2.9" text-anchor="middle">Terras</text>
-          </g>
-
-          <g class="zone" data-zone="jenever" tabindex="0" role="button" aria-label="Jeneverkot">
-            <rect class="z-jenever" x="0" y="0" width="3" height="3"/>
-            <text x="1.5" y="1.8" text-anchor="middle" class="small-t">Jenever</text>
-          </g>
-
-          <g class="zone" data-zone="podium" tabindex="0" role="button" aria-label="Podium">
-            <rect class="z-podium" x="61" y="2" width="4" height="5"/>
-            <text x="63" y="4.8" text-anchor="middle">Podium</text>
-          </g>
-
-          <g class="zone" data-zone="food" tabindex="0" role="button" aria-label="Foodstanden">
-            <rect class="z-food" x="6.5" y="9" width="4" height="3"/><rect class="z-food" x="10.5" y="9" width="4" height="3"/><rect class="z-food" x="14.5" y="9" width="4" height="3"/><rect class="z-food" x="18.5" y="9" width="4" height="3"/><rect class="z-food" x="22.5" y="9" width="4" height="3"/>
-            <text x="16.5" y="10.85" text-anchor="middle">Foodstanden</text>
-          </g>
-
-          <g class="zone" data-zone="bar" tabindex="0" role="button" aria-label="Bar">
-            <rect class="z-bar" x="29.5" y="9" width="15" height="3"/>
-            <text x="37" y="10.85" text-anchor="middle">Bar</text>
-          </g>
-
-          <g class="zone" data-zone="kerstboom" tabindex="0" role="button" aria-label="Kerstboom">
-            <circle class="z-tree" cx="46.6" cy="10.5" r="1.5"/>
-            <text x="46.6" y="8.3" text-anchor="middle" class="small-t">Kerstboom</text>
-          </g>
-
-          <g class="zone" data-zone="beer" tabindex="0" role="button" aria-label="Belgian beer bar">
-            <rect class="z-beer" x="48.5" y="9" width="6" height="3"/>
-            <text x="51.5" y="10.85" text-anchor="middle" class="small-t">Beer bar</text>
-          </g>
-
-          <g class="zone" data-zone="ingang" tabindex="0" role="button" aria-label="Ingang">
-            <line class="exit" x1="0" y1="4.5" x2="0" y2="7.5"/>
-            <text x="-0.9" y="6.3" text-anchor="end" class="exit-t">Ingang →</text>
-          </g>
-
-          <g class="zone" data-zone="nooduitgang" tabindex="0" role="button" aria-label="Nooduitgangen">
-            <line class="exit" x1="6.5" y1="0" x2="9.5" y2="0"/><line class="exit" x1="18.5" y1="0" x2="21.5" y2="0"/><line class="exit" x1="30.5" y1="0" x2="33.5" y2="0"/><line class="exit" x1="42.5" y1="0" x2="45.5" y2="0"/><line class="exit" x1="54.5" y1="0" x2="57.5" y2="0"/>
-            <line class="exit" x1="26.5" y1="12" x2="29.5" y2="12"/>
-            <line class="exit" x1="65" y1="8.5" x2="65" y2="11.5"/>
-          </g>
-
-          <g class="zone" data-zone="wc" tabindex="0" role="button" aria-label="Toiletten">
-            <rect class="z-wc" x="66" y="-3.6" width="3" height="1.8" rx="0.2"/>
-            <text x="67.5" y="-2.35" text-anchor="middle" class="small-t">WC</text>
-            <circle class="z-wc" cx="-3.2" cy="14" r="1"/>
-            <text x="-3.2" y="14.3" text-anchor="middle" class="small-t">WC</text>
-          </g>
-
-          <text class="plan-note" x="0" y="15.6">↓ Kant van het plein · schematisch plan, kan nog wijzigen</text>
-        </svg>
-      </div>
+      <!-- Grondplan van Marketing & Communicatie (Copain), 03/12/2026. Liggend op een groot scherm, staand op gsm. -->
+      <figure class="plan-figure" data-reveal>
+        <a href="/img/grondplan.jpg" target="_blank" rel="noopener" aria-label="Grondplan groot openen">
+          <picture>
+            <source media="(max-width: 700px)" srcset="/img/grondplan-gsm.jpg" width="720" height="2040">
+            <img src="/img/grondplan.jpg" srcset="/img/grondplan-1000.jpg 1000w, /img/grondplan.jpg 1600w" sizes="(max-width: 1200px) 100vw, 1200px" width="1600" height="800" loading="lazy" decoding="async" alt="Grondplan van de verwarmde kerstserre op de Oude Beestenmarkt. De ingang is aan de korte kant bij de Piscine, met daar het jeneverkot en een groot scherm. Langs de kant van het plein staan de oesterkraam, het pannenkoekenhuis, burgers, fondue, de grote drankstand, de kerstboom en de Belgian beer bar. Langs de kant van de cafés (Bar Blue, Claw, Café Copain en Club Copain, BarBroos en Guido) loopt het terras met tafels en stoelen. Achteraan staat het podium. Toiletten buiten de serre, bij de ingang en achter het podium.">
+          </picture>
+        </a>
+        <figcaption class="small">Indicatief plan: de tent is 65 bij 12 meter, de omgeving is schematisch. Klik op het plan om het groot te bekijken.</figcaption>
+      </figure>
 
       <dl class="legend" id="legend">
         <div data-zone="ingang"><dt>Ingang</dt><dd>De hoofdingang van de serre, aan de korte kant. Ook een nooduitgang.</dd></div>
         <div data-zone="terras"><dt>Terras</dt><dd>52 meter tafels en stoelen langs de gevels. Vijf open doorgangen leiden rechtstreeks naar de cafés.</dd></div>
-        <div data-zone="bar"><dt>Bar</dt><dd>De grote gezamenlijke bar: bier, glühwein, (Irish) koffie en warme choco. 5% van de omzet gaat naar het goede doel.</dd></div>
-        <div data-zone="food"><dt>Foodstanden</dt><dd>Vijf standen met raclette, fondue en tartiflette van ROK, oesters en zeevruchten, Bok Burgers, pannenkoeken en wafels.</dd></div>
+        <div data-zone="bar"><dt>Drankstand</dt><dd>De grote gezamenlijke bar: bier, glühwein, (Irish) koffie en warme choco. 5% van de omzet gaat naar het goede doel.</dd></div>
+        <div data-zone="food"><dt>Foodstanden</dt><dd>Standen met fondue, raclette en tartiflette van ROK, oesters en zeevruchten, Bok Burgers, pannenkoeken en wafels.</dd></div>
         <div data-zone="jenever"><dt>Jeneverkot</dt><dd>Een borrel jenever om op te warmen.</dd></div>
         <div data-zone="beer"><dt>Belgian beer bar</dt><dd>Belgische bieren van de tap en uit de fles.</dd></div>
         <div data-zone="kerstboom"><dt>Kerstboom</dt><dd>Versierd door de leerlingen van De Oogappel en het Sint-Lievenscollege.</dd></div>
         <div data-zone="podium"><dt>Podium</dt><dd>Hier spelen de DJ's en de bands, zingt het kerstkoor en worden de bingo en de quiz gepresenteerd.</dd></div>
-        <div data-zone="wc"><dt>Toiletten</dt><dd>Achteraan de serre.</dd></div>
+        <div data-zone="wc"><dt>Toiletten</dt><dd>Buiten de serre: bij de ingang (aan de Piscine) en achter het podium.</dd></div>
         <div data-zone="nooduitgang"><dt>Nooduitgangen</dt><dd>Aan alle kanten van de serre. Hou ze altijd vrij.</dd></div>
       </dl>
     </section>
@@ -315,8 +250,10 @@
           </div>
         </div>
         <div class="photo-stack" data-reveal style="--i:1">
-          <img class="tilt-left parallax" src="/img/oesters.webp" srcset="/img/oesters-480.webp 480w, /img/oesters.webp 720w" sizes="(max-width: 860px) 46vw, 22vw" width="720" height="1280" loading="lazy" alt="Een schotel verse oesters op een terrastafel op het plein.">
-          <img class="tilt-right parallax" src="/img/samen.webp" srcset="/img/samen-600.webp 600w, /img/samen.webp 1000w" sizes="(max-width: 860px) 46vw, 22vw" width="1000" height="1333" loading="lazy" alt="Mensen die samen aan een lange, warm verlichte tafel eten.">
+          <!-- PLAATSHOUDER: foto van de foodstanden of de bar in de serre. Nog geen bruikbare foto gevonden in de Drive van Dekenij Beestig. -->
+          <figure class="photo-ph tilt-left"><span>Foto volgt</span><small>De foodstanden in de serre</small></figure>
+          <!-- PLAATSHOUDER: foto van de terrassen op de Beestenmarkt in de winter, of van de gezamenlijke bar. -->
+          <figure class="photo-ph tilt-right"><span>Foto volgt</span><small>Samen aan tafel op de Beestenmarkt</small></figure>
         </div>
       </div>
     </section>
@@ -424,7 +361,7 @@
           <button class="btn btn-warm btn-big" type="submit">Geef<span data-submit-amount></span></button>
           <p class="form-error" role="alert"></p>
           <p class="small pay-note"><svg class="lock" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7zm2 0h4V5a2 2 0 0 0-4 0z"/></svg> Veilig betalen via Stripe met Bancontact, kaart, Apple Pay of Google Pay. Je krijgt een bedankmail met wat er met je geld gebeurt.</p>
-          <p class="small">Voor giften aan deze actie krijg je geen fiscaal attest.</p>
+          <p class="small">Na je gift krijg je een <strong>betaalbewijs</strong> dat je kan afdrukken of bewaren, bijvoorbeeld voor je boekhouding. Dat is geen fiscaal attest: een gift aan deze actie geeft geen belastingvermindering. <a href="#faq-attest">Waarom niet?</a></p>
         </form>
 
         <div class="donate-side">
@@ -488,6 +425,100 @@
       <p class="cta-row"><a class="btn btn-line" href="/nieuws">Al het nieuws</a></p>
     </section>
 
+    <!-- ============ BUURT: KERSTBRUNCH EN BUURTKAART ============ -->
+    <section class="section wrap" id="buurt" aria-labelledby="buurt-titel">
+      <div class="split buurt-split">
+        <div data-reveal>
+          <p class="kicker">Voor de buren</p>
+          <h2 id="buurt-titel">Kerstbrunch voor de buurt</h2>
+          <p class="lead-text">Zaterdag 19 december, van 11 tot 14 uur, in de kerstserre. Gratis, voor iedereen die rond de Oude Beestenmarkt woont.</p>
+          <p>Schrijf je in met je adres en met hoeveel personen je komt. Inschrijven kan tot en met woensdag 16 december.</p>
+          <p class="approval-note"><strong>Pas definitief na goedkeuring.</strong> De brunch is alleen voor buurtbewoners. Na je inschrijving kijkt de organisatie na of je adres in de buurt ligt. Je krijgt een mail zodra je inschrijving goedgekeurd is.</p>
+          <p><button class="btn btn-warm" type="button" data-form="brunch">Schrijf je in voor de brunch</button></p>
+          <h3 class="h4">Dit zijn de straten van de buurt</h3>
+          <!-- Zelfde lijst als NEIGHBOURHOOD_STREETS in api/_lib/forms.js (een test kijkt dat na). -->
+          <ul class="streets" id="streets">
+            <li>Bisdomkaai</li>
+            <li>Gebroeders van Eyckstraat</li>
+            <li>Gildestraat</li>
+            <li>Keizer Karelstraat</li>
+            <li>Kruideniersstraat</li>
+            <li>Oude Beestenmarkt</li>
+            <li>Pieter de Keyserestraat</li>
+            <li>Reep</li>
+            <li>Sint-Jacobsnieuwstraat</li>
+            <li>Zilverenberg</li>
+          </ul>
+          <p class="small">Woon je net buiten deze straten? <a href="#" data-form="contact">Stuur ons een bericht</a>, dan bekijken we het samen.</p>
+        </div>
+        <figure class="buurtkaart" data-reveal style="--i:1">
+          <!-- Schematische buurtkaart, getekend naar het buurtplan van de organisatie. Communicatie werkt aan een uitgewerkt grondplan: vervang deze tekening dan. -->
+          <svg viewBox="0 0 1616 1436" role="img" aria-labelledby="kaart-titel kaart-uitleg">
+            <title id="kaart-titel">Buurtkaart rond de Oude Beestenmarkt</title>
+            <desc id="kaart-uitleg">De straten van de buurt zijn oranje aangeduid: Gildestraat, Sint-Jacobsnieuwstraat, Kruideniersstraat, Zilverenberg, Oude Beestenmarkt, Bisdomkaai, Reep, een stuk van de Keizer Karelstraat, de Gebroeders van Eyckstraat en een blok aan de Pieter de Keyserestraat. De kerstserre staat op het plein van de Oude Beestenmarkt.</desc>
+            <rect class="k-bg" width="1616" height="1436"/>
+            <path class="k-water" d="M-40 1480 C 230 1100 440 870 650 750 S 1030 540 1280 420 S 1530 290 1660 240"/>
+            <path class="k-water-big" d="M1470 -10 L1626 -10 L1626 330 C 1580 300 1520 240 1470 150 Z"/>
+            <path class="k-green" d="M560 585 L905 382 L975 440 L620 650 Z"/>
+            <path class="k-green" d="M1060 610 L1415 445 L1450 815 L1100 822 Z"/>
+            <g class="k-street">
+              <path d="M195 195 L805 15"/>
+              <path d="M110 150 L560 680 L950 1450"/>
+              <path d="M530 200 L725 420"/>
+              <path d="M840 40 L915 340"/>
+              <path d="M520 560 L900 340"/>
+              <path d="M915 385 L1490 125"/>
+              <path d="M555 690 L-10 1340"/>
+              <path d="M660 875 C 450 1050 250 1250 130 1450"/>
+              <path d="M690 990 L1626 1068"/>
+              <path d="M1420 330 L1470 830 L1540 1110"/>
+              <path d="M690 815 L1000 610"/>
+              <path d="M1040 590 L1430 405"/>
+              <path d="M1060 985 C 1060 860 1080 835 1125 835 L1478 835"/>
+              <path d="M130 530 L430 750"/>
+            </g>
+            <g class="k-zone">
+              <path d="M245 240 L800 72 L868 330 L522 548 Z"/>
+              <path d="M1095 870 L1478 870 L1518 1008 L1095 970 Z"/>
+            </g>
+            <g class="k-hl">
+              <path d="M195 195 L805 15"/>
+              <path d="M180 232 L560 680"/>
+              <path d="M530 200 L725 420"/>
+              <path d="M840 40 L915 340"/>
+              <path d="M520 560 L900 340"/>
+              <path d="M930 380 L1490 128"/>
+              <path d="M555 690 L-10 1340"/>
+              <path d="M660 875 C 450 1050 250 1250 130 1450"/>
+              <path d="M655 872 L722 1012"/>
+              <path d="M780 1000 L1540 1063"/>
+              <path d="M1095 870 L1478 870 L1518 1008 L1095 970 Z"/>
+            </g>
+            <g class="k-serre" transform="rotate(-30 765 515)">
+              <rect x="615" y="493" width="300" height="44" rx="8"/>
+              <text x="765" y="523" text-anchor="middle">KERSTSERRE</text>
+            </g>
+            <g class="k-label">
+              <text transform="translate(395 150) rotate(-16)">Gildestraat</text>
+              <text transform="translate(255 300) rotate(50)">Sint-Jacobsnieuwstraat</text>
+              <text transform="translate(565 262) rotate(48)">Kruideniersstraat</text>
+              <text transform="translate(895 110) rotate(76)">Zilverenberg</text>
+              <text transform="translate(560 505) rotate(-30)">Oude Beestenmarkt</text>
+              <text transform="translate(1120 265) rotate(-24)">Oude Beestenmarkt</text>
+              <text transform="translate(190 1090) rotate(-49)">Bisdomkaai</text>
+              <text transform="translate(470 1150) rotate(-47)">Reep</text>
+              <text transform="translate(735 1120) rotate(62)">Keizer Karelstraat</text>
+              <text transform="translate(905 1050) rotate(4)">Gebroeders van Eyckstraat</text>
+              <text transform="translate(1505 470) rotate(84)">Pieter de Keyserestraat</text>
+              <text class="k-other" transform="translate(1150 560) rotate(-25)">Nieuwbrugkaai</text>
+              <text class="k-water-t" transform="translate(830 660) rotate(-30)">de Reep</text>
+            </g>
+          </svg>
+          <figcaption><span class="k-key"></span> Straten van de buurt · schematisch plan, niet op schaal</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <!-- ============ PRAKTISCH (en voor de buren) ============ -->
     <section class="section wrap" id="praktisch" aria-labelledby="praktisch-titel">
       <div data-reveal>
@@ -517,7 +548,7 @@
         <div id="buren">
           <dt>Voor de buren</dt>
           <dd>
-            Muziek tot 24 uur op vrijdag, 23 uur op zaterdag en 22 uur op zondag; maandag en dinsdag alleen rustige achtergrondmuziek. Leveringen buiten de openingsuren, de doorgang voor hulpdiensten blijft vrij, en elke dag kuisen we het plein op. Buren krijgen voorrang bij de quiz en de bingo en zijn welkom op de <a href="#" data-form="brunch">kerstbrunch</a> (zaterdag 19 december, vrije bijdrage).
+            Muziek tot 24 uur op vrijdag, 23 uur op zaterdag en 22 uur op zondag; maandag en dinsdag alleen rustige achtergrondmuziek. Leveringen buiten de openingsuren, de doorgang voor hulpdiensten blijft vrij, en elke dag kuisen we het plein op. Buren krijgen voorrang bij de quiz en de bingo en zijn welkom op de gratis <a href="#buurt">kerstbrunch voor de buurt</a> (zaterdag 19 december, na goedkeuring van je inschrijving).
             <span class="small">Een vraag of een probleem? Spreek ons aan op het plein, of <a href="#" data-form="contact">stuur een bericht</a>.</span>
           </dd>
         </div>
@@ -533,17 +564,35 @@
           <p class="intro">Als sponsor krijg je zichtbaarheid én steun je Gentse jongeren zonder thuis. De helft van je bijdrage krijg je terug als budget voor een gereserveerde plek in de serre, op een dag naar keuze. De andere helft is je schenking.</p>
         </div>
         <table class="packs-table" data-reveal>
-          <thead><tr><th scope="col">Pakket</th><th scope="col">Bijdrage</th><th scope="col">Wat je krijgt</th></tr></thead>
+          <thead><tr><th scope="col">Pakket</th><th scope="col">Bijdrage</th><th scope="col">Wat je krijgt</th><th scope="col">Op deze site</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Beestig Brons</th><td class="price">€ 500</td><td>Gereserveerde plek met hapjes en € 250 drankbudget. Logo online, offline, op het LED-scherm en op sociale media.</td></tr>
-            <tr><th scope="row">Beestig Zilver</th><td class="price">€ 1.500</td><td>Alles van Brons, € 750 drankbudget en een video van max. 10 seconden op het LED-scherm.</td></tr>
-            <tr class="is-hot"><th scope="row">Beestig Goud</th><td class="price">€ 3.000</td><td>Alles van Zilver, foodtruckmaaltijden, € 1.500 drankbudget en een brand activatie op het plein.</td></tr>
-            <tr><th scope="row">Beestig Diamond</th><td class="price">€ 5.000</td><td>Alles van Goud, € 2.500 drankbudget, en je bent presenting partner.</td></tr>
+            <tr><th scope="row">Beestig Brons</th><td class="price">€ 500</td><td>Gereserveerde plek met hapjes en € 250 drankbudget. Logo online, offline, op het LED-scherm en op sociale media.</td><td class="site-spot">Klein logo op de sponsorwand</td></tr>
+            <tr><th scope="row">Beestig Zilver</th><td class="price">€ 1.500</td><td>Alles van Brons, € 750 drankbudget en een video van max. 10 seconden op het LED-scherm.</td><td class="site-spot">Middelgroot logo op de sponsorwand</td></tr>
+            <tr class="is-hot"><th scope="row">Beestig Goud</th><td class="price">€ 3.000</td><td>Alles van Zilver, foodtruckmaaltijden, € 1.500 drankbudget en een brand activatie op het plein.</td><td class="site-spot">Groot logo met link, bovenaan de sponsorwand</td></tr>
+            <tr><th scope="row">Beestig Diamond</th><td class="price">€ 5.000</td><td>Alles van Goud, € 2.500 drankbudget, en je bent presenting partner.</td><td class="site-spot">"Mogelijk gemaakt door": groot logo in de sponsorwand, bovenaan de site en onderaan elke pagina</td></tr>
           </tbody>
         </table>
         <p class="cta-row center"><button class="btn btn-warm btn-big" type="button" data-form="sponsor">Ik wil sponsoren</button></p>
-        <div class="partner-wall" id="partners">
-          <p class="small">Onze sponsors en partners verschijnen hier zodra ze bevestigd zijn. Jouw logo hier? <a href="#" data-form="sponsor">Laat het ons weten</a>.</p>
+        <!-- Sponsorwand: per pakket vaste plaatsen. Lege plaatsen tonen "Jouw logo hier", zodat kandidaat-sponsors zien waar ze komen.
+             Echte partners geef je in via /admin → Partners; ze vullen de plaatsen van hun pakket (zie renderPartners in js/home.js). -->
+        <div class="partner-wall sponsor-wall" id="partners">
+          <div class="partner-tier tier-diamond">
+            <p class="kicker">Presenting partner · Beestig Diamond</p>
+            <ul class="partner-logos"><li class="logo-ph"><a href="#" data-form="sponsor">Jouw logo hier</a></li></ul>
+          </div>
+          <div class="partner-tier tier-goud">
+            <p class="kicker">Beestig Goud</p>
+            <ul class="partner-logos"><li class="logo-ph"><a href="#" data-form="sponsor">Jouw logo hier</a></li><li class="logo-ph"><a href="#" data-form="sponsor">Jouw logo hier</a></li></ul>
+          </div>
+          <div class="partner-tier tier-zilver">
+            <p class="kicker">Beestig Zilver</p>
+            <ul class="partner-logos"><li class="logo-ph"><a href="#" data-form="sponsor">Jouw logo hier</a></li><li class="logo-ph"><a href="#" data-form="sponsor">Jouw logo hier</a></li><li class="logo-ph"><a href="#" data-form="sponsor">Jouw logo hier</a></li></ul>
+          </div>
+          <div class="partner-tier tier-brons">
+            <p class="kicker">Beestig Brons</p>
+            <ul class="partner-logos"><li class="logo-ph"><a href="#" data-form="sponsor">Logo</a></li><li class="logo-ph"><a href="#" data-form="sponsor">Logo</a></li><li class="logo-ph"><a href="#" data-form="sponsor">Logo</a></li><li class="logo-ph"><a href="#" data-form="sponsor">Logo</a></li></ul>
+          </div>
+          <p class="small">Ook jouw logo hier? <a href="#" data-form="sponsor">Word sponsor</a>.</p>
         </div>
       </div>
     </section>
@@ -580,9 +629,18 @@
           <p><strong>Met dank aan</strong> de leerlingen van De Oogappel en het Sint-Lievenscollege, Oh Lala voor de versiering en de makersmarkt, Bar Bidon en CLAW voor de kerstbrunch, de foodstanden, de artiesten, de radio's en alle vrijwilligers.</p>
           <p>Ons doel op lange termijn: een warme traditie die elk jaar terugkomt.</p>
         </div>
-        <div class="photo-stack" data-reveal style="--i:1">
-          <img class="tilt-right parallax" src="/img/bar.webp" srcset="/img/bar-600.webp 600w, /img/bar.webp 933w" sizes="(max-width: 860px) 46vw, 22vw" width="933" height="1400" loading="lazy" alt="Een lachende barman die een glas aanreikt in een drukke bar.">
-          <img class="tilt-left parallax" src="/img/feest.webp" srcset="/img/feest-600.webp 600w, /img/feest.webp 933w" sizes="(max-width: 860px) 46vw, 22vw" width="933" height="1400" loading="lazy" alt="Een feestend publiek onder kleurrijke lichtjes en vlaggetjes.">
+        <div class="who-photos" data-reveal style="--i:1">
+          <figure class="photo-card tilt-right">
+            <img src="/img/beestig-podium.jpg" srcset="/img/beestig-podium-800.jpg 800w, /img/beestig-podium.jpg 1400w" sizes="(max-width: 860px) 92vw, 44vw" width="1400" height="933" loading="lazy" alt="Een hiphopgroep op het houten podium van Beestig op de Oude Beestenmarkt, onder warme lampen.">
+            <figcaption><strong>Beestig.</strong> De Dekenij op de Gentse Feesten, Oude Beestenmarkt.</figcaption>
+          </figure>
+          <ul class="zaken" aria-label="De zaken die meedoen">
+            <li><figure><img src="/img/bar-600.webp" width="600" height="900" loading="lazy" alt="Een lachende barman reikt een glas aan in Café Copain."><figcaption>Café Copain</figcaption></figure></li>
+            <!-- PLAATSHOUDERS: vraag elke zaak een eigen foto (met toestemming om ze online te zetten). -->
+            <li><figure class="photo-ph"><span>Foto volgt</span><figcaption>BarBroos</figcaption></figure></li>
+            <li><figure class="photo-ph"><span>Foto volgt</span><figcaption>CLAW</figcaption></figure></li>
+            <li><figure class="photo-ph"><span>Foto volgt</span><figcaption>Café Guido</figcaption></figure></li>
+          </ul>
         </div>
       </div>
     </section>
@@ -612,12 +670,14 @@
         <h2 id="faq-titel">Veelgestelde vragen</h2>
       </div>
       <div class="faq" data-reveal>
-        <details><summary>Moet ik betalen om binnen te komen?</summary><p>Nee, de toegang is gratis en iedereen is welkom. Je betaalt alleen wat je eet en drinkt, en voor de quiz en de bingo.</p></details>
+        <details><summary>Moet ik betalen om binnen te komen?</summary><p>Nee, de toegang is gratis en iedereen is welkom. Je betaalt alleen wat je eet en drinkt, en voor de quiz (€ 20 per ploeg van maximaal 4) en de bingo (€ 25 all-in voor 10 rondes, of € 3 per ronde ter plaatse).</p></details>
+        <details><summary>Wie mag naar de kerstbrunch?</summary><p>De kerstbrunch op zaterdag 19 december is gratis en alleen voor buurtbewoners: wie woont in een van de <a href="#buurt">straten rond de Oude Beestenmarkt</a>. Je schrijft in met je adres en het aantal personen. Je inschrijving is pas definitief als de organisatie ze goedkeurt; je krijgt dan een mail.</p></details>
         <details><summary>Is dit De Warmste Week?</summary><p>Nee. Een Beestig Warme Winter is een Gents initiatief van de cafés op de Oude Beestenmarkt en de Dekenij Beestig. Alles wat we inzamelen blijft in Gent, bij vier Gentse organisaties die jongeren zonder thuis helpen.</p></details>
         <details><summary>Wat gebeurt er met mijn gift?</summary><p>Alles wat we inzamelen gaat naar vier Gentse organisaties die jongeren zonder thuis helpen: Gent Samen Solidair, Exit vzw, Reno vzw en Hospitality Hotel. Eind januari 2027 maken we publiek bekend hoeveel naar welke organisatie gaat.</p></details>
         <details><summary>Hoe kan ik online betalen?</summary><p>Via Stripe, onze betaalpartner: met Bancontact, een bankkaart of kredietkaart, Apple Pay of Google Pay. Wij zien je kaartgegevens nooit.</p></details>
         <details><summary>Kan ik anoniem geven?</summary><p>Ja. Laat je naam gewoon leeg, dan verschijn je op de warme muur als "Iemand". Je kan ook je bedrag verbergen. Je e-mailadres tonen we nooit.</p></details>
-        <details><summary>Krijg ik een fiscaal attest?</summary><p>Nee, voor giften aan deze actie kunnen we geen fiscaal attest geven. Je krijgt wel een bedankmail en een betaalbewijs van Stripe.</p></details>
+        <details id="faq-attest"><summary>Krijg ik een fiscaal attest?</summary><p>Nee. In België krijg je alleen belastingvermindering voor een gift van minstens € 40 per jaar aan een <strong>erkende instelling</strong> die een fiscaal attest uitreikt. Je gift gaat eerst naar Dekenij Beestig vzw, die de opbrengst daarna verdeelt over de vier goede doelen. Dekenij Beestig vzw kan geen fiscaal attest uitreiken, dus een gift via deze site geeft geen belastingvermindering. Je krijgt wel een bedankmail en een <strong>betaalbewijs</strong> dat je kan downloaden.</p></details>
+        <details><summary>Ik ben zelfstandige. Kan ik mijn gift in mijn boekhouding zetten?</summary><p>Na je gift kan je een betaalbewijs downloaden met het bedrag, de datum, een referentie en de ontvanger. Daar kan je je bedrijfsnaam bij zetten. Of je de gift als kost mag inbrengen, hangt af van je situatie: vraag het na bij je boekhouder. Wil je in ruil zichtbaarheid voor je zaak? Kijk dan bij de <a href="#sponsors">sponsorpakketten</a>.</p></details>
         <details><summary>Kan ik ook cash geven?</summary><p>Ja, in het donatievarken in de serre of aan de bar. Wat ter plekke binnenkomt, tellen we elke dag mee op de teller.</p></details>
         <details><summary>Ik wil zelf iets organiseren voor het goede doel. Kan dat?</summary><p>Graag! <a href="#" data-form="actie">Start je eigen actie</a>. Je krijgt een eigen pagina met teller die je kan delen, en via je account pas je ze zelf aan. Haal je cash op? Breng het binnen in de serre, dan tellen wij het mee voor jouw actie.</p></details>
         <details><summary>Waarom zou ik een account maken?</summary><p>Hoeft niet. Maar met een account zie je je giften, inschrijvingen en shifts op één plek, en beheer je je eigen actie. Je logt in met een link in je mailbox, zonder wachtwoord. <a href="/account">Naar mijn account</a></p></details>
@@ -646,7 +706,7 @@
     <div class="footer-glow" aria-hidden="true"></div>
     <div class="wrap footer-grid">
       <div>
-        <p class="footer-title footer-big">Een Beestig<br>Warme Winter</p>
+        <img class="footer-logo" src="/img/logo-warme-winter.png" width="466" height="800" loading="lazy" alt="Dekenij Beestig: Een Beestig Warme Winter">
         <p>Oude Beestenmarkt, Gent · vr 18 t.e.m. di 22 december 2026</p>
         <p>Een project van Dekenij Beestig vzw, getrokken door Café Copain, BarBroos, CLAW en Café Guido. Ten voordele van Gent Samen Solidair, Exit vzw, Reno vzw en Hospitality Hotel.</p>
       </div>
@@ -664,7 +724,9 @@
         <p><a class="btn btn-warm" href="#doneer">Geef nu</a></p>
       </div>
     </div>
-    <p class="wrap credits">Foto's: Café Copain. Schilderij van de Oude Beestenmarkt (19de eeuw): anoniem, Beeldbank Stad Gent, publiek domein (<a href="https://commons.wikimedia.org/wiki/File:Schilderij_van_de_Oude_Beestenmarkt_in_de_19e_eeuw.jpg" rel="noopener" target="_blank">Wikimedia Commons</a>). Lettertype: Archivo (SIL Open Font License).</p>
+    <!-- PLAATSHOUDER presenting partner onderaan elke pagina (pakket Diamond). -->
+    <p class="wrap footer-presenting" data-presenting><span>Mogelijk gemaakt door</span> <a href="#sponsors" class="presenting-ph">jouw zaak? Word presenting partner</a></p>
+    <p class="wrap credits">Logo: Dekenij Beestig. Foto's van Beestig op de Gentse Feesten: JVB Photography. Foto's van de Oude Beestenmarkt en van Café Copain: Café Copain. Schilderij van de Oude Beestenmarkt (19de eeuw): anoniem, Beeldbank Stad Gent, publiek domein (<a href="https://commons.wikimedia.org/wiki/File:Schilderij_van_de_Oude_Beestenmarkt_in_de_19e_eeuw.jpg" rel="noopener" target="_blank">Wikimedia Commons</a>). Lettertype: Archivo (SIL Open Font License).</p>
   </footer>
 
   <a class="float-donate" href="#doneer" id="float-donate" hidden><span class="float-label">Geef warmte</span><span class="meter meter-mini"><span></span></span><small><span data-total>€ 0</span> van € 15.000</small></a>

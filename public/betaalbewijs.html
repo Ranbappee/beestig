@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Betaalbewijs · Een Beestig Warme Winter</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#cfeefb">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="subpage">
+  <header class="page-head no-print">
+    <nav class="nav wrap" aria-label="Hoofdmenu">
+      <a class="nav-brand" href="/"><img class="nav-logo" src="/img/logo-dekenij.png" width="321" height="400" alt="">Beestig<span>Warme Winter</span></a>
+      <div class="nav-links"><a href="/programma">Programma</a><a href="/account" data-account-link>Inloggen</a><a class="pill" href="/#doneer">Geef</a></div>
+    </nav>
+  </header>
+
+  <main class="wrap page" id="main">
+    <div class="no-print">
+      <p class="kicker">Betaalbewijs</p>
+      <h1>Bewijs van je gift</h1>
+      <p class="lede">Druk dit bewijs af of bewaar het als PDF (kies "Opslaan als PDF" in het afdrukvenster). Zo kan je je gift bijvoorbeeld in je boekhouding zetten.</p>
+      <form class="receipt-extra" id="receipt-extra" novalidate>
+        <p class="small">Wil je de naam van je zaak op het bewijs? Vul ze hier in. <strong>We bewaren dit niet</strong>: het staat alleen op jouw afdruk.</p>
+        <label class="field"><span class="label-text">Naam of bedrijf <span class="optional">(mag leeg)</span></span><input name="payer" maxlength="100" autocomplete="organization"></label>
+        <label class="field"><span class="label-text">Ondernemings- of btw-nummer <span class="optional">(mag leeg)</span></span><input name="vat" maxlength="30" autocomplete="off"></label>
+      </form>
+      <p><button class="btn btn-warm" type="button" id="print" disabled>Afdrukken of opslaan als PDF</button></p>
+    </div>
+
+    <article class="receipt card" id="receipt" aria-live="polite">
+      <p id="receipt-status">Even je betaling opzoeken…</p>
+    </article>
+  </main>
+
+  <script type="module" src="/js/betaalbewijs.js"></script>
+</body>
+</html>
