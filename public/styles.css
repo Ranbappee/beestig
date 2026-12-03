@@ -986,3 +986,8 @@ html:has(.prog-days) { scroll-padding-top: 84px; }
 
 .plein-ask { margin-top: 28px; padding: 18px 20px; border-left: 3px solid var(--orange); background: rgb(255 255 255 / 55%); border-radius: 0 var(--radius) var(--radius) 0; }
 .plein-ask h3 { margin-top: 0; }
+
+/* Sponsorcategorieën: alleen de namen, zonder prijzen */
+.sponsor-cats { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.sponsor-cats li { border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 16px; font-weight: 800; background: rgb(255 255 255 / 60%); }
+.sponsor-cats li:last-child { border-color: var(--orange); }
