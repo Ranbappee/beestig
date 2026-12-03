@@ -952,3 +952,9 @@ html:has(.prog-days) { scroll-padding-top: 84px; }
   .receipt { box-shadow: none; margin: 0; padding: 0; }
 }
 @media (max-width: 860px) { .hero-brand img { display: none; } }
+
+/* Grondplan als afbeelding (Marketing & Communicatie, 03/12) */
+.plan-figure { margin: 0; }
+.plan-figure img { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shadow); background: #1d2433; }
+.plan-figure figcaption { margin-top: 8px; color: var(--ink-2); }
+@media (max-width: 700px) { .plan-figure img { max-width: 480px; margin-inline: auto; } }

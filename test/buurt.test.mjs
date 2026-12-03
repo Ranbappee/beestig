@@ -91,3 +91,9 @@ test('geen foto\'s van Café Copain meer als sfeerbeeld op de homepagina', () =>
   assert.match(home, /logo-dekenij\.png/);
   assert.match(home, /beestig-festival/);
 });
+
+test('grondplan: het nieuwe plan van Communicatie, liggend en voor gsm', () => {
+  assert.match(home, /\/img\/grondplan\.jpg/);
+  assert.match(home, /\/img\/grondplan-gsm\.jpg/);
+  assert.doesNotMatch(home, /<svg class="plan"/);
+});

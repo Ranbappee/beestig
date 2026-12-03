@@ -201,100 +201,30 @@
       <div data-reveal>
         <p class="kicker">Grondplan</p>
         <h2 id="grondplan-titel">Zo ziet de serre eruit</h2>
-        <p class="intro">Een verwarmde kerstserre van 65 bij 12 meter, tussen de twee rijen bomen op het plein. Tik of ga met je muis over een plek voor meer uitleg.</p>
-        <p class="swipe-hint" aria-hidden="true">← Schuif opzij om het hele plan te zien →</p>
+        <p class="intro">Een verwarmde kerstserre van 65 bij 12 meter, tussen de twee rijen bomen op het plein.</p>
       </div>
 
-      <div class="plan-scroll" tabindex="0" aria-label="Grondplan, scroll opzij om alles te zien" data-reveal>
-        <svg class="plan" viewBox="-9 -5 80 21.5" role="img" aria-labelledby="plan-title">
-          <title id="plan-title">Grondplan van de kerstserre op de Oude Beestenmarkt</title>
-          <defs>
-            <pattern id="hatch" width="0.8" height="0.8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <line x1="0" y1="0" x2="0" y2="0.8" stroke="#c9b9ad" stroke-width="0.25"/>
-            </pattern>
-          </defs>
-
-          <text class="plan-note" x="0" y="-3.9">↑ Gevels en terrassen van de cafés</text>
-          <rect x="0" y="-3.4" width="65" height="1" fill="url(#hatch)"/>
-          <g class="trees" aria-hidden="true">
-            <circle cx="2" cy="-1.2" r="0.5"/><circle cx="14" cy="-1.2" r="0.5"/><circle cx="26" cy="-1.2" r="0.5"/><circle cx="38" cy="-1.2" r="0.5"/><circle cx="50" cy="-1.2" r="0.5"/><circle cx="62" cy="-1.2" r="0.5"/>
-            <circle cx="2" cy="13.2" r="0.5"/><circle cx="14" cy="13.2" r="0.5"/><circle cx="26" cy="13.2" r="0.5"/><circle cx="38" cy="13.2" r="0.5"/><circle cx="50" cy="13.2" r="0.5"/><circle cx="62" cy="13.2" r="0.5"/>
-          </g>
-
-          <rect class="tent" x="0" y="0" width="65" height="12" rx="0.3" pathLength="1"/>
-          <text class="plan-big" x="32.5" y="7.4" text-anchor="middle">VERWARMDE KERSTSERRE</text>
-
-          <g class="zone" data-zone="terras" tabindex="0" role="button" aria-label="Terras">
-            <rect class="z-terras" x="6" y="0" width="52" height="5"/>
-            <g class="passage"><rect x="6.5" y="0" width="3" height="5"/><rect x="18.5" y="0" width="3" height="5"/><rect x="30.5" y="0" width="3" height="5"/><rect x="42.5" y="0" width="3" height="5"/><rect x="54.5" y="0" width="3" height="5"/></g>
-            <text x="15" y="2.9" text-anchor="middle">Terras</text>
-            <text x="27" y="2.9" text-anchor="middle">Terras</text>
-            <text x="39" y="2.9" text-anchor="middle">Terras</text>
-            <text x="51" y="2.9" text-anchor="middle">Terras</text>
-          </g>
-
-          <g class="zone" data-zone="jenever" tabindex="0" role="button" aria-label="Jeneverkot">
-            <rect class="z-jenever" x="0" y="0" width="3" height="3"/>
-            <text x="1.5" y="1.8" text-anchor="middle" class="small-t">Jenever</text>
-          </g>
-
-          <g class="zone" data-zone="podium" tabindex="0" role="button" aria-label="Podium">
-            <rect class="z-podium" x="61" y="2" width="4" height="5"/>
-            <text x="63" y="4.8" text-anchor="middle">Podium</text>
-          </g>
-
-          <g class="zone" data-zone="food" tabindex="0" role="button" aria-label="Foodstanden">
-            <rect class="z-food" x="6.5" y="9" width="4" height="3"/><rect class="z-food" x="10.5" y="9" width="4" height="3"/><rect class="z-food" x="14.5" y="9" width="4" height="3"/><rect class="z-food" x="18.5" y="9" width="4" height="3"/><rect class="z-food" x="22.5" y="9" width="4" height="3"/>
-            <text x="16.5" y="10.85" text-anchor="middle">Foodstanden</text>
-          </g>
-
-          <g class="zone" data-zone="bar" tabindex="0" role="button" aria-label="Bar">
-            <rect class="z-bar" x="29.5" y="9" width="15" height="3"/>
-            <text x="37" y="10.85" text-anchor="middle">Bar</text>
-          </g>
-
-          <g class="zone" data-zone="kerstboom" tabindex="0" role="button" aria-label="Kerstboom">
-            <circle class="z-tree" cx="46.6" cy="10.5" r="1.5"/>
-            <text x="46.6" y="8.3" text-anchor="middle" class="small-t">Kerstboom</text>
-          </g>
-
-          <g class="zone" data-zone="beer" tabindex="0" role="button" aria-label="Belgian beer bar">
-            <rect class="z-beer" x="48.5" y="9" width="6" height="3"/>
-            <text x="51.5" y="10.85" text-anchor="middle" class="small-t">Beer bar</text>
-          </g>
-
-          <g class="zone" data-zone="ingang" tabindex="0" role="button" aria-label="Ingang">
-            <line class="exit" x1="0" y1="4.5" x2="0" y2="7.5"/>
-            <text x="-0.9" y="6.3" text-anchor="end" class="exit-t">Ingang →</text>
-          </g>
-
-          <g class="zone" data-zone="nooduitgang" tabindex="0" role="button" aria-label="Nooduitgangen">
-            <line class="exit" x1="6.5" y1="0" x2="9.5" y2="0"/><line class="exit" x1="18.5" y1="0" x2="21.5" y2="0"/><line class="exit" x1="30.5" y1="0" x2="33.5" y2="0"/><line class="exit" x1="42.5" y1="0" x2="45.5" y2="0"/><line class="exit" x1="54.5" y1="0" x2="57.5" y2="0"/>
-            <line class="exit" x1="26.5" y1="12" x2="29.5" y2="12"/>
-            <line class="exit" x1="65" y1="8.5" x2="65" y2="11.5"/>
-          </g>
-
-          <g class="zone" data-zone="wc" tabindex="0" role="button" aria-label="Toiletten">
-            <rect class="z-wc" x="66" y="-3.6" width="3" height="1.8" rx="0.2"/>
-            <text x="67.5" y="-2.35" text-anchor="middle" class="small-t">WC</text>
-            <circle class="z-wc" cx="-3.2" cy="14" r="1"/>
-            <text x="-3.2" y="14.3" text-anchor="middle" class="small-t">WC</text>
-          </g>
-
-          <text class="plan-note" x="0" y="15.6">↓ Kant van het plein · schematisch plan, kan nog wijzigen</text>
-        </svg>
-      </div>
+      <!-- Grondplan van Marketing & Communicatie (Copain), 03/12/2026. Liggend op een groot scherm, staand op gsm. -->
+      <figure class="plan-figure" data-reveal>
+        <a href="/img/grondplan.jpg" target="_blank" rel="noopener" aria-label="Grondplan groot openen">
+          <picture>
+            <source media="(max-width: 700px)" srcset="/img/grondplan-gsm.jpg" width="720" height="2040">
+            <img src="/img/grondplan.jpg" srcset="/img/grondplan-1000.jpg 1000w, /img/grondplan.jpg 1600w" sizes="(max-width: 1200px) 100vw, 1200px" width="1600" height="800" loading="lazy" decoding="async" alt="Grondplan van de verwarmde kerstserre op de Oude Beestenmarkt. De ingang is aan de korte kant bij de Piscine, met daar het jeneverkot en een groot scherm. Langs de kant van het plein staan de oesterkraam, het pannenkoekenhuis, burgers, fondue, de grote drankstand, de kerstboom en de Belgian beer bar. Langs de kant van de cafés (Claw, Café Copain en Club Copain, BarBroos en Guido) loopt het terras met tafels en stoelen. Achteraan staat het podium. Toiletten buiten de serre, bij de ingang en achter het podium.">
+          </picture>
+        </a>
+        <figcaption class="small">Indicatief plan: de tent is 65 bij 12 meter, de omgeving is schematisch. Klik op het plan om het groot te bekijken.</figcaption>
+      </figure>
 
       <dl class="legend" id="legend">
         <div data-zone="ingang"><dt>Ingang</dt><dd>De hoofdingang van de serre, aan de korte kant. Ook een nooduitgang.</dd></div>
         <div data-zone="terras"><dt>Terras</dt><dd>52 meter tafels en stoelen langs de gevels. Vijf open doorgangen leiden rechtstreeks naar de cafés.</dd></div>
-        <div data-zone="bar"><dt>Bar</dt><dd>De grote gezamenlijke bar: bier, glühwein, (Irish) koffie en warme choco. 5% van de omzet gaat naar het goede doel.</dd></div>
-        <div data-zone="food"><dt>Foodstanden</dt><dd>Vijf standen met raclette, fondue en tartiflette van ROK, oesters en zeevruchten, Bok Burgers, pannenkoeken en wafels.</dd></div>
+        <div data-zone="bar"><dt>Drankstand</dt><dd>De grote gezamenlijke bar: bier, glühwein, (Irish) koffie en warme choco. 5% van de omzet gaat naar het goede doel.</dd></div>
+        <div data-zone="food"><dt>Foodstanden</dt><dd>Standen met fondue, raclette en tartiflette van ROK, oesters en zeevruchten, Bok Burgers, pannenkoeken en wafels.</dd></div>
         <div data-zone="jenever"><dt>Jeneverkot</dt><dd>Een borrel jenever om op te warmen.</dd></div>
         <div data-zone="beer"><dt>Belgian beer bar</dt><dd>Belgische bieren van de tap en uit de fles.</dd></div>
         <div data-zone="kerstboom"><dt>Kerstboom</dt><dd>Versierd door de leerlingen van De Oogappel en het Sint-Lievenscollege.</dd></div>
         <div data-zone="podium"><dt>Podium</dt><dd>Hier spelen de DJ's en de bands, zingt het kerstkoor en worden de bingo en de quiz gepresenteerd.</dd></div>
-        <div data-zone="wc"><dt>Toiletten</dt><dd>Achteraan de serre.</dd></div>
+        <div data-zone="wc"><dt>Toiletten</dt><dd>Buiten de serre: bij de ingang (aan de Piscine) en achter het podium.</dd></div>
         <div data-zone="nooduitgang"><dt>Nooduitgangen</dt><dd>Aan alle kanten van de serre. Hou ze altijd vrij.</dd></div>
       </dl>
     </section>
