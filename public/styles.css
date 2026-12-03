@@ -958,3 +958,18 @@ html:has(.prog-days) { scroll-padding-top: 84px; }
 .plan-figure img { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shadow); background: #1d2433; }
 .plan-figure figcaption { margin-top: 8px; color: var(--ink-2); }
 @media (max-width: 700px) { .plan-figure img { max-width: 480px; margin-inline: auto; } }
+
+/* "In samenwerking met" (Beestig Diamond en Goud) bovenaan en onderaan de site */
+.cowork-logos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.cowork-logos .logo-ph a { display: inline-flex; align-items: center; justify-content: center; border: 1.5px dashed var(--line); border-radius: 10px; text-decoration: none; color: var(--ink-2); font-weight: 700; font-size: 0.75rem; }
+.cowork-logos .logo-ph.tier-diamond a { width: 150px; height: 48px; border-color: var(--orange); }
+.cowork-logos .logo-ph.tier-goud a { width: 110px; height: 38px; }
+.cowork-logos .tier-diamond img { max-height: 48px; width: auto; }
+.cowork-logos .tier-goud img { max-height: 36px; width: auto; }
+.footer-presenting { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.footer-presenting .logo-ph a { border-color: rgb(255 255 255 / 35%); color: rgb(255 255 255 / 75%); }
+.wall-group { margin: 26px 0 4px; font-size: 1.05rem; }
+.wall-group:first-child { margin-top: 0; }
+.cowork-logos .logo-ph a { padding: 4px; background: rgb(255 255 255 / 55%); }
+.footer-presenting .cowork-logos .logo-ph a { background: transparent; }
+.presenting[data-cowork] { margin-bottom: 18px; }

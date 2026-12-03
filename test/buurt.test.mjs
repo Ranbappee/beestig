@@ -97,3 +97,14 @@ test('grondplan: het nieuwe plan van Communicatie, liggend en voor gsm', () => {
   assert.match(home, /\/img\/grondplan-gsm\.jpg/);
   assert.doesNotMatch(home, /<svg class="plan"/);
 });
+
+test('sponsors: Diamond en Goud "in samenwerking met" bovenaan, de rest "met dank aan"', () => {
+  const top = home.match(/<div class="presenting[^"]*"[^>]*data-cowork>([\s\S]*?)<\/div>/);
+  assert.ok(top, 'blok bovenaan gevonden');
+  assert.match(top[1], /In samenwerking met/);
+  assert.equal((top[1].match(/tier-diamond/g) ?? []).length, 1);
+  assert.equal((top[1].match(/tier-goud/g) ?? []).length, 2);
+  assert.match(home, /<h3 class="wall-group">Met dank aan<\/h3>\s*<div class="partner-tier tier-zilver">/);
+  assert.doesNotMatch(home, /Mogelijk gemaakt door/);
+  assert.match(home, /<strong>Met dank aan<\/strong> Café Copain, BarBroos, Café Guido, CLAW, de leerlingen van het Sint-Lievenscollege/);
+});

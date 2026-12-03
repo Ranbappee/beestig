@@ -177,11 +177,11 @@ function renderNews(posts) {
  * Lege plaatsen blijven "Jouw logo hier", zodat kandidaat-sponsors zien waar ze komen.
  */
 const TIERS = [
-  { tier: 'diamond', name: 'Presenting partner · Beestig Diamond', slots: 1 },
-  { tier: 'goud', name: 'Beestig Goud', slots: 2 },
-  { tier: 'zilver', name: 'Beestig Zilver', slots: 3 },
-  { tier: 'brons', name: 'Beestig Brons', slots: 4 },
-  { tier: 'partner', name: 'Partners', slots: 0 },
+  { tier: 'diamond', name: 'Beestig Diamond', slots: 1, group: 'In samenwerking met' },
+  { tier: 'goud', name: 'Beestig Goud', slots: 2, group: 'In samenwerking met' },
+  { tier: 'zilver', name: 'Beestig Zilver', slots: 3, group: 'Met dank aan' },
+  { tier: 'brons', name: 'Beestig Brons', slots: 4, group: 'Met dank aan' },
+  { tier: 'partner', name: 'Partners', slots: 0, group: 'Met dank aan' },
 ];
 
 function partnerNode(p) {
@@ -191,27 +191,41 @@ function partnerNode(p) {
 
 const placeholder = (tier) => el('li', { class: 'logo-ph' }, el('a', { href: '#', dataset: { form: 'sponsor' } }, tier === 'brons' ? 'Logo' : 'Jouw logo hier'));
 
+/** Bovenaan en onderaan de site: "In samenwerking met" de Diamond- en Goud-partners, met lege plaatsen zolang er geen zijn. */
+function coworkList(partners) {
+  return TIERS.filter((t) => t.group === 'In samenwerking met').flatMap(({ tier, name, slots }) => {
+    const mine = partners.filter((p) => p.tier === tier);
+    const free = Math.max(0, slots - mine.length);
+    return [
+      ...mine.map((p) => el('li', { class: `tier-${tier}` }, partnerNode(p))),
+      ...Array.from({ length: free }, () => el('li', { class: `logo-ph tier-${tier}` }, el('a', { href: '#sponsors' }, name))),
+    ];
+  });
+}
+
 function renderPartners(partners) {
   if (!partners.length) return;
+  let group = null;
   $('#partners').replaceChildren(
-    ...TIERS.map(({ tier, name, slots }) => {
+    ...TIERS.flatMap(({ tier, name, slots, group: g }) => {
       const mine = partners.filter((p) => p.tier === tier);
-      if (!mine.length && !slots) return null;
+      if (!mine.length && !slots) return [];
       const free = Math.max(0, slots - mine.length);
-      return el(
-        'div',
-        { class: `partner-tier tier-${tier}` },
-        el('p', { class: 'kicker' }, name),
-        el('ul', { class: 'partner-logos' }, ...mine.map((p) => el('li', {}, partnerNode(p))), ...Array.from({ length: free }, () => placeholder(tier))),
-      );
-    }).filter(Boolean),
+      const heading = g !== group ? el('h3', { class: 'wall-group' }, g) : null;
+      group = g;
+      return [
+        heading,
+        el(
+          'div',
+          { class: `partner-tier tier-${tier}` },
+          el('p', { class: 'kicker' }, name),
+          el('ul', { class: 'partner-logos' }, ...mine.map((p) => el('li', {}, partnerNode(p))), ...Array.from({ length: free }, () => placeholder(tier))),
+        ),
+      ].filter(Boolean);
+    }),
     el('p', { class: 'small' }, 'Ook jouw logo hier? ', el('a', { href: '#', dataset: { form: 'sponsor' } }, 'Word sponsor'), '.'),
   );
-  // De presenting partner (Diamond) komt ook bovenaan de site en in de voettekst.
-  const presenting = partners.find((p) => p.tier === 'diamond');
-  if (presenting) {
-    $$('[data-presenting]').forEach((node) => node.replaceChildren(el('span', {}, 'Mogelijk gemaakt door'), ' ', partnerNode(presenting)));
-  }
+  $$('[data-cowork] .cowork-logos').forEach((node) => node.replaceChildren(...coworkList(partners)));
 }
 
 /* ---------- nieuwsbrief ---------- */
