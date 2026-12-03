@@ -97,3 +97,36 @@ test('grondplan: het nieuwe plan van Communicatie, liggend en voor gsm', () => {
   assert.match(home, /\/img\/grondplan-gsm\.jpg/);
   assert.doesNotMatch(home, /<svg class="plan"/);
 });
+
+test('sponsors: Diamond en Goud "in samenwerking met" bovenaan, de rest "met dank aan"', () => {
+  const top = home.match(/<div class="presenting[^"]*"[^>]*data-cowork>([\s\S]*?)<\/div>/);
+  assert.ok(top, 'blok bovenaan gevonden');
+  assert.match(top[1], /In samenwerking met/);
+  assert.equal((top[1].match(/tier-diamond/g) ?? []).length, 1);
+  assert.equal((top[1].match(/tier-goud/g) ?? []).length, 2);
+  assert.match(home, /<h3 class="wall-group">Met dank aan<\/h3>\s*<div class="partner-tier tier-zilver">/);
+  assert.doesNotMatch(home, /Mogelijk gemaakt door/);
+  assert.match(home, /<strong>Met dank aan<\/strong> Café Copain, BarBroos, Café Guido, CLAW, de leerlingen van het Sint-Lievenscollege/);
+});
+
+test('iets doen op het plein: wat, welke dag, pas definitief na goedkeuring', () => {
+  const spec = publicForms(before).plein;
+  assert.equal(spec.approval, true);
+  assert.match(spec.confirmation, /nog niet definitief/i);
+  const ok = { kind: 'plein', name: 'A', email: 'a@b.be', what: 'Kerstkoor', description: 'We zingen en halen geld op.', days: ['Za 19 december'], people: 12, rules: true };
+  const { data } = parseRegistration(ok, before);
+  assert.deepEqual(data.days, ['Za 19 december']);
+  assert.match(parseRegistration({ ...ok, days: [] }, before).error, /dag/);
+  assert.match(parseRegistration({ ...ok, what: '' }, before).error, /Wat wil je doen/);
+  assert.match(parseRegistration({ ...ok, rules: false }, before).error, /akkoord/);
+  const mail = registrationApproved({ kind: 'plein', data, site: 'https://x' });
+  assert.match(mail.text, /iets te doen op het plein is goedgekeurd/);
+  assert.doesNotMatch(mail.text, /brunch/i);
+  assert.match(registrationApproved({ kind: 'brunch', data: parseRegistration(brunch, before).data, site: 'https://x' }).text, /19 december/);
+  assert.match(home, /data-form="plein"/);
+});
+
+test('advertentieplek voor de Diamond-sponsor midden op de pagina', () => {
+  const ad = home.indexOf('data-ad-diamond');
+  assert.ok(ad > home.indexOf('id="grondplan"') && ad < home.indexOf('id="sponsors"'));
+});

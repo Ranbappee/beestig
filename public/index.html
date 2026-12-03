@@ -105,8 +105,8 @@
           <a class="btn btn-warm btn-big" href="#doneer">Geef warmte</a>
           <a class="btn btn-line" href="#programma">Bekijk het programma</a>
         </p>
-        <!-- PLAATSHOUDER presenting partner (Beestig Diamond). Wordt automatisch gevuld vanuit /admin → Partners (pakket Diamond). -->
-        <p class="presenting intro-in" style="--i:9" data-presenting><span>Mogelijk gemaakt door</span> <a href="#sponsors" class="presenting-ph">jouw zaak? Word presenting partner</a></p>
+        <!-- PLAATSHOUDERS "In samenwerking met": Beestig Diamond (1) en Beestig Goud (2). Worden automatisch gevuld vanuit /admin → Partners. -->
+        <div class="presenting intro-in" style="--i:9" data-cowork><span>In samenwerking met</span><ul class="cowork-logos"><li class="logo-ph tier-diamond"><a href="#sponsors">Beestig Diamond</a></li><li class="logo-ph tier-goud"><a href="#sponsors">Beestig Goud</a></li><li class="logo-ph tier-goud"><a href="#sponsors">Beestig Goud</a></li></ul></div>
         <ul class="facts intro-in" style="--i:9" aria-label="In het kort">
           <li><strong>Waar</strong> Oude Beestenmarkt, Gent</li>
           <li><strong>Wanneer</strong> 18 t.e.m. 22 december</li>
@@ -228,6 +228,16 @@
         <div data-zone="nooduitgang"><dt>Nooduitgangen</dt><dd>Aan alle kanten van de serre. Hou ze altijd vrij.</dd></div>
       </dl>
     </section>
+
+    <!-- ============ ADVERTENTIE BEESTIG DIAMOND ============ -->
+    <!-- PLAATSHOUDER advertentie van de Diamond-sponsor, midden op de pagina.
+         Zodra er een Diamond-partner is (in /admin → Partners), toont de site hier automatisch zijn logo met link.
+         Een echte advertentie (beeld van 1600 × 400 pixels, liggend) zet je in public/img/ en vervang je hieronder door:
+         <a href="https://…" rel="noopener sponsored" target="_blank"><img src="/img/advertentie-diamond.jpg" width="1600" height="400" alt="…"></a> -->
+    <aside class="section-tight wrap ad-diamond" aria-label="Advertentie van onze Diamond-sponsor" data-ad-diamond data-reveal>
+      <p class="ad-label">In samenwerking met</p>
+      <a class="ad-ph" href="#sponsors"><strong>Advertentie Beestig Diamond</strong><span>Jouw boodschap hier, midden op de site. Bekijk de sponsorpakketten.</span></a>
+    </aside>
 
     <!-- ============ ETEN & DRINKEN ============ -->
     <section class="section wrap" id="eten" aria-labelledby="eten-titel">
@@ -412,7 +422,12 @@
           </ul>
         </details>
       </div>
-      <p class="cta-row"><button class="btn btn-warm" type="button" data-form="actie">Start je eigen actie</button></p>
+      <div class="plein-ask" data-reveal>
+        <h3>Liever iets doen op het plein zelf?</h3>
+        <p>Een optreden met je koor, een workshop, iets verkopen of een animatie voor kinderen, in de serre of op het plein, ten voordele van het goede doel? Vertel ons wat je wilt doen en op welke dag. De organisatie bekijkt elke aanvraag en laat je weten of en wanneer het past.</p>
+        <p class="approval-note"><strong>Pas definitief na goedkeuring.</strong> Je krijgt een mail zodra je aanvraag goedgekeurd is.</p>
+      </div>
+      <p class="cta-row"><button class="btn btn-warm" type="button" data-form="actie">Start je eigen actie</button> <button class="btn btn-line" type="button" data-form="plein">Iets doen op het plein</button></p>
     </section>
 
     <!-- ============ NIEUWS ============ -->
@@ -566,24 +581,26 @@
         <table class="packs-table" data-reveal>
           <thead><tr><th scope="col">Pakket</th><th scope="col">Bijdrage</th><th scope="col">Wat je krijgt</th><th scope="col">Op deze site</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Beestig Brons</th><td class="price">€ 500</td><td>Gereserveerde plek met hapjes en € 250 drankbudget. Logo online, offline, op het LED-scherm en op sociale media.</td><td class="site-spot">Klein logo op de sponsorwand</td></tr>
-            <tr><th scope="row">Beestig Zilver</th><td class="price">€ 1.500</td><td>Alles van Brons, € 750 drankbudget en een video van max. 10 seconden op het LED-scherm.</td><td class="site-spot">Middelgroot logo op de sponsorwand</td></tr>
-            <tr class="is-hot"><th scope="row">Beestig Goud</th><td class="price">€ 3.000</td><td>Alles van Zilver, foodtruckmaaltijden, € 1.500 drankbudget en een brand activatie op het plein.</td><td class="site-spot">Groot logo met link, bovenaan de sponsorwand</td></tr>
-            <tr><th scope="row">Beestig Diamond</th><td class="price">€ 5.000</td><td>Alles van Goud, € 2.500 drankbudget, en je bent presenting partner.</td><td class="site-spot">"Mogelijk gemaakt door": groot logo in de sponsorwand, bovenaan de site en onderaan elke pagina</td></tr>
+            <tr><th scope="row">Beestig Brons</th><td class="price">€ 500</td><td>Gereserveerde plek met hapjes en € 250 drankbudget. Logo online, offline, op het LED-scherm en op sociale media.</td><td class="site-spot">"Met dank aan": klein logo op de sponsorwand</td></tr>
+            <tr><th scope="row">Beestig Zilver</th><td class="price">€ 1.500</td><td>Alles van Brons, € 750 drankbudget en een video van max. 10 seconden op het LED-scherm.</td><td class="site-spot">"Met dank aan": middelgroot logo op de sponsorwand</td></tr>
+            <tr class="is-hot"><th scope="row">Beestig Goud</th><td class="price">€ 3.000</td><td>Alles van Zilver, foodtruckmaaltijden, € 1.500 drankbudget en een brand activatie op het plein.</td><td class="site-spot">"In samenwerking met": logo met link bovenaan de site, onderaan de pagina en groot op de sponsorwand</td></tr>
+            <tr><th scope="row">Beestig Diamond</th><td class="price">€ 5.000</td><td>Alles van Goud, € 2.500 drankbudget, en je bent presenting partner.</td><td class="site-spot">"In samenwerking met": het grootste logo, als eerste bovenaan de site, onderaan de pagina en op de sponsorwand, plus een advertentie midden op de site</td></tr>
           </tbody>
         </table>
         <p class="cta-row center"><button class="btn btn-warm btn-big" type="button" data-form="sponsor">Ik wil sponsoren</button></p>
         <!-- Sponsorwand: per pakket vaste plaatsen. Lege plaatsen tonen "Jouw logo hier", zodat kandidaat-sponsors zien waar ze komen.
              Echte partners geef je in via /admin → Partners; ze vullen de plaatsen van hun pakket (zie renderPartners in js/home.js). -->
         <div class="partner-wall sponsor-wall" id="partners">
+          <h3 class="wall-group">In samenwerking met</h3>
           <div class="partner-tier tier-diamond">
-            <p class="kicker">Presenting partner · Beestig Diamond</p>
+            <p class="kicker">Beestig Diamond</p>
             <ul class="partner-logos"><li class="logo-ph"><a href="#" data-form="sponsor">Jouw logo hier</a></li></ul>
           </div>
           <div class="partner-tier tier-goud">
             <p class="kicker">Beestig Goud</p>
             <ul class="partner-logos"><li class="logo-ph"><a href="#" data-form="sponsor">Jouw logo hier</a></li><li class="logo-ph"><a href="#" data-form="sponsor">Jouw logo hier</a></li></ul>
           </div>
+          <h3 class="wall-group">Met dank aan</h3>
           <div class="partner-tier tier-zilver">
             <p class="kicker">Beestig Zilver</p>
             <ul class="partner-logos"><li class="logo-ph"><a href="#" data-form="sponsor">Jouw logo hier</a></li><li class="logo-ph"><a href="#" data-form="sponsor">Jouw logo hier</a></li><li class="logo-ph"><a href="#" data-form="sponsor">Jouw logo hier</a></li></ul>
@@ -626,7 +643,7 @@
               <span class="cafe-links"><a href="https://cafeguido.be/" rel="noopener" target="_blank">Website</a> · <a href="https://www.instagram.com/cafeguido.gent/" rel="noopener" target="_blank">Instagram</a></span>
             </li>
           </ul>
-          <p><strong>Met dank aan</strong> de leerlingen van De Oogappel en het Sint-Lievenscollege, Oh Lala voor de versiering en de makersmarkt, Bar Bidon en CLAW voor de kerstbrunch, de foodstanden, de artiesten, de radio's en alle vrijwilligers.</p>
+          <p><strong>Met dank aan</strong> Café Copain, BarBroos, Café Guido, CLAW, de leerlingen van het Sint-Lievenscollege, Oh Lala voor de versiering en de makersmarkt, de makers van de soepbedeling en de foodstanden, de artiesten, de radio's en alle vrijwilligers.</p>
           <p>Ons doel op lange termijn: een warme traditie die elk jaar terugkomt.</p>
         </div>
         <div class="who-photos" data-reveal style="--i:1">
@@ -679,7 +696,7 @@
         <details id="faq-attest"><summary>Krijg ik een fiscaal attest?</summary><p>Nee. In België krijg je alleen belastingvermindering voor een gift van minstens € 40 per jaar aan een <strong>erkende instelling</strong> die een fiscaal attest uitreikt. Je gift gaat eerst naar Dekenij Beestig vzw, die de opbrengst daarna verdeelt over de vier goede doelen. Dekenij Beestig vzw kan geen fiscaal attest uitreiken, dus een gift via deze site geeft geen belastingvermindering. Je krijgt wel een bedankmail en een <strong>betaalbewijs</strong> dat je kan downloaden.</p></details>
         <details><summary>Ik ben zelfstandige. Kan ik mijn gift in mijn boekhouding zetten?</summary><p>Na je gift kan je een betaalbewijs downloaden met het bedrag, de datum, een referentie en de ontvanger. Daar kan je je bedrijfsnaam bij zetten. Of je de gift als kost mag inbrengen, hangt af van je situatie: vraag het na bij je boekhouder. Wil je in ruil zichtbaarheid voor je zaak? Kijk dan bij de <a href="#sponsors">sponsorpakketten</a>.</p></details>
         <details><summary>Kan ik ook cash geven?</summary><p>Ja, in het donatievarken in de serre of aan de bar. Wat ter plekke binnenkomt, tellen we elke dag mee op de teller.</p></details>
-        <details><summary>Ik wil zelf iets organiseren voor het goede doel. Kan dat?</summary><p>Graag! <a href="#" data-form="actie">Start je eigen actie</a>. Je krijgt een eigen pagina met teller die je kan delen, en via je account pas je ze zelf aan. Haal je cash op? Breng het binnen in de serre, dan tellen wij het mee voor jouw actie.</p></details>
+        <details><summary>Ik wil zelf iets organiseren voor het goede doel. Kan dat?</summary><p>Graag! Wil je iets doen op het plein of in de serre, zoals een optreden of een workshop? <a href="#" data-form="plein">Vraag het hier aan</a>: het is pas definitief na goedkeuring door de organisatie. Doe je iets elders, zoals taarten bakken of een loopje? <a href="#" data-form="actie">Start je eigen actie</a>. Je krijgt een eigen pagina met teller die je kan delen, en via je account pas je ze zelf aan. Haal je cash op? Breng het binnen in de serre, dan tellen wij het mee voor jouw actie.</p></details>
         <details><summary>Waarom zou ik een account maken?</summary><p>Hoeft niet. Maar met een account zie je je giften, inschrijvingen en shifts op één plek, en beheer je je eigen actie. Je logt in met een link in je mailbox, zonder wachtwoord. <a href="/account">Naar mijn account</a></p></details>
         <details><summary>Is het geschikt voor kinderen?</summary><p>Zeker. Zondag 20 december is het familiedag, met de Kerstman, kinderanimatie, grime en een kinderdisco.</p></details>
         <details><summary>Waarom zeggen jullie "jongeren zonder thuis" en niet "daklozen"?</summary><p>Omdat de meeste jongeren zonder thuis niet op straat slapen. Ze logeren bij vrienden, in de opvang of ergens tijdelijk. Ze hebben wel een dak, maar geen thuis.</p></details>
@@ -724,8 +741,8 @@
         <p><a class="btn btn-warm" href="#doneer">Geef nu</a></p>
       </div>
     </div>
-    <!-- PLAATSHOUDER presenting partner onderaan elke pagina (pakket Diamond). -->
-    <p class="wrap footer-presenting" data-presenting><span>Mogelijk gemaakt door</span> <a href="#sponsors" class="presenting-ph">jouw zaak? Word presenting partner</a></p>
+    <!-- PLAATSHOUDERS "In samenwerking met" onderaan de pagina: Beestig Diamond en Beestig Goud. -->
+    <div class="wrap footer-presenting" data-cowork><span>In samenwerking met</span><ul class="cowork-logos"><li class="logo-ph tier-diamond"><a href="#sponsors">Beestig Diamond</a></li><li class="logo-ph tier-goud"><a href="#sponsors">Beestig Goud</a></li><li class="logo-ph tier-goud"><a href="#sponsors">Beestig Goud</a></li></ul></div>
     <p class="wrap credits">Logo: Dekenij Beestig. Foto's van Beestig op de Gentse Feesten: JVB Photography. Foto's van de Oude Beestenmarkt en van Café Copain: Café Copain. Schilderij van de Oude Beestenmarkt (19de eeuw): anoniem, Beeldbank Stad Gent, publiek domein (<a href="https://commons.wikimedia.org/wiki/File:Schilderij_van_de_Oude_Beestenmarkt_in_de_19e_eeuw.jpg" rel="noopener" target="_blank">Wikimedia Commons</a>). Lettertype: Archivo (SIL Open Font License).</p>
   </footer>
 

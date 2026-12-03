@@ -126,7 +126,7 @@ function render(dialog, kind) {
     el('h2', { id: 'dialog-title' }, spec.title),
     el('p', { class: 'dialog-intro' }, spec.intro),
     spec.approval
-      ? el('p', { class: 'approval-note' }, el('strong', {}, 'Alleen voor buurtbewoners. '), 'Je inschrijving is pas definitief na goedkeuring door de organisatie. Je krijgt dan een mail.')
+      ? el('p', { class: 'approval-note' }, el('strong', {}, kind === 'brunch' ? 'Alleen voor buurtbewoners. ' : 'Pas definitief na goedkeuring. '), kind === 'brunch' ? 'Je inschrijving is pas definitief na goedkeuring door de organisatie. Je krijgt dan een mail.' : 'De organisatie bekijkt je aanvraag. Je krijgt een mail zodra ze goedgekeurd is.')
       : null,
     spec.price ? el('p', { class: 'price-note' }, el('strong', {}, 'Prijs: '), spec.price) : null,
     // Ticketbalie: zodra er een ticketlink is (api/_lib/forms.js → TICKET_LINKS), kan je meteen betalen.
