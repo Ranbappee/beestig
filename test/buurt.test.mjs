@@ -99,8 +99,9 @@ test('grondplan: het nieuwe plan van Communicatie, liggend en voor gsm', () => {
 });
 
 test('sponsors: Diamond en Goud "in samenwerking met" bovenaan, de rest "met dank aan"', () => {
-  const top = home.match(/<div class="presenting[^"]*"[^>]*data-cowork>([\s\S]*?)<\/div>/);
-  assert.ok(top, 'blok bovenaan gevonden');
+  const top = home.match(/<section class="cowork-band" data-cowork[^>]*>([\s\S]*?)<\/section>/);
+  assert.ok(top, 'band bovenaan gevonden');
+  assert.ok(home.indexOf('cowork-band') < home.indexOf('id="programma"'), 'band staat bovenaan');
   assert.match(top[1], /In samenwerking met/);
   assert.equal((top[1].match(/tier-diamond/g) ?? []).length, 1);
   assert.equal((top[1].match(/tier-goud/g) ?? []).length, 2);
@@ -129,4 +130,28 @@ test('iets doen op het plein: wat, welke dag, pas definitief na goedkeuring', ()
 test('advertentieplek voor de Diamond-sponsor midden op de pagina', () => {
   const ad = home.indexOf('data-ad-diamond');
   assert.ok(ad > home.indexOf('id="grondplan"') && ad < home.indexOf('id="sponsors"'));
+});
+
+test('programma: mede mogelijk gemaakt door Diamond en Goud; band met steuners bij het goede doel', () => {
+  const prog = home.slice(home.indexOf('id="programma"'), home.indexOf('id="grondplan"'));
+  assert.match(prog, /Mede mogelijk gemaakt door/);
+  assert.match(prog, /tier-diamond/);
+  const cause = home.slice(home.indexOf('id="goede-doel"'), home.indexOf('id="doel-titel"'));
+  assert.match(cause, /data-supporters/);
+  assert.match(cause, /Zij steunen al/);
+});
+
+test('terug-knoppen: nav.js op elke publieke pagina', () => {
+  for (const page of ['index', 'account', 'actie', 'bedankt', 'betaalbewijs', 'nieuws', 'privacy', 'programma', 'vrijwilligers', '404']) {
+    const html = readFileSync(new URL(`../public/${page}.html`, import.meta.url), 'utf8');
+    assert.match(html, /<script type="module" src="\/js\/nav\.js"><\/script>/, page);
+  }
+  const nav = readFileSync(new URL('../public/js/nav.js', import.meta.url), 'utf8');
+  assert.match(nav, /Terug naar de hoofdpagina/);
+  assert.match(nav, /Naar boven/);
+});
+
+test('verzoeknummers staan bij wat naar het goede doel gaat', () => {
+  const list = home.slice(home.indexOf('Wat gaat naar het goede doel?'));
+  assert.match(list.slice(0, 800), /Alle inkomsten van de verzoeknummers/);
 });

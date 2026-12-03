@@ -986,3 +986,62 @@ html:has(.prog-days) { scroll-padding-top: 84px; }
 
 .plein-ask { margin-top: 28px; padding: 18px 20px; border-left: 3px solid var(--orange); background: rgb(255 255 255 / 55%); border-radius: 0 var(--radius) var(--radius) 0; }
 .plein-ask h3 { margin-top: 0; }
+
+/* Sponsorcategorieën: alleen de namen, zonder prijzen */
+.sponsor-cats { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.sponsor-cats li { border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 16px; font-weight: 800; background: rgb(255 255 255 / 60%); }
+.sponsor-cats li:last-child { border-color: var(--orange); }
+
+/* ---------- In samenwerking met: band over de volle breedte ---------- */
+.cowork-band { padding: 28px clamp(16px, 4vw, 56px); background: #fff; border-block: 1px solid var(--line); text-align: center; }
+.cowork-label { text-transform: uppercase; letter-spacing: 0.1em; font-weight: 800; font-size: 0.8rem; color: var(--ink-2); margin: 0 0 14px; }
+.cowork-band .cowork-logos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 1400px; margin-inline: auto; }
+.cowork-band .tier-diamond { grid-column: 1 / -1; }
+.cowork-band .logo-ph a { display: grid; place-content: center; gap: 4px; width: 100%; border-radius: var(--radius); }
+.cowork-band .logo-ph.tier-diamond a { height: clamp(140px, 18vw, 240px); font-size: 1.1rem; }
+.cowork-band .logo-ph.tier-goud a { height: clamp(90px, 10vw, 140px); }
+.cowork-band .logo-ph span { font-weight: 600; font-size: 0.85rem; }
+.cowork-band li:not(.logo-ph) { display: grid; place-items: center; }
+.cowork-band .tier-diamond img { max-height: 200px; width: auto; max-width: 100%; }
+.cowork-band .tier-goud img { max-height: 110px; width: auto; max-width: 100%; }
+.cowork-compact { margin: 22px 0 30px; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.cowork-compact .logo-ph.tier-diamond a { height: clamp(100px, 12vw, 150px); }
+.cowork-compact .logo-ph.tier-goud a { height: clamp(70px, 8vw, 100px); }
+.footer-presenting .logo-ph a { padding: 4px 10px; }
+.footer-presenting .logo-ph span { display: none; }
+
+/* ---------- Zij steunen al: schuivende band bij het goede doel ---------- */
+.supporters { padding: 18px 0 28px; }
+.supporters-label { text-align: center; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 800; font-size: 0.8rem; color: var(--ink-2); margin: 0 0 12px; }
+.supporters-viewport { display: flex; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.supporters-track { list-style: none; margin: 0; padding: 0 9px; display: flex; gap: 18px; flex: none; animation: slide-left 40s linear infinite; }
+.supporters-viewport:hover .supporters-track, .supporters-viewport:focus-within .supporters-track { animation-play-state: paused; }
+.supporters-track li { flex: none; width: 260px; height: 120px; display: grid; place-items: center; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.supporters-track li img { max-width: 85%; max-height: 90px; width: auto; height: auto; }
+.supporters-track .slide-ph { background: rgb(255 255 255 / 55%); box-shadow: none; border: 2px dashed var(--line); }
+.supporters-track .slide-ph a { color: var(--ink-2); font-weight: 700; text-decoration: none; padding: 10px; text-align: center; }
+@keyframes slide-left { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .supporters-viewport { overflow-x: auto; mask-image: none; }
+  .supporters-track { animation: none; }
+  .supporters-track[aria-hidden="true"] { display: none; }
+}
+
+/* ---------- Terug: naar boven en naar de hoofdpagina ---------- */
+.back-bar { position: fixed; left: 16px; bottom: 16px; z-index: 41; display: flex; gap: 8px; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 0.25s, transform 0.25s var(--ease-out); }
+.back-bar.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+.back-btn { background: var(--ink); color: #fff; text-decoration: none; font-weight: 800; font-size: 0.9rem; padding: 10px 14px; border-radius: 999px; box-shadow: var(--shadow); }
+.back-btn:hover, .back-btn:focus-visible { color: #fff; background: var(--orange-dark); }
+.back-link { display: inline-block; margin: 14px 0 6px; font-weight: 800; text-decoration: none; }
+.back-link:hover { text-decoration: underline; }
+@media (max-width: 640px) { .back-bar { bottom: 84px; } .back-btn { font-size: 0.85rem; padding: 9px 12px; } }
+@media print { .back-bar, .back-link { display: none; } }
+.cowork-band .cowork-logos .logo-ph a { width: 100%; }
+.cowork-band .cowork-logos .logo-ph.tier-diamond a { height: clamp(140px, 18vw, 240px); }
+.cowork-band .cowork-logos .logo-ph.tier-goud a { height: clamp(90px, 10vw, 140px); }
+.cowork-compact .cowork-logos .logo-ph.tier-diamond a { height: clamp(100px, 12vw, 150px); }
+.cowork-compact .cowork-logos .logo-ph.tier-goud a { height: clamp(70px, 8vw, 100px); }
+.cause .supporters-label { color: rgb(255 255 255 / 70%); }
+.cause .supporters-track .slide-ph { background: rgb(255 255 255 / 6%); border-color: rgb(255 255 255 / 30%); }
+.cause .supporters-track .slide-ph a { color: rgb(255 255 255 / 80%); }
+.back-btn[hidden] { display: none; }

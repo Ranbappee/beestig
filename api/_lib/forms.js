@@ -181,7 +181,7 @@ export const FORMS = {
       name,
       email,
       phone,
-      pack: { label: 'Welk pakket?', choice: ['Beestig Brons (€ 500)', 'Beestig Zilver (€ 1.500)', 'Beestig Goud (€ 3.000)', 'Beestig Diamond (€ 5.000)', 'Weet ik nog niet'], required: true },
+      pack: { label: 'Welk pakket?', choice: ['Beestig Brons', 'Beestig Zilver', 'Beestig Goud', 'Beestig Diamond', 'Weet ik nog niet'], required: true },
       notes: { label: 'Bericht', max: 500, multiline: true },
     },
   },
