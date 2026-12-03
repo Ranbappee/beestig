@@ -150,3 +150,8 @@ test('terug-knoppen: nav.js op elke publieke pagina', () => {
   assert.match(nav, /Terug naar de hoofdpagina/);
   assert.match(nav, /Naar boven/);
 });
+
+test('verzoeknummers staan bij wat naar het goede doel gaat', () => {
+  const list = home.slice(home.indexOf('Wat gaat naar het goede doel?'));
+  assert.match(list.slice(0, 800), /Alle inkomsten van de verzoeknummers/);
+});
