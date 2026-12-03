@@ -198,9 +198,27 @@ function coworkList(partners) {
     const free = Math.max(0, slots - mine.length);
     return [
       ...mine.map((p) => el('li', { class: `tier-${tier}` }, partnerNode(p))),
-      ...Array.from({ length: free }, () => el('li', { class: `logo-ph tier-${tier}` }, el('a', { href: '#sponsors' }, name))),
+      ...Array.from({ length: free }, () => el('li', { class: `logo-ph tier-${tier}` }, el('a', { href: '#sponsors' }, el('strong', {}, name), el('span', {}, 'Jouw logo hier')))),
     ];
   });
+}
+
+/**
+ * Band "Zij steunen al" bij het goede doel: alle partners (sponsors en bedrijven die een gift deden) schuiven
+ * van rechts naar links. Met minder dan 6 vullen plaatshouders aan. Twee keer dezelfde reeks = naadloze lus.
+ */
+function renderSupporters(partners) {
+  const box = $('[data-supporters]');
+  if (!box) return;
+  const order = ['diamond', 'goud', 'zilver', 'brons', 'partner'];
+  const sorted = [...partners].sort((a, b) => order.indexOf(a.tier) - order.indexOf(b.tier));
+  const make = () => [
+    ...sorted.map((p) => el('li', { class: `slide tier-${p.tier}` }, partnerNode(p))),
+    ...Array.from({ length: Math.max(0, 6 - sorted.length) }, () => el('li', { class: 'slide-ph' }, el('a', { href: '#sponsors' }, 'Jouw logo of advertentie hier'))),
+  ];
+  const [first, second] = box.querySelectorAll('.supporters-track');
+  first.replaceChildren(...make());
+  second.replaceChildren(...make());
 }
 
 function renderPartners(partners) {
@@ -226,6 +244,7 @@ function renderPartners(partners) {
     el('p', { class: 'small' }, 'Ook jouw logo hier? ', el('a', { href: '#', dataset: { form: 'sponsor' } }, 'Word sponsor'), '.'),
   );
   $$('[data-cowork] .cowork-logos').forEach((node) => node.replaceChildren(...coworkList(partners)));
+  renderSupporters(partners);
 
   // Advertentieplek midden op de pagina: zolang er geen eigen advertentie staat, het logo van de Diamond-partner.
   const diamond = partners.find((p) => p.tier === 'diamond');
