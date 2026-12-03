@@ -47,7 +47,7 @@ const ACTIONS = {
   'hide-donation': op.hideDonation,
   project: op.saveProjectOp,
   'approve-actie': (b, site) => op.approveActionOp(b, site),
-  status: op.setStatusOp,
+  status: (b, site) => op.setStatusOp(b, site),
   'program-item': op.saveProgramItemOp,
   'program-item-delete': op.deleteProgramItemOp,
   'program-day': op.saveProgramDayOp,

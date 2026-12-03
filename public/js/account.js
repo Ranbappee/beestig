@@ -62,6 +62,8 @@ function renderDonations(donations) {
         ` voor ${d.project ?? 'Een Beestig Warme Winter'}`,
         el('span', { class: 'muted' }, ` · ${date(d.createdAt)}`),
         d.refundedCents ? el('span', { class: 'tag' }, 'terugbetaald') : null,
+        // Online giften (Stripe Checkout, id cs_…): betaalbewijs om af te drukken of te bewaren.
+        String(d.id).startsWith('cs_') ? el('span', {}, ' · ', el('a', { href: `/betaalbewijs?session_id=${encodeURIComponent(d.id)}` }, 'Betaalbewijs')) : null,
       ),
     ),
   );
@@ -110,7 +112,7 @@ function renderProjects(projects) {
 function renderRegistrations(registrations) {
   $('#my-registrations').replaceChildren(
     ...(registrations.length
-      ? registrations.map((r) => el('li', {}, el('strong', {}, r.title), el('span', { class: 'muted' }, ` · ${date(r.createdAt)} · ${r.status}`)))
+      ? registrations.map((r) => el('li', {}, el('strong', {}, r.title), el('span', { class: 'muted' }, ` · ${date(r.createdAt)} · ${r.statusLabel ?? r.status}`)))
       : [el('li', { class: 'muted' }, 'Nog geen inschrijvingen.')]),
   );
 }

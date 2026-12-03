@@ -71,7 +71,7 @@ export async function processPaidSession(session, site) {
 
   if (isNew) {
     await Promise.allSettled([
-      sendMail({ to: email, ...donationThanks({ name: meta.name, amountCents, projectName, projectSlug: meta.project, site }) }),
+      sendMail({ to: email, ...donationThanks({ name: meta.name, amountCents, projectName, projectSlug: meta.project, site, receiptUrl: `${site}/betaalbewijs?session_id=${session.id}` }) }),
       project?.owner_email &&
         sendMail({
           to: project.owner_email,
@@ -80,7 +80,21 @@ export async function processPaidSession(session, site) {
       meta.newsletter === '1' && email && subscribe({ email, name: meta.name, source: 'gift', site }),
     ]);
   }
-  return { amountCents, projectSlug: meta.project, projectName, name: meta.name || null };
+  return { amountCents, projectSlug: meta.project, projectName, name: meta.name || null, ...receiptDetails(session) };
+}
+
+/**
+ * Wat er op het betaalbewijs komt (naast bedrag en actie): datum van betaling en een referentie.
+ * De referentie is die van Stripe, zodat de organisatie een betaling altijd kan terugvinden.
+ * Geen e-mailadres of kaartgegevens: wie de link heeft, ziet alleen wat op het bewijs staat.
+ */
+export function receiptDetails(session) {
+  const paymentIntent = typeof session.payment_intent === 'string' ? session.payment_intent : session.payment_intent?.id ?? null;
+  return {
+    paidAt: Number.isFinite(session.created) ? new Date(session.created * 1000).toISOString() : null,
+    reference: paymentIntent ?? session.id,
+    currency: (session.currency ?? 'eur').toUpperCase(),
+  };
 }
 
 /** Terugbetaling via Stripe (webhook charge.refunded): het terugbetaalde deel telt niet meer mee. */

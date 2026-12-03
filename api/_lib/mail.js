@@ -144,7 +144,7 @@ export async function sendBatch(messages) {
 
 /* ---------- de mails zelf ---------- */
 
-export function donationThanks({ name, amountCents, projectName, projectSlug, site }) {
+export function donationThanks({ name, amountCents, projectName, projectSlug, site, receiptUrl = null }) {
   const share = projectSlug === 'warme-pot' ? `${site}/#doneer` : `${site}/actie/${projectSlug}`;
   return {
     subject: 'Bedankt voor je gift, dat is beestig warm!',
@@ -162,7 +162,7 @@ Kom ook langs! Van vrijdag 18 tot en met dinsdag 22 december staat onze verwarmd
 
 ${SIGNATURE}
 
-Deze mail is geen fiscaal attest. Een betaalbewijs krijg je apart van onze betaalpartner Stripe.`,
+${receiptUrl ? `Je betaalbewijs (om af te drukken of als PDF te bewaren, bijvoorbeeld voor je boekhouding): ${receiptUrl}\n\n` : ''}Deze mail en het betaalbewijs zijn geen fiscaal attest: een gift aan deze actie geeft geen belastingvermindering.`,
   };
 }
 
@@ -185,6 +185,28 @@ ${SIGNATURE}`,
   };
 }
 
+/** Kerstbrunch: de organisatie keurde de inschrijving goed (de buur woont in de buurt). */
+export function registrationApproved({ kind, data, site }) {
+  const form = FORMS[kind];
+  return {
+    subject: `Goedgekeurd: ${form.title}`,
+    text: `Dag ${data.name || ''},
+
+Goed nieuws: je inschrijving voor de ${form.title.toLowerCase()} is goedgekeurd. Je bent welkom!
+
+Zaterdag 19 december, van 11 tot 14 uur, in de kerstserre op de Oude Beestenmarkt. De brunch is gratis.
+
+Dit hebben we genoteerd:
+${describe(kind, data)}
+
+Kan je toch niet komen? Antwoord gewoon op deze mail, dan geven we je plaats aan een andere buur.
+
+Het volledige programma vind je op ${site}/programma
+
+${SIGNATURE}`,
+  };
+}
+
 export function registrationNotice({ kind, data, site }) {
   const form = FORMS[kind];
   return {
@@ -192,7 +214,7 @@ export function registrationNotice({ kind, data, site }) {
     text: `Er is een nieuwe inschrijving binnengekomen: ${form.title}.
 
 ${describe(kind, data)}
-
+${form.approval ? '\nNog goed te keuren: kijk na of dit adres in de buurt ligt. Zet de status in /admin op "bevestigd" om goed te keuren (de buur krijgt dan automatisch een mail), of op "afgehandeld" als het niet klopt.\n' : ''}${form.price ? `\nPrijs: ${form.price}. Stuur een betaallink als dat nodig is.\n` : ''}
 Alle inschrijvingen: ${site}/admin`,
   };
 }

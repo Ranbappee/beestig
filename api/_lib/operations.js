@@ -8,9 +8,9 @@ import {
   saveProgramDay,
   saveProgramItem,
 } from './content.js';
-import { listRegistrations, registrationCounts, setRegistrationStatus, STATUSES } from './forms.js';
+import { FORMS, getRegistration, listRegistrations, registrationCounts, setRegistrationStatus, STATUSES } from './forms.js';
 import { addCashEntry, deleteCashEntry, donationTotals, getStripe, setDonationHidden } from './gifts.js';
-import { flushOutbox, mailConfigured, sendMail, waitingMails } from './mail.js';
+import { flushOutbox, mailConfigured, registrationApproved, sendMail, waitingMails } from './mail.js';
 import { deletePost, parsePost, savePost, sendPost, subscriberCounts } from './newsletter.js';
 import { approveAction, createProject, getProject, parseProjectFields, updateProject } from './projects.js';
 import { deleteShift, parseShift, saveShift, setSignupStatus, SIGNUP_STATUSES } from './shifts.js';
@@ -98,9 +98,16 @@ export async function approveActionOp({ registrationId }, site) {
   return result.error ? fail(result.error, result.status) : { ok: true, ...result };
 }
 
-export async function setStatusOp({ id, status }) {
+export async function setStatusOp({ id, status }, site = process.env.SITE_URL ?? '') {
   if (!STATUSES.includes(status)) return fail(`Status moet een van deze zijn: ${STATUSES.join(', ')}.`);
-  return (await setRegistrationStatus(String(id ?? ''), status)) ? { ok: true } : fail('Inschrijving niet gevonden.', 404);
+  const before = await getRegistration(String(id ?? ''));
+  if (!before || !(await setRegistrationStatus(before.id, status))) return fail('Inschrijving niet gevonden.', 404);
+  // Kerstbrunch: pas na goedkeuring is de inschrijving definitief. Dan krijgt de buur een mail.
+  const approvedNow = FORMS[before.kind]?.approval && status === 'bevestigd' && before.status !== 'bevestigd';
+  if (approvedNow && before.email) {
+    await sendMail({ to: before.email, ...registrationApproved({ kind: before.kind, data: before.data, site }) });
+  }
+  return { ok: true, mailed: Boolean(approvedNow && before.email) };
 }
 
 export async function saveProgramItemOp(body) {

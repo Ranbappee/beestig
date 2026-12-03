@@ -77,10 +77,10 @@ export const TOOLS = [
   {
     name: 'set_registration_status',
     title: 'Status van een inschrijving',
-    description: 'Zet de status van een inschrijving (bv. bevestigd of wachtlijst voor de quiz).',
+    description: 'Zet de status van een inschrijving (bv. bevestigd of wachtlijst voor de quiz). Een kerstbrunch op bevestigd zetten = goedgekeurd als buur: de buur krijgt dan een mail.',
     inputSchema: schema({ id: str('Id van de inschrijving'), status: str('Nieuwe status', { enum: STATUSES }) }, ['id', 'status']),
     annotations: WRITE,
-    handler: (a) => op.setStatusOp(a),
+    handler: (a, ctx) => op.setStatusOp(a, ctx.site),
   },
   {
     name: 'list_actions',

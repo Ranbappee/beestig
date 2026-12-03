@@ -101,7 +101,9 @@ function render(dialog, kind) {
     try {
       const { mailed } = await postJson('/api/register', payload);
       body.replaceChildren(
-        el('h2', {}, 'Gelukt, bedankt!'),
+        ...[
+        el('h2', {}, spec.approval ? 'Aanvraag ontvangen' : 'Gelukt, bedankt!'),
+        spec.approval ? el('p', { class: 'approval-note' }, el('strong', {}, 'Nog niet definitief. '), 'Je krijgt een mail zodra de organisatie je inschrijving goedkeurt.') : null,
         el('p', {}, spec.confirmation),
         el(
           'p',
@@ -111,6 +113,7 @@ function render(dialog, kind) {
             : 'We hebben alles goed ontvangen en nemen contact met je op via het e-mailadres dat je opgaf.',
         ),
         el('button', { type: 'button', class: 'btn btn-line', 'data-close': true }, 'Sluiten'),
+        ].filter(Boolean),
       );
     } catch (err) {
       error.textContent = err.message;
@@ -119,7 +122,20 @@ function render(dialog, kind) {
     }
   });
 
-  body.replaceChildren(el('h2', { id: 'dialog-title' }, spec.title), el('p', { class: 'dialog-intro' }, spec.intro), form);
+  const parts = [
+    el('h2', { id: 'dialog-title' }, spec.title),
+    el('p', { class: 'dialog-intro' }, spec.intro),
+    spec.approval
+      ? el('p', { class: 'approval-note' }, el('strong', {}, 'Alleen voor buurtbewoners. '), 'Je inschrijving is pas definitief na goedkeuring door de organisatie. Je krijgt dan een mail.')
+      : null,
+    spec.price ? el('p', { class: 'price-note' }, el('strong', {}, 'Prijs: '), spec.price) : null,
+    // Ticketbalie: zodra er een ticketlink is (api/_lib/forms.js → TICKET_LINKS), kan je meteen betalen.
+    spec.ticketUrl
+      ? el('p', {}, el('a', { class: 'btn btn-warm', href: spec.ticketUrl, target: '_blank', rel: 'noopener' }, 'Betaal meteen via Ticketbalie'), ' ', el('span', { class: 'small' }, 'of schrijf je hieronder in, dan sturen we een betaallink.'))
+      : null,
+    form,
+  ];
+  body.replaceChildren(...parts.filter(Boolean));
 }
 
 export function wireRegistrations() {
