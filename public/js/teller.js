@@ -86,7 +86,7 @@ function showNow() {
 
 function tick() {
   const ticker = document.getElementById('ticker');
-  if (!gifts.length) { ticker.textContent = 'Scan de QR-code en geef warmte. Alles gaat naar Gentse jongeren zonder thuis.'; return; }
+  if (!gifts.length) { ticker.textContent = 'Scan de QR-code en geef warmte. Alles gaat naar Gentse daklozen en jongeren zonder thuis.'; return; }
   const gift = gifts[index++ % gifts.length];
   ticker.replaceChildren(`♥ ${gift.name || 'Iemand'} gaf ${gift.amountCents == null ? 'een warme gift' : euro(gift.amountCents)}${gift.project ? ` voor ${gift.project}` : ''} `);
   if (gift.message) { const q = document.createElement('q'); q.textContent = gift.message; ticker.append(q); }

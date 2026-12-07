@@ -43,7 +43,7 @@ function render() {
       { class: 'receipt-rows' },
       row('Bedrag', el('strong', {}, euro(gift.amountCents))),
       row('Datum van betaling', gift.paidAt ? longDate(gift.paidAt) : 'onbekend'),
-      row('Omschrijving', `Gift voor "${gift.projectName}", ten voordele van Gentse jongeren zonder thuis`),
+      row('Omschrijving', `Gift voor "${gift.projectName}", ten voordele van Gentse daklozen en jongeren zonder thuis`),
       row('Betaald aan', [
         RECEIVER.name,
         RECEIVER.enterpriseNumber ? `, ondernemingsnummer ${RECEIVER.enterpriseNumber}` : '',

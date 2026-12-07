@@ -3,7 +3,7 @@ import { sparkBurst } from './motion.js';
 
 const sessionId = new URLSearchParams(location.search).get('session_id');
 let shareUrl = `${location.origin}/#doneer`;
-let shareText = 'Ik deelde warmte met Gentse jongeren zonder thuis via Een Beestig Warme Winter. Doe je mee?';
+let shareText = 'Ik deelde warmte met Gentse daklozen en jongeren zonder thuis via Een Beestig Warme Winter. Doe je mee?';
 
 function wireShare() {
   $('#whatsapp').href = `https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`;
@@ -22,11 +22,11 @@ async function checkGift(attempt = 0) {
   const gift = await getJson(`/api/donate?session_id=${encodeURIComponent(sessionId)}`).catch(() => ({ status: 'unknown' }));
   if (gift.status === 'paid') {
     $('#status-line').textContent = 'Je gift is goed aangekomen';
-    $('#thanks-text').textContent = `${gift.name ? `${gift.name}, je` : 'Je'} gift van ${euro(gift.amountCents)} voor "${gift.projectName}" is binnen. Alles gaat naar Gentse jongeren zonder thuis, en elke euro blijft in Gent.`;
+    $('#thanks-text').textContent = `${gift.name ? `${gift.name}, je` : 'Je'} gift van ${euro(gift.amountCents)} voor "${gift.projectName}" is binnen. Alles gaat naar Gentse daklozen en jongeren zonder thuis, en elke euro blijft in Gent.`;
     if (gift.projectSlug && gift.projectSlug !== 'warme-pot') {
       // Deel de actie, niet de startpagina: zo groeit de actie verder.
       shareUrl = `${location.origin}/actie/${encodeURIComponent(gift.projectSlug)}`;
-      shareText = `Ik steunde "${gift.projectName}" voor Gentse jongeren zonder thuis. Doe je mee?`;
+      shareText = `Ik steunde "${gift.projectName}" voor Gentse daklozen en jongeren zonder thuis. Doe je mee?`;
       wireShare();
     }
     $('#receipt-link a').href = `/betaalbewijs?session_id=${encodeURIComponent(sessionId)}`;
