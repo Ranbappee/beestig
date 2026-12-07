@@ -28,12 +28,12 @@ END:VEVENT
 BEGIN:VEVENT
 UID:beestig-2026-12-20@beestig
 DTSTAMP:20261202T000000Z
-DTSTART:20261220T100000Z
+DTSTART:20261220T120000Z
 DTEND:20261220T210000Z
 SUMMARY:Een Beestig Warme Winter: Buurtfeest
 LOCATION:Oude Beestenmarkt, 9000 Gent
-DESCRIPTION:Buurtfeest. 11 uur familiedag, 12 uur kerstkoor, 13 uur grime e
- n animatie, 15 uur kinderdisco, 17 uur de wArmste bands. Gratis toegang.
+DESCRIPTION:Buurtfeest. 13 uur grime en animatie, 15 uur kinderdisco, 17 uu
+ r de wArmste bands. Gratis toegang.
 END:VEVENT
 BEGIN:VEVENT
 UID:beestig-2026-12-21@beestig
@@ -53,7 +53,7 @@ DTSTART:20261222T110000Z
 DTEND:20261222T210000Z
 SUMMARY:Een Beestig Warme Winter: de wArmste Quiz
 LOCATION:Oude Beestenmarkt, 9000 Gent
-DESCRIPTION:Overdag closet sale en kunstveiling. 19-22 uur Quizmas: de Bees
- tige Quiz (op inschrijving). Gratis toegang.
+DESCRIPTION:Overdag closet sale. 19-22 uur Quizmas: de Beestige Quiz (op in
+ schrijving). Gratis toegang.
 END:VEVENT
 END:VCALENDAR
