@@ -1275,3 +1275,7 @@ main.wrap.page, main.wrap > .section {
 
 /* openingsuren en programma van de cafés tijdens Een Beestig Warme Winter */
 .cafes .cafe-warm { grid-column: 1 / -1; color: var(--ink); }
+
+/* stijlgids: de sneeuw valt over de hele pagina, niet enkel bovenaan */
+.hero-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 20; pointer-events: none; }
+@media print { .hero-canvas { display: none !important; } }
