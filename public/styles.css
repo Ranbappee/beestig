@@ -1260,3 +1260,4 @@ main.wrap.page, main.wrap > .section {
 .hero-lockup { filter: none; }
 .partner-city { margin-top: 28px; }
 .partner-city img { max-height: 72px; width: auto; border-radius: 8px; }
+.footer .small { color: rgb(255 255 255 / 75%); }
