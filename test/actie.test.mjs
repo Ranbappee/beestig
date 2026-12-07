@@ -21,7 +21,7 @@ test('actiepagina: lange uitleg wordt ingekort, lege uitleg krijgt een standaard
   const description = meta(long, 'property="og:description"');
   assert.ok(description.length <= 160 && description.endsWith('…'));
   const empty = renderActionPage({ name: 'Leeg', description: '', owner_name: 'Sam' });
-  assert.match(meta(empty, 'property="og:description"'), /^Een actie van Sam voor Gentse jongeren zonder thuis/);
+  assert.match(meta(empty, 'property="og:description"'), /^Een actie van Sam voor Gentse dak- en thuislozen/);
 });
 
 test('onbekende actie: de gewone pagina', () => {

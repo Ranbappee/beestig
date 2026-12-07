@@ -80,7 +80,7 @@ export function heroParticles(canvas) {
   }
 
   function spawn(p, initial = false) {
-    p.ember = Math.random() < 0.42;
+    p.ember = false; // stijlgids: enkel vallende sneeuw op rood
     p.x = Math.random() * width;
     p.y = initial ? Math.random() * height : p.ember ? height + 12 : -12;
     p.size = p.ember ? 5 + Math.random() * 7 : 6 + Math.random() * 9;
@@ -101,7 +101,7 @@ export function heroParticles(canvas) {
       p.y += p.vy;
       const depth = p.y / height; // 0 = boven (koud), 1 = onder (warm)
       // Sneeuw smelt naarmate ze zakt, vonken doven naarmate ze stijgen: ze ontmoeten elkaar in het midden.
-      const alpha = p.ember ? Math.min(1, Math.max(0, (depth - 0.18) * 1.6)) : Math.min(1, Math.max(0, (0.82 - depth) * 1.6));
+      const alpha = p.ember ? Math.min(1, Math.max(0, (depth - 0.18) * 1.6)) : Math.min(1, Math.max(0, (1 - depth) * 8));
       if (p.ember ? p.y < -12 || alpha === 0 : p.y > height + 12 || alpha === 0) spawn(p);
       ctx.globalAlpha = alpha * (p.ember ? 0.95 : 0.85);
       ctx.drawImage(p.img, p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);

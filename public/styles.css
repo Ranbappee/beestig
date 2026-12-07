@@ -252,6 +252,13 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .then-now { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
 .then-now .photo-card:nth-child(2) { margin-top: 36px; }
 @media (max-width: 860px) { .then-now .photo-card:nth-child(2) { margin: 0; } }
+.jaren { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px; align-items: start; }
+.jaren .photo-card { padding: 8px 8px 10px; }
+.jaren .photo-card img { aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+.jaren .photo-card figcaption { font-size: 0.82rem; padding: 8px 4px 0; line-height: 1.35; }
+.jaren .photo-card:nth-child(even) { margin-top: 22px; }
+.jaren-nu { grid-column: 1 / -1; background: var(--yellow); border: 3px solid var(--black); border-radius: 18px; box-shadow: 5px 5px 0 var(--black); padding: 12px 16px; font-weight: 600; }
+@media (max-width: 520px) { .jaren .photo-card:nth-child(even) { margin-top: 0; } }
 .photo-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: center; }
 .photo-stack img { border-radius: 22px; box-shadow: var(--shadow-lift); border: 5px solid #fff; aspect-ratio: 3 / 4; object-fit: cover; width: 100%; }
 .photo-stack img:nth-child(2) { margin-top: 48px; }
@@ -1069,3 +1076,224 @@ html:has(.prog-days) { scroll-padding-top: 84px; }
 .cause .supporters-track .slide-ph { background: rgb(255 255 255 / 6%); border-color: rgb(255 255 255 / 30%); }
 .cause .supporters-track .slide-ph a { color: rgb(255 255 255 / 80%); }
 .back-btn[hidden] { display: none; }
+
+/* =====================================================================
+   STIJLGIDS "Een Beestig Warme Winter" (dec 2026)
+   Rood met sneeuw, witte panelen met dikke zwarte rand, geel en groen als accent.
+   Kleuren: rood #e03247, geel #edd64a, groen #2a9e66 (op groen altijd zwarte tekst).
+   Lettertypes: Fraunces (gratis, lijkt op Cooper) voor titels, Archivo smal voor labels.
+   ===================================================================== */
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/fraunces.woff2') format('woff2-variations'), url('/fonts/fraunces.woff2') format('woff2');
+  font-weight: 600 900;
+  font-display: swap;
+}
+
+:root {
+  --red: #e03247;
+  --red-dark: #b3182c;   /* voor rode tekst op wit: 6:1 */
+  --green: #2a9e66;
+  --black: #1d1d1b;
+  --orange: var(--red);
+  --orange-dark: var(--red-dark);
+  --magenta: var(--red);
+  --purple: var(--black);
+  --yellow: #edd64a;
+  --blue: var(--black);
+  --sky: var(--green);
+  --ice-1: #fdf6d6;
+  --ink: var(--black);
+  --ink-2: #3f3b38;
+  --paper: #fffdf6;
+  --line: #e4ddd2;
+  --ok: #1d7a4d;
+  --warm: var(--red);
+  --warm-ink: var(--red-dark);
+  --radius: 26px;
+  --border: 4px solid var(--black);
+  --shadow: 6px 6px 0 var(--black);
+  --shadow-lift: 8px 10px 0 var(--black);
+  --display: 'Fraunces', 'Cooper Black', Georgia, serif;
+}
+
+body {
+  background: var(--red) url('/img/achtergrond-sneeuw.jpg') center top / 720px auto repeat;
+}
+body::before { display: none; }
+
+/* Titels: rond en dik, zoals het affiche */
+h1, h2 { font-family: var(--display); font-weight: 900; font-stretch: 100%; text-transform: none; letter-spacing: -0.01em; font-variation-settings: 'SOFT' 100, 'WONK' 0; }
+h2 { line-height: 1.02; }
+h3, .h3 { font-family: var(--display); font-weight: 800; letter-spacing: 0; }
+.kicker, .cowork-label, .counter-label, .facts strong, .day-wd, .label-text, .footer-title {
+  font-stretch: 72%; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.kicker { color: var(--red-dark); font-size: 0.95rem; }
+:focus-visible { outline-color: var(--black); }
+
+/* ---------- Bovenaan: menu en opening op rood ---------- */
+.paint { display: none; }
+.hero { color: #fff; }
+.nav-brand { color: #fff; font-family: var(--display); text-transform: none; font-stretch: 100%; }
+.nav-brand span { color: var(--yellow); letter-spacing: 0.02em; }
+.nav-logo { filter: brightness(0) invert(1); }
+.nav-links a { color: #fff; }
+.nav-links a:hover { color: var(--yellow); }
+.nav-links a:not(.pill)::after { background: var(--yellow); }
+.nav-links .pill { background: var(--yellow); color: var(--black); border: 3px solid var(--black); }
+.nav-links .pill:hover { background: #fff; color: var(--black); }
+
+.hero-brand { color: #fff; }
+.hero-brand img { filter: brightness(0) invert(1); }
+.eyebrow { background: var(--yellow); color: var(--black); border: 3px solid var(--black); box-shadow: 3px 3px 0 var(--black); }
+.dot { background: var(--red); }
+.hero-title { margin: 0.2em 0 0.4em; }
+.hero-lockup { display: block; width: min(100%, 620px); height: auto; filter: drop-shadow(0 6px 0 rgb(29 29 27 / 35%)); }
+.lede { color: #fff; }
+.motto { color: var(--yellow); }
+.hero .card-glass { background: #fff; color: var(--black); border: var(--border); box-shadow: var(--shadow); backdrop-filter: none; }
+.facts, .facts strong { color: #fff; }
+.facts strong { color: var(--yellow); }
+.hero-photos img { border: var(--border); box-shadow: var(--shadow-lift); }
+.sticker { background: var(--yellow); color: var(--black); border: 3px solid var(--black); font-family: var(--display); }
+.now-bar { background: var(--black); }
+
+/* ---------- Knoppen ---------- */
+.btn { border: 3px solid var(--black); box-shadow: 4px 4px 0 var(--black); }
+.btn:hover { box-shadow: 6px 6px 0 var(--black); }
+.btn:active { box-shadow: 1px 1px 0 var(--black); }
+.btn-warm, .btn-warm:hover { background: var(--yellow); color: var(--black); }
+.btn-warm::after { display: none; }
+.btn-line, .btn-line:hover { background: #fff; color: var(--black); }
+.btn-line:hover { background: var(--ice-1); }
+.btn-danger { box-shadow: none; }
+.float-donate { background: var(--yellow) !important; color: var(--black) !important; border: 3px solid var(--black); }
+.float-donate:hover { color: var(--black) !important; }
+
+/* ---------- Inhoud: witte panelen met dikke zwarte rand ---------- */
+main > .section.wrap {
+  background: #fff;
+  border: var(--border);
+  border-radius: clamp(24px, 4vw, 44px);
+  box-shadow: var(--shadow-lift);
+  padding: clamp(28px, 5vw, 64px) clamp(18px, 4.5vw, 60px);
+  margin-block: clamp(22px, 4vw, 44px);
+}
+main > .section.wrap.lang { padding-top: clamp(28px, 5vw, 64px); }
+.card, .news-card, .plan-scroll { border: 3px solid var(--black); box-shadow: 5px 5px 0 var(--black); }
+.photo-card { border: 3px solid var(--black); box-shadow: 5px 5px 0 var(--black); }
+.photo-stack img { border: 4px solid var(--black); }
+.day { border: 3px solid var(--black) !important; box-shadow: 5px 5px 0 var(--black); }
+.day:hover { box-shadow: 8px 10px 0 var(--black); }
+.day[data-hue] { --c1: var(--red-dark); --c2: var(--green); --soft: #fff6d9; }
+.day[data-hue="1"], .day[data-hue="3"] { --c1: #1d6b45; --c2: var(--red); --soft: #e6f5ec; }
+.day-chips a { border: 2px solid var(--black); }
+.day-chips a.is-today, .amounts input:checked + span { background: var(--red-dark); color: #fff; }
+.badge { background: var(--yellow); color: var(--black); border: 2px solid var(--black); }
+.is-today { border-color: var(--red) !important; box-shadow: 0 0 0 4px var(--yellow), 5px 5px 0 var(--black) !important; }
+.ticks li::before { background: var(--green); }
+.meter > span { background: var(--red); }
+.amounts span { border-color: var(--black); }
+.amount-slider input { --track: linear-gradient(90deg, var(--red), var(--red)) 0 / var(--fill, 48%) 100% no-repeat, #f1ece4; }
+.menu-card { background: var(--black); border: var(--border); }
+.menu-stamp { background: var(--yellow); color: var(--black); border: 3px solid var(--black); }
+.faq details[open] summary { color: var(--red-dark); }
+
+/* Banden met sponsors: wit met zwarte rand */
+.cowork-band { border-block: var(--border); }
+.cowork-band:not(.cowork-compact) { margin-block: clamp(22px, 4vw, 44px); }
+.cowork-compact { border: 3px solid var(--black); }
+.cowork-logos .logo-ph a { border-color: var(--black); }
+.cowork-logos .logo-ph.tier-diamond a { border-color: var(--red); border-width: 3px; }
+.sponsors { background: #fff; border-block: var(--border); }
+
+/* ---------- Het goede doel: groen vlak met zwarte tekst ---------- */
+.cause { background: var(--green); color: var(--black); border-block: var(--border); }
+.cause::before { display: none; }
+.cause .kicker { color: var(--black); }
+.cause a:not(.btn) { color: var(--black); }
+.cause .small, .cause .org p, .cause .stats span { color: var(--black); }
+.cause .stats li { border-top-color: rgb(29 29 27 / 40%); }
+.cause .orgs { border-bottom-color: rgb(29 29 27 / 40%); }
+.cause .org { border-top-color: rgb(29 29 27 / 40%); }
+
+/* ---------- Onderaan ---------- */
+.newsletter-band { border: var(--border); }
+.footer { border-top: var(--border); }
+.footer-glow { display: none; }
+.footer-big { font-family: var(--display); font-stretch: 100%; }
+.ticker-track li::before { color: var(--red); }
+.thermo-fill { background: var(--yellow); }
+
+/* Subpagina's: de bovenkant staat ook op rood */
+.page-head, .page-head a { color: #fff; }
+main.wrap.page, main.wrap > .section {
+  background: #fff;
+  border: var(--border);
+  border-radius: clamp(24px, 4vw, 44px);
+  box-shadow: var(--shadow-lift);
+  padding: clamp(28px, 5vw, 64px) clamp(18px, 4.5vw, 60px);
+  margin-block: clamp(22px, 4vw, 44px);
+}
+.day-zero { --c1: var(--red-dark); --c2: var(--green); background: #fff6d9; border: 3px dashed var(--black); }
+.cause .stats strong { background: none; -webkit-text-fill-color: currentColor; color: var(--black); font-family: var(--display); font-stretch: 100%; }
+.cause .supporters-label { color: var(--black); }
+.cause .supporters-track li { border: 3px solid var(--black); box-shadow: 4px 4px 0 var(--black); }
+.cause .supporters-track .slide-ph { background: rgb(255 255 255 / 85%); border: 3px dashed var(--black); box-shadow: none; }
+.cause .supporters-track .slide-ph a { color: var(--black); }
+.page h1 .big { background: none; color: var(--red-dark); -webkit-text-fill-color: currentColor; font-stretch: 100%; }
+.page-hero h1, .page-hero .page h1 { color: #fff; }
+.page-hero h1 .big { color: var(--yellow); }
+.prog-day { --c1: var(--red-dark); --c2: var(--green); --soft: #fff6d9; border: 3px solid var(--black); box-shadow: 5px 5px 0 var(--black); }
+.prog-day[data-hue] { --c1: var(--red-dark); --c2: var(--green); --soft: #fff6d9; }
+.prog-day[data-hue="1"], .prog-day[data-hue="3"] { --c1: #1d6b45; --c2: var(--red); --soft: #e6f5ec; }
+.prog-day-zero { --c1: var(--red-dark); --c2: var(--green); --soft: #fff6d9; border: 3px dashed var(--black); box-shadow: none; }
+.prog-days a { border: 2px solid var(--black); }
+.prog-days a.is-today { box-shadow: 0 0 0 3px var(--yellow), 3px 3px 0 var(--black); }
+.signup-when { color: var(--red-dark); }
+.tag-sign { color: var(--red-dark); box-shadow: inset 0 0 0 1.5px var(--red-dark); }
+
+/* Grote titel over de volle breedte bovenaan (vraag Ran, 07/12) */
+.hero-body > .hero-title { grid-column: 1 / -1; margin: clamp(4px, 2vw, 20px) 0 clamp(8px, 2vw, 24px); text-align: center; }
+.hero-body > .hero-title .hero-lockup { width: min(100%, 1120px); margin-inline: auto; }
+.hero-gent { display: inline-flex; align-items: center; gap: 8px; margin-left: 14px; padding-left: 14px; border-left: 2px solid rgb(255 255 255 / 50%); }
+.hero-gent img { width: 54px; height: auto; border-radius: 6px; }
+.footer-gent { display: flex; align-items: center; gap: 12px; margin-top: 24px; color: #fff; font-weight: 700; }
+.footer-gent img { width: 80px; height: auto; border-radius: 8px; }
+.hero-brand strong { color: #fff; }
+.hero-brand .hero-gent img { filter: none; height: auto; width: 54px; display: block; }
+.hero-lockup { filter: none; }
+.partner-city { margin-top: 28px; }
+.partner-city img { max-height: 72px; width: auto; border-radius: 8px; }
+.footer .small { color: rgb(255 255 255 / 75%); }
+
+/* stijlgids: het stierenhoofd van Dekenij Beestig als schuifknop bij het bedrag */
+.amount-slider input { height: 56px; }
+.amount-slider input::-webkit-slider-thumb { width: 50px; height: 50px; margin-top: -20px; border: 3px solid var(--black); background: #fff url('/img/stierenkop.png') center 55% / 78% auto no-repeat; box-shadow: 3px 3px 0 var(--black); cursor: grab; }
+.amount-slider input::-moz-range-thumb { width: 50px; height: 50px; border: 3px solid var(--black); background: #fff url('/img/stierenkop.png') center 55% / 78% auto no-repeat; box-shadow: 3px 3px 0 var(--black); cursor: grab; }
+.amount-slider input:active::-webkit-slider-thumb { cursor: grabbing; }
+/* stijlgids: het stierenhoofd schuift mee op de balk met het ingezamelde bedrag */
+.meter:not(.meter-mini):not(.meter-small) { overflow: visible; margin-right: 18px; }
+.meter:not(.meter-mini):not(.meter-small)::before { content: ''; position: absolute; z-index: 1; top: 50%; left: max(var(--fill), 2%); width: 40px; height: 40px; transform: translate(-50%, -50%); border-radius: 50%; border: 3px solid var(--black); background: #fff url('/img/stierenkop.png') center 55% / 78% auto no-repeat; box-shadow: 2px 2px 0 var(--black); transition: left 1.6s var(--ease-out); }
+.meter-big::before { width: 46px !important; height: 46px !important; }
+.hero-meter .meter, .counter .meter-big { margin-block: 14px; }
+
+/* openingsuren en programma van de cafés tijdens Een Beestig Warme Winter */
+.cafes .cafe-warm { grid-column: 1 / -1; color: var(--ink); }
+
+/* stijlgids: de sneeuw valt over de hele pagina, niet enkel bovenaan */
+.hero-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 20; pointer-events: none; }
+@media print { .hero-canvas { display: none !important; } }
+
+/* programma van de cafés zelf, apart van het pleinprogramma */
+.in-cafes { margin: clamp(28px, 4vw, 44px) 0 28px; padding: clamp(20px, 3vw, 32px); background: #fffaf4; border: 3px solid var(--black); border-radius: 24px; box-shadow: 6px 6px 0 var(--black); }
+.in-cafes h3 { margin: 0 0 4px; }
+.in-cafes > .small { margin: 0 0 18px; color: var(--ink-2); }
+.in-cafes-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 28px; }
+.in-cafe h4 { margin: 0 0 8px; font-size: 1.1rem; }
+.in-cafe-tag { margin: 0 0 10px; font-size: 0.95rem; color: var(--ink-2); }
+.in-cafe ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; font-size: 0.95rem; }
+@media (max-width: 1000px) { .in-cafes-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .in-cafes-grid { grid-template-columns: 1fr; } }

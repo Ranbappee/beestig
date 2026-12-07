@@ -15,7 +15,7 @@ import { adminShifts } from './shifts.js';
 export const PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 export const SERVER_INFO = { name: 'beestig', title: 'Een Beestig Warme Winter', version: '1.0.0' };
 
-const INSTRUCTIONS = `Beheer van "Een Beestig Warme Winter": een kerstserre op de Oude Beestenmarkt in Gent (18–22 december 2026) die € 15.000 inzamelt voor Gentse jongeren zonder thuis.
+const INSTRUCTIONS = `Beheer van "Een Beestig Warme Winter": een kerstserre op de Oude Beestenmarkt in Gent (18–22 december 2026) die € 15.000 inzamelt voor Gentse dak- en thuislozen.
 - Bedragen geef je in euro (amount_eur), de server rekent ze om naar centen.
 - Data zijn JJJJ-MM-DD, uren UU:MM, Belgische tijd.
 - Vraag de gebruiker altijd eerst om bevestiging voor je een nieuwsbrief verstuurt, iets wist of een actie online zet.

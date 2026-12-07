@@ -13,6 +13,9 @@ const RECEIVER = {
   email: 'dekenijbeestig@gmail.com',
 };
 
+// Organisator van Een Beestig Warme Winter (gegevens van Ran, 07/12). De giften komen binnen bij RECEIVER.
+const ORGANISER = 'Dekenij Beestig, ondernemingsnummer BE0742.973.577, Oude Beestenmarkt 7, 9000 Gent';
+
 const sessionId = new URLSearchParams(location.search).get('session_id') ?? '';
 const box = $('#receipt');
 const extra = $('#receipt-extra');
@@ -40,12 +43,13 @@ function render() {
       { class: 'receipt-rows' },
       row('Bedrag', el('strong', {}, euro(gift.amountCents))),
       row('Datum van betaling', gift.paidAt ? longDate(gift.paidAt) : 'onbekend'),
-      row('Omschrijving', `Gift voor "${gift.projectName}", ten voordele van Gentse jongeren zonder thuis`),
+      row('Omschrijving', `Gift voor "${gift.projectName}", ten voordele van Gentse dak- en thuislozen`),
       row('Betaald aan', [
         RECEIVER.name,
         RECEIVER.enterpriseNumber ? `, ondernemingsnummer ${RECEIVER.enterpriseNumber}` : '',
         RECEIVER.address ? `, ${RECEIVER.address}` : '',
       ].join('')),
+      row('Georganiseerd door', ORGANISER),
       payer ? row('Betaald door', vat ? `${payer} (${vat})` : payer) : vat ? row('Ondernemings- of btw-nummer', vat) : null,
       row('Betaald via', 'Stripe (online betaling)'),
       row('Referentie', el('code', {}, gift.reference)),

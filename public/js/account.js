@@ -141,7 +141,7 @@ function render(data) {
   $('#hello').textContent = user.name ? `Hallo ${user.name.split(' ')[0]}!` : 'Hallo!';
   const total = data.donations.reduce((sum, d) => sum + d.amountCents - d.refundedCents, 0);
   $('#account-summary').textContent = total
-    ? `Je gaf al ${euro(total)} voor Gentse jongeren zonder thuis. Bedankt, dat is beestig warm.`
+    ? `Je gaf al ${euro(total)} voor Gentse dak- en thuislozen. Bedankt, dat is beestig warm.`
     : 'Welkom bij Een Beestig Warme Winter.';
   const form = $('#profile-form');
   form.email.value = user.email;

@@ -153,7 +153,7 @@ export function donationThanks({ name, amountCents, projectName, projectSlug, si
 Bedankt! Je gift van ${euro(amountCents)} voor "${projectName}" is goed aangekomen.
 
 Wat gebeurt er met je geld?
-Alles wat we inzamelen gaat naar vier Gentse organisaties die jongeren zonder thuis helpen: ${CAUSES}. Bij de laatste telling in Gent hadden 2.490 mensen geen vaste, veilige plek om te wonen, en ongeveer 1 op de 6 van hen was tussen 16 en 25 jaar. Eind januari 2027 maken we bekend hoeveel naar welke organisatie gaat.
+Alles wat we inzamelen gaat naar vier Gentse organisaties die dak- en thuislozen helpen: ${CAUSES}. Bij de laatste telling in Gent hadden 2.490 mensen geen vaste, veilige plek om te wonen, en ongeveer 1 op de 6 van hen was tussen 16 en 25 jaar. Eind januari 2027 maken we bekend hoeveel naar welke organisatie gaat.
 
 Volg de teller: ${site}/#doneer
 Zelf je vrienden warm maken? Deel deze link: ${share}
@@ -225,7 +225,7 @@ export function actionOnline({ ownerName, projectName, slug, site }) {
 Goed nieuws: je actie "${projectName}" staat online! Dit is je eigen pagina, met een teller die meetelt:
 ${site}/actie/${slug}
 
-Deel die link met je vrienden, familie, collega's of in je WhatsApp-groepen. Alles wat via jouw pagina binnenkomt, telt mee voor de € 15.000 voor Gentse jongeren zonder thuis. Je krijgt een mailtje bij elke gift.
+Deel die link met je vrienden, familie, collega's of in je WhatsApp-groepen. Alles wat via jouw pagina binnenkomt, telt mee voor de € 15.000 voor Gentse dak- en thuislozen. Je krijgt een mailtje bij elke gift.
 
 Je pagina aanpassen (uitleg, doelbedrag)? Log in met dit e-mailadres op ${site}/account
 

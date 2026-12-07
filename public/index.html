@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Een Beestig Warme Winter · Oude Beestenmarkt Gent · 18–22 december 2026</title>
-  <meta name="description" content="Vijf dagen een verwarmde kerstserre op de Oude Beestenmarkt in Gent, van 18 tot en met 22 december 2026. Lokaal eten en drinken, elke dag een ander programma, en samen € 15.000 inzamelen voor Gentse jongeren zonder thuis.">
+  <meta name="description" content="Vijf dagen een verwarmde kerstserre op de Oude Beestenmarkt in Gent, van 18 tot en met 22 december 2026. Lokaal eten en drinken, elke dag een ander programma, en samen € 15.000 inzamelen voor Gentse dak- en thuislozen.">
   <meta property="og:title" content="Een Beestig Warme Winter">
-  <meta property="og:description" content="Kerstserre op de Oude Beestenmarkt, Gent · 18 t.e.m. 22 december · samen € 15.000 voor Gentse jongeren zonder thuis">
+  <meta property="og:description" content="Kerstserre op de Oude Beestenmarkt, Gent · 18 t.e.m. 22 december · samen € 15.000 voor Gentse dak- en thuislozen">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="nl_BE">
   <meta property="og:image" content="https://beestig-flame.vercel.app/og.png">
@@ -25,7 +25,7 @@
     "@context": "https://schema.org",
     "@type": "Event",
     "name": "Een Beestig Warme Winter",
-    "description": "Vijf dagen een verwarmde kerstserre op de Oude Beestenmarkt in Gent, met lokaal eten en drinken, elke dag een ander programma en een inzamelactie voor Gentse jongeren zonder thuis.",
+    "description": "Vijf dagen een verwarmde kerstserre op de Oude Beestenmarkt in Gent, met lokaal eten en drinken, elke dag een ander programma en een inzamelactie voor Gentse dak- en thuislozen.",
     "image": ["https://beestig-flame.vercel.app/og.png"],
     "url": "https://beestig-flame.vercel.app/",
     "startDate": "2026-12-18T16:00:00+01:00",
@@ -51,6 +51,8 @@
   </script>
 </head>
 <body>
+  <!-- Sneeuw over de hele pagina (vaste laag, klikt er dwars door) -->
+  <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
   <a class="skip" href="#main">Naar de inhoud</a>
 
   <!-- Thermometer: hoe verder je scrolt, hoe warmer -->
@@ -61,7 +63,6 @@
   </div>
 
   <header class="hero" id="top">
-    <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
     <div class="paint paint-a" aria-hidden="true"></div>
     <div class="paint paint-b" aria-hidden="true"></div>
     <div class="paint paint-c" aria-hidden="true"></div>
@@ -80,25 +81,19 @@
         <a href="#goede-doel">Goede doel</a>
         <a href="/nieuws">Nieuws</a>
         <a href="/vrijwilligers">Vrijwilligers</a>
-        <a href="/account" data-account-link>Inloggen</a>
         <a class="pill" href="#doneer">Geef</a>
       </div>
     </nav>
 
     <div class="hero-body wrap">
+      <h1 class="hero-title intro-in" style="--i:1"><img class="hero-lockup" src="/img/titel-warme-winter.png" width="990" height="450" fetchpriority="high" alt="Een Beestig Warme Winter"></h1>
       <div class="hero-text">
         <p class="hero-brand intro-in" style="--i:0"><img src="/img/logo-dekenij.png" width="321" height="400" alt="Dekenij Beestig"><span>een project van<br><strong>Dekenij Beestig</strong></span></p>
         <p class="eyebrow intro-in" style="--i:0"><span class="dot" aria-hidden="true"></span> <span id="countdown">Vr 18 t.e.m. di 22 december 2026</span></p>
-        <h1 class="hero-title">
-          <span class="line" style="--i:1">Een</span>
-          <span class="line big" style="--i:2">Beestig</span>
-          <span class="line warm" style="--i:3">Warme</span>
-          <span class="line" style="--i:4">Winter</span>
-        </h1>
-        <p class="lede intro-in" style="--i:5">Vijf dagen lang wordt de Oude Beestenmarkt een warme thuis. In een verwarmde, doorzichtige kerstserre: lokaal eten en drinken, elke dag een ander programma, en samen geld inzamelen voor Gentse jongeren zonder thuis.</p>
+        <p class="lede intro-in" style="--i:5">Vijf dagen lang wordt de Oude Beestenmarkt een warme thuis. In een verwarmde, doorzichtige kerstserre: lokaal eten en drinken, elke dag een ander programma, en samen geld inzamelen voor Gentse dak- en thuislozen.</p>
         <p class="motto intro-in" style="--i:6">Nen echte Gentse Winter: een warme thuis voor iedereen van Gent.</p>
         <div class="hero-meter card-glass intro-in" style="--i:7">
-          <div class="meter-head"><strong data-total>€ 0</strong> <span>van <span data-goal>€ 15.000</span> voor jongeren zonder thuis</span></div>
+          <div class="meter-head"><strong data-total>€ 0</strong> <span>van <span data-goal>€ 15.000</span> voor dak- en thuislozen</span></div>
           <div class="meter" role="progressbar" aria-label="Ingezameld" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
         </div>
         <p class="cta intro-in" style="--i:8">
@@ -114,7 +109,7 @@
       </div>
       <figure class="hero-photos intro-in" style="--i:4">
         <img class="photo-main" src="/img/beestig-festival.jpg" srcset="/img/beestig-festival-800.jpg 800w, /img/beestig-festival.jpg 1400w" sizes="(max-width: 860px) 82vw, 34vw" width="1400" height="933" fetchpriority="high" alt="Beestig op de Oude Beestenmarkt tijdens de Gentse Feesten: een volle plein voor het houten podium, iedereen met de handen in de lucht.">
-        <img class="photo-small" src="/img/plein-800.webp" srcset="/img/plein-800.webp 800w, /img/plein.webp 1600w" sizes="(max-width: 860px) 42vw, 18vw" width="1600" height="1200" alt="De terrassen op de Oude Beestenmarkt in de zon, tussen de bomen.">
+        <img class="photo-small" src="/img/jaren-2025.jpg" sizes="(max-width: 860px) 42vw, 18vw" width="473" height="800" alt="Het plein van de Oude Beestenmarkt overdag, met bomen, banken en fietsen.">
         <figcaption class="sticker">Elke drank<br>helpt mee</figcaption>
       </figure>
     </div>
@@ -141,17 +136,34 @@
           <h2 id="over-titel">Een donker plein wordt een warme thuis</h2>
           <p class="lead-text">Tijdens de Winterfeesten loopt het centrum van Gent vol, maar de Oude Beestenmarkt blijft stil en donker. Dit jaar draaien we dat om.</p>
           <p>Café Copain, BarBroos, CLAW en Café Guido zetten samen met de Dekenij Beestig een verwarmde, doorzichtige kerstserre op het plein. Eén gezamenlijke bar, een handvol foodstanden en elke dag een ander programma. Rustig, betaalbaar en lokaal, voor buren en voor iedereen die de drukte even wil ontvluchten.</p>
-          <p>Wie hier iets drinkt of eet, helpt meteen mee: een deel van de opbrengst gaat naar vier Gentse organisaties die jongeren zonder thuis helpen.</p>
+          <p>Wie hier iets drinkt of eet, helpt meteen mee: een deel van de opbrengst gaat naar vier Gentse organisaties die dak- en thuislozen helpen.</p>
         </div>
-        <div class="then-now" data-reveal style="--i:1">
+        <div class="jaren" data-reveal style="--i:1" aria-label="De Oude Beestenmarkt doorheen de jaren">
           <figure class="photo-card tilt-left">
-            <img src="/img/plein-1800s.webp" srcset="/img/plein-1800s-800.webp 800w, /img/plein-1800s.webp 1400w" sizes="(max-width: 860px) 46vw, 24vw" width="1400" height="910" loading="lazy" alt="Schilderij van de Oude Beestenmarkt in de 19de eeuw, met trapgevels en de toren van de Sint-Baafskathedraal op de achtergrond.">
-            <figcaption><strong>Toen.</strong> Hier werd vee verhandeld.</figcaption>
+            <img src="/img/plein-1800s-800.webp" srcset="/img/plein-1800s-800.webp 800w, /img/plein-1800s.webp 1400w" sizes="(max-width: 860px) 44vw, 20vw" width="1400" height="910" loading="lazy" alt="Schilderij van de Oude Beestenmarkt in de 19de eeuw, met trapgevels en de toren van de Sint-Baafskathedraal op de achtergrond.">
+            <figcaption><strong>19de eeuw.</strong> Hier werd vee verhandeld.</figcaption>
           </figure>
           <figure class="photo-card tilt-right">
-            <img src="/img/plein.webp" srcset="/img/plein-800.webp 800w, /img/plein.webp 1600w" sizes="(max-width: 860px) 46vw, 24vw" width="1600" height="1200" loading="lazy" alt="De Oude Beestenmarkt vandaag, met de terrassen van de cafés tussen de bomen.">
-            <figcaption><strong>Nu.</strong> In de winter stil. Dit jaar niet.</figcaption>
+            <img src="/img/jaren-1886.jpg" width="680" height="800" loading="lazy" alt="Zwart-witfoto van huizen en een estaminet op de hoek van de Oude Beestenmarkt en de Nieuwbrug in 1886.">
+            <figcaption><strong>1886.</strong> Café In het Gouden Schip, op de hoek met de Nieuwbrug.</figcaption>
           </figure>
+          <figure class="photo-card tilt-left">
+            <img src="/img/jaren-barbroos.jpg" width="455" height="800" loading="lazy" alt="De gevel van BarBroos aan de Oude Beestenmarkt, met een grote graffitimuur.">
+            <figcaption><strong>2018.</strong> BarBroos opent: het danscafé van het plein.</figcaption>
+          </figure>
+          <figure class="photo-card tilt-right">
+            <img src="/img/jaren-claw.jpg" width="533" height="800" loading="lazy" alt="Een spiegel in de vorm van een vork bij CLAW, waarin een verlichte kerstboom te zien is.">
+            <figcaption><strong>2022.</strong> CLAW opent: de koffiebar van het plein.</figcaption>
+          </figure>
+          <figure class="photo-card tilt-left">
+            <img src="/img/plein-800.webp" srcset="/img/plein-800.webp 800w, /img/plein.webp 1600w" sizes="(max-width: 860px) 44vw, 20vw" width="1600" height="1200" loading="lazy" alt="Het zonnige terras van Café Copain op de Oude Beestenmarkt, met plantenbakken en volle tafels.">
+            <figcaption><strong>Februari 2026.</strong> Café Copain opent, met een terras op het plein.</figcaption>
+          </figure>
+          <figure class="photo-card tilt-right">
+            <img src="/img/jaren-guido.jpg" width="600" height="800" loading="lazy" alt="Het terras van Café Guido met witte parasols voor een rode gevel, vol mensen aan tafel.">
+            <figcaption><strong>Juli 2026.</strong> Café Guido opent: het gezellige buurtcafé.</figcaption>
+          </figure>
+          <div class="jaren-nu"><strong>December 2026.</strong> In de winter was het hier stil en donker. Dit jaar niet.</div>
         </div>
       </div>
     </section>
@@ -188,10 +200,34 @@
       <ol class="days" id="days">
         <li class="day" id="dag-2026-12-18" data-date="2026-12-18" data-hue="0"><p class="day-date"><span class="day-num">18</span><span class="day-wd">vrijdag<br>december</span></p><h3>De w<span class="a">A</span>rmste Après-Ski</h3><ul class="slots"><li><span class="slot-time">16:00</span><span class="slot-title">Afterwork in de Beestig Wünderbar</span></li><li><span class="slot-time">16:00</span><span class="slot-title">Verzoeknummertjes</span></li></ul><p class="day-foot"><span>Muziek tot 24 uur</span><a class="day-more" href="/programma#dag-2026-12-18">Alles over deze dag<span aria-hidden="true"> →</span></a></p></li>
         <li class="day" id="dag-2026-12-19" data-date="2026-12-19" data-hue="1"><p class="day-date"><span class="day-num">19</span><span class="day-wd">zaterdag<br>december</span></p><h3>De w<span class="a">A</span>rmste Party</h3><ul class="slots"><li><span class="slot-time">11:00</span><span class="slot-title">Kerstbrunch voor de buurt</span></li><li class="hl"><span class="slot-time">16:00</span><span class="slot-title">Xmas Open Air</span></li></ul><p class="day-foot"><span>Muziek tot 23 uur</span><a class="day-more" href="/programma#dag-2026-12-19">Alles over deze dag<span aria-hidden="true"> →</span></a></p></li>
-        <li class="day" id="dag-2026-12-20" data-date="2026-12-20" data-hue="2"><p class="day-date"><span class="day-num">20</span><span class="day-wd">zondag<br>december</span></p><h3>Buurtfeest</h3><ul class="slots"><li><span class="slot-time">11:00</span><span class="slot-title">Familiedag</span></li><li><span class="slot-time">12:00</span><span class="slot-title">Kerstkoor</span></li><li><span class="slot-time">13:00</span><span class="slot-title">Winterbazaar en makersmarkt</span></li><li><span class="slot-time">15:00</span><span class="slot-title">Kinderdisco</span></li><li class="hl"><span class="slot-time">17:00</span><span class="slot-title">De wArmste bands</span></li></ul><p class="day-foot"><span>Muziek tot 22 uur</span><a class="day-more" href="/programma#dag-2026-12-20">Alles over deze dag<span aria-hidden="true"> →</span></a></p></li>
-        <li class="day" id="dag-2026-12-21" data-date="2026-12-21" data-hue="3"><p class="day-date"><span class="day-num">21</span><span class="day-wd">maandag<br>december</span></p><h3>De w<span class="a">A</span>rmste Bingo</h3><ul class="slots"><li><span class="slot-time">12:00</span><span class="slot-title">Warmste soepverdeling</span></li><li><span class="slot-time">18:00</span><span class="slot-title">Het grote woondebat</span></li><li class="hl"><span class="slot-time">19:00</span><span class="slot-title">Xmas Bingo</span></li></ul><p class="day-foot"><span>Rustige achtergrondmuziek</span><a class="day-more" href="/programma#dag-2026-12-21">Alles over deze dag<span aria-hidden="true"> →</span></a></p></li>
-        <li class="day" id="dag-2026-12-22" data-date="2026-12-22" data-hue="4"><p class="day-date"><span class="day-num">22</span><span class="day-wd">dinsdag<br>december</span></p><h3>De w<span class="a">A</span>rmste Quiz</h3><ul class="slots"><li><span class="slot-time">Overdag</span><span class="slot-title">Makersmarkt, kunstveiling en Xmas run</span></li><li class="hl"><span class="slot-time">19:00</span><span class="slot-title">Quizmas: de Beestige Quiz</span></li></ul><p class="day-foot"><span>Rustige achtergrondmuziek</span><a class="day-more" href="/programma#dag-2026-12-22">Alles over deze dag<span aria-hidden="true"> →</span></a></p></li>
+        <li class="day" id="dag-2026-12-20" data-date="2026-12-20" data-hue="2"><p class="day-date"><span class="day-num">20</span><span class="day-wd">zondag<br>december</span></p><h3>Buurtfeest</h3><ul class="slots"><li><span class="slot-time">13:00</span><span class="slot-title">Grime en animatie</span></li><li><span class="slot-time">15:00</span><span class="slot-title">Kinderdisco</span></li><li class="hl"><span class="slot-time">17:00</span><span class="slot-title">De wArmste bands</span></li></ul><p class="day-foot"><span>Muziek tot 22 uur</span><a class="day-more" href="/programma#dag-2026-12-20">Alles over deze dag<span aria-hidden="true"> →</span></a></p></li>
+        <li class="day" id="dag-2026-12-21" data-date="2026-12-21" data-hue="3"><p class="day-date"><span class="day-num">21</span><span class="day-wd">maandag<br>december</span></p><h3>De w<span class="a">A</span>rmste Bingo</h3><ul class="slots"><li><span class="slot-time">Overdag</span><span class="slot-title">Makersmarkt: koop je cadeaus voor kerst</span></li><li><span class="slot-time">12:00</span><span class="slot-title">Warmste soepverdeling</span></li><li><span class="slot-time">18:00</span><span class="slot-title">Het grote woondebat</span></li><li class="hl"><span class="slot-time">19:00</span><span class="slot-title">Xmas Bingo</span></li></ul><p class="day-foot"><span>Rustige achtergrondmuziek</span><a class="day-more" href="/programma#dag-2026-12-21">Alles over deze dag<span aria-hidden="true"> →</span></a></p></li>
+        <li class="day" id="dag-2026-12-22" data-date="2026-12-22" data-hue="4"><p class="day-date"><span class="day-num">22</span><span class="day-wd">dinsdag<br>december</span></p><h3>De w<span class="a">A</span>rmste Quiz</h3><ul class="slots"><li><span class="slot-time">Overdag</span><span class="slot-title">Closet sale</span></li><li class="hl"><span class="slot-time">19:00</span><span class="slot-title">Quizmas: de Beestige Quiz</span></li></ul><p class="day-foot"><span>Rustige achtergrondmuziek</span><a class="day-more" href="/programma#dag-2026-12-22">Alles over deze dag<span aria-hidden="true"> →</span></a></p></li>
       </ol>
+
+      <!-- Programma van de cafés zelf: los van het programma op het plein -->
+      <div class="in-cafes" data-reveal>
+        <h3>Ook in de cafés rond het plein</h3>
+        <p class="small">Warm worden kan ook binnen. Elk café rond de Beestenmarkt doet het op zijn eigen manier, los van het programma op het plein. Gratis inkom.</p>
+        <div class="in-cafes-grid">
+          <div class="in-cafe"><h4>CLAW</h4>
+            <p class="in-cafe-tag">De koffiebar van het plein. Warm je handen aan een koffie of een andere warme drank.</p><ul>
+            <li><strong>Vrijdag tot dinsdag:</strong> open van 10u tot 18u</li></ul></div>
+          <div class="in-cafe"><h4>BarBroos</h4>
+            <p class="in-cafe-tag">Het danscafé van de buurt. Ook als het geen weekend is, blijven de voetjes uitzonderlijk niet stil tijdens de Beestige Winter.</p><ul>
+            <li><strong>Vrijdag en zaterdag:</strong> nightlife</li>
+            <li><strong>Zondag tot dinsdag:</strong> DJ Spotify</li></ul></div>
+          <div class="in-cafe"><h4>Café en Club Copain</h4>
+            <p class="in-cafe-tag">Een plek voor de hele buurt. In het weekend feest en ook op maandag en dinsdag ben je welkom!</p><ul>
+            <li><strong>Vrijdag 18/12:</strong> Stoverij afterwork vanaf 18u en clubnight vanaf 01u in de club</li>
+            <li><strong>Zaterdag 19/12:</strong> Sidequest vanaf 23u in de club</li>
+            <li><strong>Zondag tot dinsdag:</strong> open van 12u tot middernacht</li></ul></div>
+          <div class="in-cafe"><h4>Café Guido</h4>
+            <p class="in-cafe-tag">Het gezellige buurtcafé. Een goede pint, een babbel met de buren, en niemand die op de klok kijkt.</p><ul>
+            <li><strong>Vrijdag en zaterdag:</strong> open tot de late uurtjes</li>
+            <li><strong>Zondag tot dinsdag:</strong> open van 11u tot middernacht</li></ul></div>
+        </div>
+      </div>
 
       <div class="prog-after" data-reveal>
         <p class="signup-line"><span>Inschrijven voor</span> <a href="#buurt">de kerstbrunch</a> (gratis, voor buren), <a href="#" data-form="bingo">de bingo</a>, <a href="#" data-form="quiz">de quiz</a> of <a href="#" data-form="makers">een standje op de makersmarkt</a>.</p>
@@ -222,11 +258,11 @@
         <div data-zone="ingang"><dt>Ingang</dt><dd>De hoofdingang van de serre, aan de korte kant. Ook een nooduitgang.</dd></div>
         <div data-zone="terras"><dt>Terras</dt><dd>52 meter tafels en stoelen langs de gevels. Vijf open doorgangen leiden rechtstreeks naar de cafés.</dd></div>
         <div data-zone="bar"><dt>Drankstand</dt><dd>De grote gezamenlijke bar: bier, glühwein, (Irish) koffie en warme choco. 5% van de omzet gaat naar het goede doel.</dd></div>
-        <div data-zone="food"><dt>Foodstanden</dt><dd>Standen met fondue, raclette en tartiflette van ROK, oesters en zeevruchten, Bok Burgers, pannenkoeken en wafels.</dd></div>
+        <div data-zone="food"><dt>Foodstanden</dt><dd>Standen met fondue, raclette en tartiflette van ROK, oesters en zeevruchten, Beuk Burgers, pannenkoeken en wafels.</dd></div>
         <div data-zone="jenever"><dt>Jeneverkot</dt><dd>Een borrel jenever om op te warmen.</dd></div>
         <div data-zone="beer"><dt>Belgian beer bar</dt><dd>Belgische bieren van de tap en uit de fles.</dd></div>
         <div data-zone="kerstboom"><dt>Kerstboom</dt><dd>Versierd door de leerlingen van De Oogappel en het Sint-Lievenscollege.</dd></div>
-        <div data-zone="podium"><dt>Podium</dt><dd>Hier spelen de DJ's en de bands, zingt het kerstkoor en worden de bingo en de quiz gepresenteerd.</dd></div>
+        <div data-zone="podium"><dt>Podium</dt><dd>Hier spelen de DJ's en de bands en worden de bingo en de quiz gepresenteerd.</dd></div>
         <div data-zone="wc"><dt>Toiletten</dt><dd>Buiten de serre: bij de ingang (aan de Piscine) en achter het podium.</dd></div>
         <div data-zone="nooduitgang"><dt>Nooduitgangen</dt><dd>Aan alle kanten van de serre. Hou ze altijd vrij.</dd></div>
       </dl>
@@ -255,7 +291,7 @@
             <ul class="menu-list">
               <li><span class="menu-item">Raclette, fondue en tartiflette</span><span class="menu-by">ROK</span></li>
               <li><span class="menu-item">Oesters en zeevruchten</span><span class="menu-by">vers op het plein</span></li>
-              <li><span class="menu-item">Burgers</span><span class="menu-by">Bok Burgers</span></li>
+              <li><span class="menu-item">Burgers</span><span class="menu-by">Beuk Burgers</span></li>
               <li><span class="menu-item">Pannenkoeken en wafels</span><span class="menu-by">warm van de plaat</span></li>
               <li><span class="menu-item">Glühwein, jenever en bier</span><span class="menu-by">Belgian beer bar</span></li>
               <li><span class="menu-item">(Irish) koffie en warme choco</span><span class="menu-by">voor koukleumen</span></li>
@@ -265,7 +301,7 @@
         <div class="photo-stack" data-reveal style="--i:1">
           <!-- PLAATSHOUDER: foto van de foodstanden of de bar in de serre. Nog geen bruikbare foto gevonden in de Drive van Dekenij Beestig. -->
           <figure class="photo-ph tilt-left"><span>Foto volgt</span><small>De foodstanden in de serre</small></figure>
-          <!-- PLAATSHOUDER: foto van de terrassen op de Beestenmarkt in de winter, of van de gezamenlijke bar. -->
+          <!-- PLAATSHOUDER: foto van de terrassen of de gezamenlijke bar. Elke foto staat maar één keer op de site. -->
           <figure class="photo-ph tilt-right"><span>Foto volgt</span><small>Samen aan tafel op de Beestenmarkt</small></figure>
         </div>
       </div>
@@ -285,7 +321,7 @@
       <div class="wrap">
         <div data-reveal>
           <p class="kicker">Het goede doel</p>
-          <h2 id="doel-titel">Warmte delen met Gentse jongeren zonder thuis</h2>
+          <h2 id="doel-titel">Warmte delen met Gentse dak- en thuislozen</h2>
         </div>
         <ul class="stats">
           <li data-reveal style="--i:0"><strong>2.490</strong><span>mensen in Gent hadden bij de laatste telling geen vaste, veilige plek om te wonen</span></li>
@@ -295,7 +331,7 @@
         </ul>
         <div class="split">
           <div data-reveal>
-            <p>Een jongere zonder thuis zie je zelden op straat. Ze slapen bij vrienden, in de opvang of ergens tijdelijk, zonder te weten waar ze volgende maand wonen. Wie geen vaste plek heeft, loopt ook vast op school, op het werk en in de gezondheidszorg.</p>
+            <p>Wie op straat slaapt, heeft het in de winter het zwaarst. Maar dak- en thuisloosheid is meer dan dat. Een jongere zonder thuis zie je zelden op straat. Ze slapen bij vrienden, in de opvang of ergens tijdelijk, zonder te weten waar ze volgende maand wonen. Wie geen vaste plek heeft, loopt ook vast op school, op het werk en in de gezondheidszorg.</p>
             <p>Wie op jonge leeftijd een stabiele plek vindt, krijgt een eerlijke kans op een eigen toekomst. Concreet: een veilige slaapplek, iemand die mee zoekt naar school of werk, een eerste eigen plek. Daarom gaat alles wat we inzamelen naar vier Gentse organisaties die daar elke dag aan werken.</p>
             <p><strong>Elke euro blijft in Gent.</strong></p>
             <p class="small">Bron: <a href="https://www.vlaanderen.be/gezondheid-en-welzijn/armoede/armoedebestrijding-in-vlaanderen/tellingen-dak-en-thuisloosheid/tellingen-dak-en-thuisloosheid-2023" rel="noopener" target="_blank">telling dak- en thuisloosheid in Gent, oktober 2023</a> (LUCAS KU Leuven, met de steun van de Koning Boudewijnstichting, Stad Gent en 47 organisaties).</p>
@@ -346,7 +382,7 @@
       <div data-reveal>
         <p class="kicker">Geven</p>
         <h2 id="doneer-titel">Geef voor iets warms</h2>
-        <p class="intro">Geef aan de Warme Pot, of kies een actie die je een duwtje wilt geven. Alles gaat naar Gentse jongeren zonder thuis. Je naam en je boodschap komen op de warme muur, tenzij je anoniem geeft.</p>
+        <p class="intro">Geef aan de Warme Pot, of kies een actie die je een duwtje wilt geven. Alles gaat naar Gentse dak- en thuislozen. Je naam en je boodschap komen op de warme muur, tenzij je anoniem geeft.</p>
       </div>
 
       <div class="donate-grid">
@@ -593,7 +629,7 @@
         <div data-reveal>
           <p class="kicker">Sponsors</p>
           <h2 id="sponsor-titel">Zet je naam bij iets warms</h2>
-          <p class="intro">Wil je met je zaak of organisatie Een Beestig Warme Winter mee mogelijk maken? Als sponsor steun je Gentse jongeren zonder thuis en komt je naam bij iets warms. Schrijf je in, dan nemen we contact met je op en bekijken we samen wat past.</p>
+          <p class="intro">Wil je met je zaak of organisatie Een Beestig Warme Winter mee mogelijk maken? Als sponsor steun je Gentse dak- en thuislozen en komt je naam bij iets warms. Schrijf je in, dan nemen we contact met je op en bekijken we samen wat past.</p>
           <ul class="sponsor-cats" aria-label="Sponsorcategorieën">
             <li>Beestig Brons</li>
             <li>Beestig Zilver</li>
@@ -624,6 +660,10 @@
             <ul class="partner-logos"><li class="logo-ph"><a href="#" data-form="sponsor">Logo</a></li><li class="logo-ph"><a href="#" data-form="sponsor">Logo</a></li><li class="logo-ph"><a href="#" data-form="sponsor">Logo</a></li><li class="logo-ph"><a href="#" data-form="sponsor">Logo</a></li></ul>
           </div>
           <p class="small">Ook jouw logo hier? <a href="#" data-form="sponsor">Word sponsor</a>.</p>
+        </div>
+        <div class="partner-wall partner-city">
+          <h3 class="wall-group">Partner</h3>
+          <ul class="partner-logos"><li><a href="https://stad.gent" rel="noopener"><img src="/img/logo-stad-gent.png" width="180" height="130" loading="lazy" alt="Stad Gent"></a></li></ul>
         </div>
       </div>
     </section>
@@ -662,15 +702,15 @@
         </div>
         <div class="who-photos" data-reveal style="--i:1">
           <figure class="photo-card tilt-right">
-            <img src="/img/beestig-podium.jpg" srcset="/img/beestig-podium-800.jpg 800w, /img/beestig-podium.jpg 1400w" sizes="(max-width: 860px) 92vw, 44vw" width="1400" height="933" loading="lazy" alt="Een hiphopgroep op het houten podium van Beestig op de Oude Beestenmarkt, onder warme lampen.">
+            <img src="/img/beestig-podium.jpg" srcset="/img/beestig-podium-800.jpg 800w, /img/beestig-podium.jpg 1400w" sizes="(max-width: 860px) 92vw, 44vw" width="1400" height="933" loading="lazy" alt="Het podium van Beestig op de Oude Beestenmarkt tijdens de Gentse Feesten, met publiek ervoor.">
             <figcaption><strong>Beestig.</strong> De Dekenij op de Gentse Feesten, Oude Beestenmarkt.</figcaption>
           </figure>
           <ul class="zaken" aria-label="De zaken die meedoen">
-            <li><figure><img src="/img/bar-600.webp" width="600" height="900" loading="lazy" alt="Een lachende barman reikt een glas aan in Café Copain."><figcaption>Café Copain</figcaption></figure></li>
+            <li><figure><img src="/img/copain-600.jpg" width="600" height="900" loading="lazy" alt="Een lange tafel vol gasten en gerechten in Café Copain, met het roze neonlogo van Café Copain aan de muur."><figcaption>Café Copain</figcaption></figure></li>
             <!-- PLAATSHOUDERS: vraag elke zaak een eigen foto (met toestemming om ze online te zetten). -->
             <li><figure class="photo-ph"><span>Foto volgt</span><figcaption>BarBroos</figcaption></figure></li>
-            <li><figure class="photo-ph"><span>Foto volgt</span><figcaption>CLAW</figcaption></figure></li>
-            <li><figure class="photo-ph"><span>Foto volgt</span><figcaption>Café Guido</figcaption></figure></li>
+            <li><figure><img src="/img/claw-600.jpg" width="600" height="900" loading="lazy" alt="Het uithangbord van CLAW met een kerstslinger met lichtjes boven de deur."><figcaption>CLAW</figcaption></figure></li>
+            <li><figure><img src="/img/guido-600.jpg" width="600" height="800" loading="lazy" alt="Achter de houten toog van Café Guido, onder een rek vol glazen, maken twee mensen koffie."><figcaption>Café Guido</figcaption></figure></li>
           </ul>
         </div>
       </div>
@@ -703,17 +743,16 @@
       <div class="faq" data-reveal>
         <details><summary>Moet ik betalen om binnen te komen?</summary><p>Nee, de toegang is gratis en iedereen is welkom. Je betaalt alleen wat je eet en drinkt, en voor de quiz (€ 20 per ploeg van maximaal 4) en de bingo (€ 25 all-in voor 10 rondes, of € 3 per ronde ter plaatse).</p></details>
         <details><summary>Wie mag naar de kerstbrunch?</summary><p>De kerstbrunch op zaterdag 19 december is gratis en alleen voor buurtbewoners: wie woont in een van de <a href="#buurt">straten rond de Oude Beestenmarkt</a>. Je schrijft in met je adres en het aantal personen. Je inschrijving is pas definitief als de organisatie ze goedkeurt; je krijgt dan een mail.</p></details>
-        <details><summary>Is dit De Warmste Week?</summary><p>Nee. Een Beestig Warme Winter is een Gents initiatief van de cafés op de Oude Beestenmarkt en de Dekenij Beestig. Alles wat we inzamelen blijft in Gent, bij vier Gentse organisaties die jongeren zonder thuis helpen.</p></details>
-        <details><summary>Wat gebeurt er met mijn gift?</summary><p>Alles wat we inzamelen gaat naar vier Gentse organisaties die jongeren zonder thuis helpen: Gent Samen Solidair, Exit vzw, Reno vzw en Hospitality Hotel. Eind januari 2027 maken we publiek bekend hoeveel naar welke organisatie gaat.</p></details>
+        <details><summary>Is dit De Warmste Week?</summary><p>Nee. Een Beestig Warme Winter is een Gents initiatief van de cafés op de Oude Beestenmarkt en de Dekenij Beestig. Alles wat we inzamelen blijft in Gent, bij vier Gentse organisaties die dak- en thuislozen helpen.</p></details>
+        <details><summary>Wat gebeurt er met mijn gift?</summary><p>Alles wat we inzamelen gaat naar vier Gentse organisaties die dak- en thuislozen helpen: Gent Samen Solidair, Exit vzw, Reno vzw en Hospitality Hotel. Eind januari 2027 maken we publiek bekend hoeveel naar welke organisatie gaat.</p></details>
         <details><summary>Hoe kan ik online betalen?</summary><p>Via Stripe, onze betaalpartner: met Bancontact, een bankkaart of kredietkaart, Apple Pay, Google Pay of Revolut Pay. Op je rekeningafschrift zie je "BEESTIG GENT". Wij zien je kaartgegevens nooit.</p></details>
         <details><summary>Kan ik anoniem geven?</summary><p>Ja. Laat je naam gewoon leeg, dan verschijn je op de warme muur als "Iemand". Je kan ook je bedrag verbergen. Je e-mailadres tonen we nooit.</p></details>
         <details id="faq-attest"><summary>Krijg ik een fiscaal attest?</summary><p>Nee. In België krijg je alleen belastingvermindering voor een gift van minstens € 40 per jaar aan een <strong>erkende instelling</strong> die een fiscaal attest uitreikt. Je gift komt eerst binnen bij Beestig. Daarna verdelen we de opbrengst over de vier goede doelen. Wij reiken geen fiscaal attest uit, dus een gift via deze site geeft geen belastingvermindering. Je krijgt wel een bedankmail en een <strong>betaalbewijs</strong> dat je kan downloaden.</p></details>
         <details><summary>Ik ben zelfstandige. Kan ik mijn gift in mijn boekhouding zetten?</summary><p>Na je gift kan je een betaalbewijs downloaden met het bedrag, de datum, een referentie en de ontvanger. Daar kan je je bedrijfsnaam bij zetten. Of je de gift als kost mag inbrengen, hangt af van je situatie: vraag het na bij je boekhouder. Wil je in ruil zichtbaarheid voor je zaak? Kijk dan bij de <a href="#sponsors">sponsorpakketten</a>.</p></details>
         <details><summary>Kan ik ook cash geven?</summary><p>Ja, in het donatievarken in de serre of aan de bar. Wat ter plekke binnenkomt, tellen we elke dag mee op de teller.</p></details>
         <details><summary>Ik wil zelf iets organiseren voor het goede doel. Kan dat?</summary><p>Graag! Wil je iets doen op het plein of in de serre, zoals een optreden of een workshop? <a href="#" data-form="plein">Vraag het hier aan</a>: het is pas definitief na goedkeuring door de organisatie. Doe je iets elders, zoals taarten bakken of een loopje? <a href="#" data-form="actie">Start je eigen actie</a>. Je krijgt een eigen pagina met teller die je kan delen, en via je account pas je ze zelf aan. Haal je cash op? Breng het binnen in de serre, dan tellen wij het mee voor jouw actie.</p></details>
-        <details><summary>Waarom zou ik een account maken?</summary><p>Hoeft niet. Maar met een account zie je je giften, inschrijvingen en shifts op één plek, en beheer je je eigen actie. Je logt in met een link in je mailbox, zonder wachtwoord. <a href="/account">Naar mijn account</a></p></details>
-        <details><summary>Is het geschikt voor kinderen?</summary><p>Zeker. Zondag 20 december is het familiedag, met de Kerstman, kinderanimatie, grime en een kinderdisco.</p></details>
-        <details><summary>Waarom zeggen jullie "jongeren zonder thuis" en niet "daklozen"?</summary><p>Omdat de meeste jongeren zonder thuis niet op straat slapen. Ze logeren bij vrienden, in de opvang of ergens tijdelijk. Ze hebben wel een dak, maar geen thuis.</p></details>
+        <details><summary>Is het geschikt voor kinderen?</summary><p>Zeker. Zondag 20 december is het buurtfeest, met vanaf 13 uur grime en animatie en om 15 uur een kinderdisco.</p></details>
+        <details><summary>Voor wie zamelen jullie in?</summary><p>Voor mensen in Gent die dak- of thuisloos zijn. Voor wie op straat slaapt, en ook voor jongeren zonder thuis: zij slapen meestal niet op straat, maar logeren bij vrienden, in de opvang of ergens tijdelijk. Ze hebben wel een dak, maar geen thuis.</p></details>
         <details><summary>Ik ben journalist. Wie kan ik contacteren?</summary><p>Stuur ons <a href="#" data-form="contact">een bericht</a> en kies "Pers", of mail naar <a href="mailto:dekenijbeestig@gmail.com">dekenijbeestig@gmail.com</a>.</p></details>
       </div>
     </section>
@@ -739,25 +778,26 @@
       <div>
         <img class="footer-logo" src="/img/logo-warme-winter.png" width="466" height="800" loading="lazy" alt="Dekenij Beestig: Een Beestig Warme Winter">
         <p>Oude Beestenmarkt, Gent · vr 18 t.e.m. di 22 december 2026</p>
+        <p class="small">Dekenij Beestig · Oude Beestenmarkt 7, 9000 Gent · BE0742.973.577</p>
         <p>Een project van Dekenij Beestig vzw, getrokken door Café Copain, BarBroos, CLAW en Café Guido. Ten voordele van Gent Samen Solidair, Exit vzw, Reno vzw en Hospitality Hotel.</p>
       </div>
       <div>
         <p class="footer-title">Meer</p>
         <p><a href="/nieuws">Nieuws en nieuwsbrief</a></p>
         <p><a href="/vrijwilligers">Vrijwilligers</a></p>
-        <p><a href="/account">Mijn account</a></p>
         <p><a href="/privacy">Privacy</a></p>
       </div>
       <div>
         <p class="footer-title">Contact</p>
         <p><a href="mailto:dekenijbeestig@gmail.com">dekenijbeestig@gmail.com</a></p>
+        <p><a href="https://www.beestig.gent">www.beestig.gent</a></p>
         <p><a href="#" data-form="contact">Stuur ons een bericht</a></p>
         <p><a class="btn btn-warm" href="#doneer">Geef nu</a></p>
       </div>
     </div>
     <!-- PLAATSHOUDERS "In samenwerking met" onderaan de pagina: Beestig Diamond en Beestig Goud. -->
     <div class="wrap footer-presenting" data-cowork><span>In samenwerking met</span><ul class="cowork-logos"><li class="logo-ph tier-diamond"><a href="#sponsors"><strong>Beestig Diamond</strong><span>Jouw logo hier</span></a></li><li class="logo-ph tier-goud"><a href="#sponsors"><strong>Beestig Goud</strong><span>Jouw logo hier</span></a></li><li class="logo-ph tier-goud"><a href="#sponsors"><strong>Beestig Goud</strong><span>Jouw logo hier</span></a></li></ul></div>
-    <p class="wrap credits">Logo: Dekenij Beestig. Foto's van Beestig op de Gentse Feesten: JVB Photography. Foto's van de Oude Beestenmarkt en van Café Copain: Café Copain. Schilderij van de Oude Beestenmarkt (19de eeuw): anoniem, Beeldbank Stad Gent, publiek domein (<a href="https://commons.wikimedia.org/wiki/File:Schilderij_van_de_Oude_Beestenmarkt_in_de_19e_eeuw.jpg" rel="noopener" target="_blank">Wikimedia Commons</a>). Lettertype: Archivo (SIL Open Font License).</p>
+    <p class="wrap credits">Logo: Dekenij Beestig. Foto's van Beestig op de Gentse Feesten: JVB Photography. Foto's van de Oude Beestenmarkt en van Café Copain: Café Copain. Foto's van CLAW: CLAW. Foto's van Café Guido: Café Guido. Schilderij van de Oude Beestenmarkt (19de eeuw): anoniem, Beeldbank Stad Gent, publiek domein (<a href="https://commons.wikimedia.org/wiki/File:Schilderij_van_de_Oude_Beestenmarkt_in_de_19e_eeuw.jpg" rel="noopener" target="_blank">Wikimedia Commons</a>). Foto 1886: anoniem, Beeldbank Stad Gent, publiek domein (<a href="https://commons.wikimedia.org/wiki/File:In_het_Gouden_Schip_en_caf%C3%A9_Au_Nouveau_Miroir_Estaminet_in_1886.jpg" rel="noopener" target="_blank">Wikimedia Commons</a>). Foto van het plein in 2025: Kobe9k, publiek domein (<a href="https://commons.wikimedia.org/wiki/File:De_Oude_Beestenmarkt.jpg" rel="noopener" target="_blank">Wikimedia Commons</a>). Foto van de gevel van BarBroos: Kobe9k, publiek domein (<a href="https://commons.wikimedia.org/wiki/File:De_graffitimuur_van_Bar_Broos_in_April_2025.jpg" rel="noopener" target="_blank">Wikimedia Commons</a>). Lettertype: Archivo (SIL Open Font License).</p>
   </footer>
 
   <a class="float-donate" href="#doneer" id="float-donate" hidden><span class="float-label">Geef warmte</span><span class="meter meter-mini"><span></span></span><small><span data-total>€ 0</span> van € 15.000</small></a>

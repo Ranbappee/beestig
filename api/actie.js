@@ -12,7 +12,7 @@ const attr = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
 
 function summary(project) {
   const text = String(project.description ?? '').split(/\n\s*\n/)[0].replace(/\s+/g, ' ').trim();
-  if (!text) return `Een actie${project.owner_name ? ` van ${project.owner_name}` : ''} voor Gentse jongeren zonder thuis. Elke euro blijft in Gent.`;
+  if (!text) return `Een actie${project.owner_name ? ` van ${project.owner_name}` : ''} voor Gentse dak- en thuislozen. Elke euro blijft in Gent.`;
   return text.length > 160 ? `${text.slice(0, 157).trimEnd()}…` : text;
 }
 

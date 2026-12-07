@@ -169,15 +169,14 @@ const SCHEMA = [
      ('vr-verzoek', '2026-12-18', '16:00', '24:00', 'Verzoeknummertjes', 'De DJ draait je verzoeknummertjes voor het goede doel.', 'project:verzoeknummer', 'Vraag er een aan', false, 20),
      ('za-brunch', '2026-12-19', '11:00', '14:00', 'Kerstbrunch voor de buurt', 'Met vrije bijdrage. Inschrijven tot 16 december.', 'form:brunch', 'Schrijf je in', false, 10),
      ('za-openair', '2026-12-19', '16:00', '23:00', 'Xmas Open Air', 'Met ''t Kanon x Amigo, Charlatan, Bolis Pupul en Lucky Tree.', '', '', true, 20),
-     ('zo-familie', '2026-12-20', '11:00', '', 'Familiedag', 'Een warme dag voor de kleintjes.', '', '', false, 10),
-     ('zo-koor', '2026-12-20', '12:00', '', 'Kerstkoor', 'Van het Sint-Lievenscollege.', '', '', false, 20),
-     ('zo-bazaar', '2026-12-20', '13:00', '15:00', 'Winterbazaar en makersmarkt', 'Knuffelen met de Kerstman, kinderanimatie en grime.', 'form:makers', 'Standje aanvragen', false, 30),
+     ('zo-bazaar', '2026-12-20', '13:00', '15:00', 'Grime en animatie', 'Voor de kleintjes.', '', '', false, 30),
      ('zo-disco', '2026-12-20', '15:00', '', 'Kinderdisco', '', '', '', false, 40),
      ('zo-bands', '2026-12-20', '17:00', '22:00', 'De wArmste bands', 'De line-up maken we binnenkort bekend.', '', '', true, 50),
+     ('ma-markt', '2026-12-21', 'Overdag', '', 'Makersmarkt: koop je cadeaus voor kerst', 'De uren volgen.', 'form:makers', 'Standje aanvragen', false, 5),
      ('ma-soep', '2026-12-21', '12:00', '18:00', 'Warmste soepverdeling', 'Tegen vrije bijdrage. Iedereen is welkom.', 'project:soepverdeling', 'Geef voor de soep', false, 10),
      ('ma-debat', '2026-12-21', '18:00', '19:00', 'Het grote woondebat', 'Onder voorbehoud.', '', '', false, 20),
      ('ma-bingo', '2026-12-21', '19:00', '22:00', 'Xmas Bingo', 'Buren krijgen voorrang.', 'form:bingo', 'Schrijf je in', true, 30),
-     ('di-markt', '2026-12-22', 'Overdag', '', 'Makersmarkt, kunstveiling en Xmas run', 'De uren volgen.', '', '', false, 10),
+     ('di-markt', '2026-12-22', 'Overdag', '', 'Closet sale', 'De uren volgen.', '', '', false, 10),
      ('di-quiz', '2026-12-22', '19:00', '22:00', 'Quizmas: de Beestige Quiz', 'Buren krijgen voorrang.', 'form:quiz', 'Schrijf je ploeg in', true, 20)
    on conflict (id) do nothing`,
 ];
