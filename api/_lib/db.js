@@ -167,25 +167,17 @@ const SCHEMA = [
   `insert into program_items (id, day, starts, ends, title, description, link, link_label, highlight, sort) values
      ('vr-afterwork', '2026-12-18', '16:00', '', 'Afterwork in de Beestig Wünderbar', 'We trappen af met onze partners en sponsors.', '', '', false, 10),
      ('vr-verzoek', '2026-12-18', '16:00', '24:00', 'Verzoeknummertjes', 'De DJ draait je verzoeknummertjes voor het goede doel.', 'project:verzoeknummer', 'Vraag er een aan', false, 20),
-     ('vr-copain-stoverij', '2026-12-18', '18:00', '', 'Stoverij 2 rooms: afterwork in Café Copain', 'Gratis inkom. Om 1 uur gaat het verder met de clubnight in Club Copain.', '', '', false, 30),
-     ('vr-copain-club', '2026-12-18', '01:00', '', 'Stoverij 2 rooms: clubnight in Club Copain', 'Gratis inkom.', '', '', false, 40),
-     ('vr-barbroos', '2026-12-18', '', '', 'Nightlife in BarBroos', 'Gratis inkom.', '', '', false, 50),
      ('za-brunch', '2026-12-19', '11:00', '14:00', 'Kerstbrunch voor de buurt', 'Met vrije bijdrage. Inschrijven tot 16 december.', 'form:brunch', 'Schrijf je in', false, 10),
      ('za-openair', '2026-12-19', '16:00', '23:00', 'Xmas Open Air', 'Met ''t Kanon x Amigo, Charlatan, Bolis Pupul en Lucky Tree.', '', '', true, 20),
-     ('za-copain-sidequest', '2026-12-19', '23:00', '', 'Sidequest in Club Copain', 'Gratis inkom.', '', '', false, 30),
-     ('za-barbroos', '2026-12-19', '', '', 'Nightlife in BarBroos', 'Gratis inkom.', '', '', false, 40),
      ('zo-bazaar', '2026-12-20', '13:00', '15:00', 'Grime en animatie', 'Voor de kleintjes.', '', '', false, 30),
      ('zo-disco', '2026-12-20', '15:00', '', 'Kinderdisco', '', '', '', false, 40),
      ('zo-bands', '2026-12-20', '17:00', '22:00', 'De wArmste bands', 'De line-up maken we binnenkort bekend.', '', '', true, 50),
-     ('zo-barbroos', '2026-12-20', '', '', 'DJ Spotify in BarBroos', '', '', '', false, 60),
      ('ma-markt', '2026-12-21', 'Overdag', '', 'Makersmarkt: koop je cadeaus voor kerst', 'De uren volgen.', 'form:makers', 'Standje aanvragen', false, 5),
      ('ma-soep', '2026-12-21', '12:00', '18:00', 'Warmste soepverdeling', 'Tegen vrije bijdrage. Iedereen is welkom.', 'project:soepverdeling', 'Geef voor de soep', false, 10),
      ('ma-debat', '2026-12-21', '18:00', '19:00', 'Het grote woondebat', 'Onder voorbehoud.', '', '', false, 20),
      ('ma-bingo', '2026-12-21', '19:00', '22:00', 'Xmas Bingo', 'Buren krijgen voorrang.', 'form:bingo', 'Schrijf je in', true, 30),
-     ('ma-barbroos', '2026-12-21', '', '', 'DJ Spotify in BarBroos', '', '', '', false, 40),
      ('di-markt', '2026-12-22', 'Overdag', '', 'Closet sale', 'De uren volgen.', '', '', false, 10),
-     ('di-quiz', '2026-12-22', '19:00', '22:00', 'Quizmas: de Beestige Quiz', 'Buren krijgen voorrang.', 'form:quiz', 'Schrijf je ploeg in', true, 20),
-     ('di-barbroos', '2026-12-22', '', '', 'DJ Spotify in BarBroos', '', '', '', false, 30)
+     ('di-quiz', '2026-12-22', '19:00', '22:00', 'Quizmas: de Beestige Quiz', 'Buren krijgen voorrang.', 'form:quiz', 'Schrijf je ploeg in', true, 20)
    on conflict (id) do nothing`,
 ];
 

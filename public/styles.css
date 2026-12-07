@@ -1279,3 +1279,12 @@ main.wrap.page, main.wrap > .section {
 /* stijlgids: de sneeuw valt over de hele pagina, niet enkel bovenaan */
 .hero-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 20; pointer-events: none; }
 @media print { .hero-canvas { display: none !important; } }
+
+/* programma van de cafés zelf, apart van het pleinprogramma */
+.in-cafes { margin: clamp(28px, 4vw, 44px) 0 28px; padding: clamp(20px, 3vw, 32px); background: #fffaf4; border: 3px solid var(--black); border-radius: 24px; box-shadow: 6px 6px 0 var(--black); }
+.in-cafes h3 { margin: 0 0 4px; }
+.in-cafes > .small { margin: 0 0 18px; color: var(--ink-2); }
+.in-cafes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 28px; }
+.in-cafe h4 { margin: 0 0 8px; font-size: 1.1rem; }
+.in-cafe ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; font-size: 0.95rem; }
+@media (max-width: 860px) { .in-cafes-grid { grid-template-columns: 1fr; } }
