@@ -51,7 +51,7 @@ async function load() {
   renderWall($('#wall'), data.recent, data.top);
   if (!data.donationsOpen) markDonationsClosed(form);
 
-  const text = `Ik steun "${project.name}" voor Gentse daklozen en jongeren zonder thuis. Doe je mee?`;
+  const text = `Ik steun "${project.name}" voor Gentse dak- en thuislozen. Doe je mee?`;
   $('#whatsapp').href = `https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`;
   $('#facebook').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
   $('#mail').href = `mailto:?subject=${encodeURIComponent(project.name)}&body=${encodeURIComponent(`${text}\n\n${url}`)}`;

@@ -35,7 +35,7 @@ export async function POST(req) {
       price_data: {
         currency: 'eur',
         unit_amount: gift.amountCents,
-        product_data: { name: `Gift voor ${project.name}`, description: 'Een Beestig Warme Winter, voor Gentse daklozen en jongeren zonder thuis' },
+        product_data: { name: `Gift voor ${project.name}`, description: 'Een Beestig Warme Winter, voor Gentse dak- en thuislozen' },
       },
     },
   ];
