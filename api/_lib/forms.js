@@ -94,7 +94,7 @@ export const FORMS = {
   },
   makers: {
     title: 'Standje op de makersmarkt',
-    intro: 'Maak je zelf iets moois? Op zondag 20 en dinsdag 22 december is er een makersmarkt en winterbazaar in de serre.',
+    intro: 'Maak je zelf iets moois? Op maandag 21 december is er een makersmarkt in de serre, waar bezoekers hun cadeaus voor kerst kopen.',
     closes: '2026-12-19T23:59:59+01:00',
     confirmation: 'Bedankt voor je aanvraag voor de makersmarkt. We bekijken alle aanvragen en nemen contact met je op over een plekje.',
     fields: {
