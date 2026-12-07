@@ -99,22 +99,27 @@ export function renderCounter(data, root = document) {
 }
 
 /** De warme muur: laatste giften. Altijd textContent, nooit innerHTML met namen. */
-export function renderWall(list, gifts, emptyText = 'Nog geen giften. Wordt jij de eerste?') {
+export function renderWall(list, gifts, top = [], emptyText = 'Nog geen giften. Word jij de eerste?') {
   if (!list) return;
   if (!gifts.length) {
     list.replaceChildren(el('li', { class: 'wall-empty' }, emptyText));
     return;
   }
+  const row = (gift, rank) =>
+    el(
+      'li',
+      rank ? { class: `wall-rank${rank <= 3 ? ' wall-podium' : ''}`, 'data-rank': rank } : {},
+      el('strong', {}, gift.name || 'Iemand'),
+      el('span', {}, ` gaf ${gift.amountCents == null ? 'een warme gift' : euro(gift.amountCents)}${gift.project ? ` voor ${gift.project}` : ''}`),
+      gift.message ? el('q', {}, gift.message) : null,
+    );
+  const head = (text) => el('li', { class: 'wall-head', 'aria-hidden': 'true' }, text);
+  // Eerst de top 3, wie verder scrolt ziet de rest van de top 10 en daarna alle giften (nieuwste eerst).
   list.replaceChildren(
-    ...gifts.map((gift) =>
-      el(
-        'li',
-        {},
-        el('strong', {}, gift.name || 'Iemand'),
-        el('span', {}, ` gaf ${gift.amountCents == null ? 'een warme gift' : euro(gift.amountCents)}${gift.project ? ` voor ${gift.project}` : ''}`),
-        gift.message ? el('q', {}, gift.message) : null,
-      ),
-    ),
+    ...(top.length > 1 ? [head('Top 3'), ...top.slice(0, 3).map((g, i) => row(g, i + 1))] : []),
+    ...(top.length > 3 ? [head('Top 10'), ...top.slice(3).map((g, i) => row(g, i + 4))] : []),
+    ...(top.length > 1 ? [head(`Alle giften · ${gifts.length}`)] : []),
+    ...gifts.map((g) => row(g)),
   );
 }
 

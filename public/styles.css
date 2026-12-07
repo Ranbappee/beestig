@@ -401,13 +401,13 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 @media (max-width: 860px) { .donate-grid { grid-template-columns: 1fr; } }
 .donate { position: relative; overflow: hidden; }
 .donate::before { content: ''; position: absolute; inset: 0 0 auto; height: 6px; background: var(--warm); }
-.donate fieldset { border: 0; padding: 0; margin: 0 0 18px; }
+.donate fieldset { border: 0; padding: 0; margin: 0; }
 .donate legend, .multi legend { font-weight: 800; }
 .donate-proof { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-weight: 700; font-size: 0.95rem; }
-.amounts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0 14px; }
+.amounts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 12px; }
 .amounts label { position: relative; }
 .amounts input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
-.amounts span { display: grid; place-items: center; min-height: 58px; border-radius: 14px; border: 2px solid var(--line); font-weight: 900; font-size: 1.2rem; background: #fff; transition: transform 0.25s var(--ease-out), background 0.2s, border-color 0.2s; }
+.amounts span { display: grid; place-items: center; min-height: 50px; border-radius: 14px; border: 2px solid var(--line); font-weight: 900; font-size: 1.1rem; background: #fff; transition: transform 0.25s var(--ease-out), background 0.2s, border-color 0.2s; }
 .amounts label:hover span { transform: translateY(-2px); border-color: var(--orange); }
 .amounts input:checked + span { background: var(--warm-ink); color: #fff; border-color: transparent; transform: scale(1.04); box-shadow: 0 10px 20px -10px rgb(229 51 122 / 70%); }
 .amounts input:focus-visible + span { outline: 3px solid var(--purple); outline-offset: 2px; }
@@ -423,7 +423,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .field input:disabled { background: var(--paper); color: var(--ink-2); }
 .hint { font-weight: 500; font-size: 0.86rem; color: var(--ink-2); }
 .optional { font-weight: 500; color: var(--ink-2); font-size: 0.9em; }
-.options { display: grid; gap: 6px; margin: 4px 0 16px; }
+.options { display: grid; gap: 2px; margin: 0 0 14px; }
 .form-error { color: var(--danger); font-weight: 700; min-height: 1.2em; margin: 10px 0 0; }
 .form-error:empty, .form-ok:empty { display: none; }
 .form-ok { color: var(--ok); font-weight: 700; }
@@ -450,6 +450,11 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .wall li:nth-child(3) { animation-delay: 120ms; }
 .wall q { display: block; color: var(--ink-2); font-style: italic; margin-top: 4px; }
 .wall .wall-empty { color: var(--ink-2); }
+.wall .wall-head { position: sticky; top: 0; z-index: 1; background: var(--paper, #fff); padding: 14px 2px 6px; border-top: 0; font-weight: 800; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-2); animation: none; }
+.wall .wall-rank { position: relative; padding-left: 42px; }
+.wall .wall-rank::before { content: attr(data-rank); position: absolute; left: 2px; top: 12px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 0.85rem; background: var(--ice-1); }
+.wall .wall-podium::before { background: var(--warm); color: #fff; }
+.wall .wall-podium strong { font-size: 1.08rem; }
 
 /* ---------- acties en inschrijven ---------- */
 
@@ -574,15 +579,26 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 
 /* ---------- dialoogvenster ---------- */
 
-dialog { border: 0; border-radius: 26px; padding: 0; width: min(560px, calc(100% - 24px)); max-height: calc(100dvh - 24px); box-shadow: 0 30px 80px -20px rgb(0 0 0 / 50%); color: var(--ink); }
+dialog { border: 0; border-radius: 26px; padding: 0; max-height: calc(100dvh - 24px); box-shadow: 0 30px 80px -20px rgb(0 0 0 / 50%); color: var(--ink); }
 dialog[open] { animation: pop-in 0.4s var(--ease-out); }
 dialog::backdrop { background: rgb(23 19 26 / 55%); backdrop-filter: blur(4px); }
 dialog[open]::backdrop { animation: fade 0.3s ease; }
 @keyframes pop-in { from { opacity: 0; transform: translateY(24px) scale(0.97); } }
 @keyframes fade { from { opacity: 0; } }
-.dialog-body { padding: clamp(20px, 4vw, 34px); }
-.dialog-body h2 { font-size: 1.8rem; padding-right: 36px; }
-.dialog-intro { color: var(--ink-2); }
+.dialog-body { padding: clamp(18px, 3.5vw, 30px); }
+.dialog-body h2 { font-size: clamp(1.4rem, 3.5vw, 1.7rem); padding-right: 36px; margin-bottom: 6px; }
+.dialog-intro { color: var(--ink-2); margin-bottom: 16px; }
+/* Formulier in het venster: compacter, korte velden per twee naast elkaar. */
+dialog { width: min(640px, calc(100% - 24px)); }
+.reg-form { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; }
+.reg-form > * { grid-column: 1 / -1; }
+.reg-form > .half { grid-column: auto; align-content: start; }
+.reg-form .field, .donate .field { gap: 4px; margin-bottom: 12px; }
+.reg-form .label-text, .donate .label-text, .donate legend { font-size: 0.95rem; }
+.reg-form .field input, .reg-form .field select, .donate .field input, .donate .field select { min-height: 44px; padding-block: 8px; }
+.reg-form .field textarea { min-height: 76px; }
+.reg-form .small { margin: 8px 0 0; }
+@media (max-width: 560px) { .reg-form > .half { grid-column: 1 / -1; } }
 .dialog-close { position: sticky; float: right; top: 10px; margin: 10px 10px 0 0; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--ice-1); font-size: 1.6rem; line-height: 1; cursor: pointer; color: var(--ink); z-index: 2; transition: transform 0.3s var(--ease-out); }
 .dialog-close:hover { background: var(--ice-2); transform: rotate(90deg); }
 .reg-form .btn { width: 100%; margin-top: 6px; }

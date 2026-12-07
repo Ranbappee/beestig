@@ -8,7 +8,7 @@ import { clean, containsLink, EMAIL, newId, normalizeEmail } from './util.js';
  */
 const name = { label: 'Je naam', max: 80, required: true, autocomplete: 'name' };
 const email = { label: 'E-mailadres', email: true, required: true, autocomplete: 'email' };
-const phone = { label: 'Gsm-nummer', max: 30, autocomplete: 'tel', hint: 'Mag leeg blijven.' };
+const phone = { label: 'Gsm-nummer', max: 30, autocomplete: 'tel' };
 const neighbour = { label: 'Ik woon in de buurt van de Oude Beestenmarkt', checkbox: true, hint: 'Buren krijgen voorrang.' };
 const newsletter = { label: 'Hou me op de hoogte via de nieuwsbrief', checkbox: true };
 
@@ -102,7 +102,7 @@ export const FORMS = {
       email,
       phone,
       craft: { label: 'Wat maak of verkoop je?', max: 400, required: true, multiline: true },
-      link: { label: 'Website of Instagram', max: 200, hint: 'Mag leeg blijven.' },
+      link: { label: 'Website of Instagram', max: 200 },
       day: { label: 'Welke dag?', choice: ['Zondag 20 december', 'Dinsdag 22 december', 'Allebei'], required: true },
     },
   },
@@ -135,8 +135,8 @@ export const FORMS = {
       name,
       email,
       description: { label: 'Wat ga je doen, en waarom?', max: 500, required: true, multiline: true },
-      where: { label: 'Waar en wanneer?', max: 200, hint: 'Bijvoorbeeld: zaterdag 19 december aan de kerk van Sint-Jacobs. Mag leeg blijven.' },
-      goal: { label: 'Hoeveel wil je ophalen? (€)', int: [0, 100000], hint: 'Mag leeg blijven. Dan tonen we geen doel.' },
+      where: { label: 'Waar en wanneer?', max: 200, hint: 'Bijvoorbeeld: zaterdag 19 december aan de kerk van Sint-Jacobs.' },
+      goal: { label: 'Hoeveel wil je ophalen? (€)', int: [0, 100000], hint: 'Laat je dit leeg, dan tonen we geen doel.' },
       rules: {
         label: 'Ik ga akkoord met de spelregels: de netto-opbrengst gaat volledig naar het goede doel, ik regel zelf eventuele vergunningen, mijn actie heeft geen politieke, religieuze of commerciële boodschap, en het team mag een actie weigeren of offline halen.',
         checkbox: true,
