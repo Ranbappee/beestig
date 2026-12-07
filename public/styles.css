@@ -1286,6 +1286,7 @@ main.wrap.page, main.wrap > .section {
 .in-cafes > .small { margin: 0 0 18px; color: var(--ink-2); }
 .in-cafes-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 28px; }
 .in-cafe h4 { margin: 0 0 8px; font-size: 1.1rem; }
+.in-cafe-tag { margin: 0 0 10px; font-size: 0.95rem; color: var(--ink-2); }
 .in-cafe ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; font-size: 0.95rem; }
 @media (max-width: 1000px) { .in-cafes-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .in-cafes-grid { grid-template-columns: 1fr; } }
