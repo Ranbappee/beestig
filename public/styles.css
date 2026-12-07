@@ -1272,3 +1272,6 @@ main.wrap.page, main.wrap > .section {
 .meter:not(.meter-mini):not(.meter-small)::before { content: ''; position: absolute; z-index: 1; top: 50%; left: max(var(--fill), 2%); width: 40px; height: 40px; transform: translate(-50%, -50%); border-radius: 50%; border: 3px solid var(--black); background: #fff url('/img/stierenkop.png') center 55% / 78% auto no-repeat; box-shadow: 2px 2px 0 var(--black); transition: left 1.6s var(--ease-out); }
 .meter-big::before { width: 46px !important; height: 46px !important; }
 .hero-meter .meter, .counter .meter-big { margin-block: 14px; }
+
+/* openingsuren en programma van de cafés tijdens Een Beestig Warme Winter */
+.cafes .cafe-warm { grid-column: 1 / -1; color: var(--ink); }
