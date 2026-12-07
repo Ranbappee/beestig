@@ -37,7 +37,7 @@ function fieldNode(key, field) {
   if (field.choice) {
     input = el('select', { name: key, id, required: field.required }, el('option', { value: '' }, 'Kies…'), ...field.choice.map((o) => el('option', { value: o }, o)));
   } else if (field.multiline) {
-    input = el('textarea', { name: key, id, rows: 4, maxlength: field.max, required: field.required });
+    input = el('textarea', { name: key, id, rows: 3, maxlength: field.max, required: field.required });
   } else {
     input = el('input', {
       name: key,
@@ -55,6 +55,19 @@ function fieldNode(key, field) {
   }
   const text = el('span', { class: 'label-text' }, field.label, field.required ? null : el('span', { class: 'optional' }, ' (mag leeg)'));
   return el('label', { class: 'field', for: id }, text, input, hint);
+}
+
+// Korte velden (tekst, e-mail, keuzelijst) naast elkaar op brede schermen.
+// Een oneven reeks begint met één veld over de volle breedte, zodat er geen gat blijft.
+function pairUp(nodes) {
+  const isShort = (n) => n.classList.contains('field') && !n.classList.contains('multi') && !n.querySelector('textarea');
+  for (let i = 0; i < nodes.length; ) {
+    let j = i;
+    while (j < nodes.length && isShort(nodes[j])) j++;
+    for (let k = (j - i) % 2 ? i + 1 : i; k < j; k++) nodes[k].classList.add('half');
+    i = Math.max(j, i + 1);
+  }
+  return nodes;
 }
 
 function render(dialog, kind) {
@@ -78,7 +91,7 @@ function render(dialog, kind) {
   const form = el(
     'form',
     { class: 'reg-form', novalidate: true },
-    ...Object.entries(spec.fields).map(([key, field]) => fieldNode(key, field)),
+    ...pairUp(Object.entries(spec.fields).map(([key, field]) => fieldNode(key, field))),
     // Honeypot tegen spam: onzichtbaar voor mensen.
     el('div', { class: 'hp', 'aria-hidden': 'true' }, el('label', {}, 'Website', el('input', { name: 'website', tabindex: '-1', autocomplete: 'off' }))),
     error,

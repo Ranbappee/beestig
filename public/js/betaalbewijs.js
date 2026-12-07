@@ -3,13 +3,13 @@
 import { $, el, euro, getJson, initAccountNav } from './common.js';
 
 /*
- * Gegevens van de ontvanger. PLAATSHOUDERS: het ondernemingsnummer en de zetel van Dekenij Beestig vzw
- * moeten nog aangevuld worden door de organisatie. Vul ze hier in, dan staan ze op elk bewijs.
+ * De ontvanger van de online giften: de vzw achter het Stripe-account (naam, nummer en zetel uit de KBO).
+ * Verandert het Stripe-account van vzw? Pas dan ook de privacypagina aan.
  */
 const RECEIVER = {
-  name: 'Dekenij Beestig vzw',
-  enterpriseNumber: null, // bv. '0123.456.789'
-  address: null, // bv. 'Straat 1, 9000 Gent'
+  name: 'Beestig (De Wereld Draait Door vzw)',
+  enterpriseNumber: '0772.565.606',
+  address: 'Sint-Pietersnieuwstraat 116, 9000 Gent',
   email: 'dekenijbeestig@gmail.com',
 };
 

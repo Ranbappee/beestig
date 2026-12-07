@@ -48,7 +48,7 @@ async function load() {
     text.textContent = left > 0 ? `Doel: ${euro(project.goalCents)} · nog ${euro(left)} te gaan` : `Doel van ${euro(project.goalCents)} bereikt! Elke extra euro is mooi meegenomen.`;
     text.hidden = false;
   }
-  renderWall($('#wall'), data.recent);
+  renderWall($('#wall'), data.recent, data.top);
   if (!data.donationsOpen) markDonationsClosed(form);
 
   const text = `Ik steun "${project.name}" voor Gentse jongeren zonder thuis. Doe je mee?`;

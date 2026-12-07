@@ -89,7 +89,7 @@ Alle sleutels staan in Vercel onder Settings → Environment Variables. Lokaal s
 
 ### Stripe
 
-1. Gebruik het Stripe-account van de organisator, **Dekenij Beestig vzw**.
+1. Het live Stripe-account staat op naam van **De Wereld Draait Door vzw** (0772.565.606): die ontvangt voorlopig de online giften. Op de site heet alles Beestig; de vzw staat alleen op het betaalbewijs (`public/js/betaalbewijs.js`) en de privacypagina. Verandert de vzw, pas dan die twee aan.
 2. Zet **Bancontact** aan (Settings → Payment methods), en eventueel Apple Pay en Google Pay.
 3. Vul `STRIPE_SECRET_KEY` in.
 4. Ga naar Developers → Webhooks en maak een endpoint aan: `https://<domein>/api/stripe-webhook`. Kies de events `checkout.session.completed`, `checkout.session.async_payment_succeeded` en `charge.refunded`. Zet de signing secret in `STRIPE_WEBHOOK_SECRET`.

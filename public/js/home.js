@@ -91,8 +91,8 @@ async function loadSummary() {
     renderCounter(data);
     renderMilestones(data.totalCents);
     renderProof(data);
-    renderWall($('#wall'), data.recent);
-    giftTicker($('#ticker'), data.recent);
+    renderWall($('#wall'), data.recent, data.top);
+    giftTicker($('#ticker'), data.recent.slice(0, 16));
     // De warmte volgt het geld: hoe dichter bij € 15.000, hoe warmer de kleuren.
     document.documentElement.style.setProperty('--warmth', Math.min(1, data.totalCents / data.goalCents).toFixed(3));
     const current = select.value;

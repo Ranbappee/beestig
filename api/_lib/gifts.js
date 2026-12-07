@@ -127,7 +127,8 @@ const NET = 'd.amount_cents - d.refunded_cents';
 
 /** Publiek: teller, totalen per actie en de warme muur. Nooit e-mailadressen, nooit verborgen boodschappen. */
 export async function summary(projectSlug = null) {
-  const [[totals], projects, recent] = await Promise.all([
+  const [[totals], projects, recent, top] = await Promise.all([
+
     query(`select coalesce(sum(${NET}), 0)::int as total_cents,
                   (count(*) filter (where d.source = 'online' and d.refunded_cents < d.amount_cents))::int as count
            from donations d`),
@@ -142,7 +143,16 @@ export async function summary(projectSlug = null) {
        from donations d left join projects p on p.slug = d.project_slug
        where d.source = 'online' and not d.hidden and d.refunded_cents = 0
          and ($1::text is null or d.project_slug = $1)
-       order by d.created_at desc limit 16`,
+       order by d.created_at desc limit 500`, // ponytail: de muur toont max. 500 giften; daarna paginering
+      [projectSlug],
+    ),
+    // Top 10: alleen giften waarvan de gever het bedrag wil tonen.
+    query(
+      `select d.name, d.message, d.amount_cents, p.name as project
+       from donations d left join projects p on p.slug = d.project_slug
+       where d.source = 'online' and not d.hidden and not d.hide_amount and d.refunded_cents = 0
+         and ($1::text is null or d.project_slug = $1)
+       order by d.amount_cents desc, d.created_at limit 10`,
       [projectSlug],
     ),
   ]);
@@ -165,6 +175,7 @@ export async function summary(projectSlug = null) {
       project: r.project,
       createdAt: r.created_at,
     })),
+    top: top.map((r) => ({ name: r.name, message: r.message, amountCents: r.amount_cents, project: r.project })),
   };
 }
 
