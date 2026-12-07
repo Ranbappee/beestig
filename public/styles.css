@@ -1127,7 +1127,7 @@ h3, .h3 { font-family: var(--display); font-weight: 800; letter-spacing: 0; }
 :focus-visible { outline-color: var(--black); }
 
 /* ---------- Bovenaan: menu en opening op rood ---------- */
-.paint, .hero-canvas { display: none; }
+.paint { display: none; }
 .hero { color: #fff; }
 .nav-brand { color: #fff; font-family: var(--display); text-transform: none; font-stretch: 100%; }
 .nav-brand span { color: var(--yellow); letter-spacing: 0.02em; }
@@ -1258,3 +1258,5 @@ main.wrap.page, main.wrap > .section {
 .hero-brand strong { color: #fff; }
 .hero-brand .hero-gent img { filter: none; height: auto; width: 54px; display: block; }
 .hero-lockup { filter: none; }
+.partner-city { margin-top: 28px; }
+.partner-city img { max-height: 72px; width: auto; border-radius: 8px; }
