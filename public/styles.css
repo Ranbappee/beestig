@@ -1261,3 +1261,14 @@ main.wrap.page, main.wrap > .section {
 .partner-city { margin-top: 28px; }
 .partner-city img { max-height: 72px; width: auto; border-radius: 8px; }
 .footer .small { color: rgb(255 255 255 / 75%); }
+
+/* stijlgids: het stierenhoofd van Dekenij Beestig als schuifknop bij het bedrag */
+.amount-slider input { height: 56px; }
+.amount-slider input::-webkit-slider-thumb { width: 50px; height: 50px; margin-top: -20px; border: 3px solid var(--black); background: #fff url('/img/stierenkop.png') center 55% / 78% auto no-repeat; box-shadow: 3px 3px 0 var(--black); cursor: grab; }
+.amount-slider input::-moz-range-thumb { width: 50px; height: 50px; border: 3px solid var(--black); background: #fff url('/img/stierenkop.png') center 55% / 78% auto no-repeat; box-shadow: 3px 3px 0 var(--black); cursor: grab; }
+.amount-slider input:active::-webkit-slider-thumb { cursor: grabbing; }
+/* stijlgids: het stierenhoofd schuift mee op de balk met het ingezamelde bedrag */
+.meter:not(.meter-mini):not(.meter-small) { overflow: visible; margin-right: 18px; }
+.meter:not(.meter-mini):not(.meter-small)::before { content: ''; position: absolute; z-index: 1; top: 50%; left: max(var(--fill), 2%); width: 40px; height: 40px; transform: translate(-50%, -50%); border-radius: 50%; border: 3px solid var(--black); background: #fff url('/img/stierenkop.png') center 55% / 78% auto no-repeat; box-shadow: 2px 2px 0 var(--black); transition: left 1.6s var(--ease-out); }
+.meter-big::before { width: 46px !important; height: 46px !important; }
+.hero-meter .meter, .counter .meter-big { margin-block: 14px; }
