@@ -125,12 +125,16 @@ export function renderWall(list, gifts, top = [], emptyText = 'Nog geen giften. 
 
 /* ---------- doneren ---------- */
 
-/** Bedrag uit het formulier: gekozen knop of zelf ingevuld ("12,50" mag). */
-export function amountFromForm(form) {
-  const custom = String(new FormData(form).get('custom') ?? '').trim();
-  if (custom) return Math.round(parseFloat(custom.replace(',', '.')) * 100);
-  return Number(new FormData(form).get('amount'));
+/** Getypt bedrag → centen: "12,50", "12.50", "€ 20" en "2.500" (tweeduizend vijfhonderd). Anders NaN. */
+export function parseEuro(text) {
+  let t = String(text ?? '').toLowerCase().replace(/€|euro?|\s/g, '');
+  if (/^\d{1,3}(\.\d{3})+(,\d{0,2})?$/.test(t)) t = t.replaceAll('.', '');
+  t = t.replace(',', '.');
+  return /^\d+(\.\d{0,2})?$/.test(t) ? Math.round(Number(t) * 100) : NaN;
 }
+
+/** Het bedragveld telt. De knoppen en de slider vullen dat veld in. */
+export const amountFromForm = (form) => parseEuro(new FormData(form).get('custom'));
 
 /** Koppelt een donatieformulier aan /api/donate. project: vaste slug of uit het formulier. */
 export function wireDonateForm(form, { project } = {}) {
@@ -138,26 +142,30 @@ export function wireDonateForm(form, { project } = {}) {
   const error = $('.form-error', form);
   const button = $('button[type=submit]', form);
   const custom = $('[name=custom]', form);
+  const slider = $('.amount-slider input', form);
+  const quick = $$('[name=amount]', form);
 
-  // Het bedrag staat in de knop ("Geef € 25"): bevestigt de keuze en voorkomt vergissingen.
-  const updateButton = () => {
+  // Snelkeuze, slider, veld en de knop "Geef € 25" tonen altijd hetzelfde bedrag.
+  const sync = () => {
     const cents = amountFromForm(form);
+    const valid = Number.isInteger(cents) && cents >= 200;
+    quick.forEach((r) => (r.checked = Number(r.value) === cents));
+    // Opnieuw opzoeken: na een mislukte poging is de inhoud van de knop vervangen.
     const label = $('[data-submit-amount]', form);
-    if (label) label.textContent = Number.isInteger(cents) && cents >= 200 ? ` ${euro(cents)}` : '';
+    if (label) label.textContent = valid ? ` ${euro(cents)}` : '';
+    if (!valid) return;
+    slider.value = cents / 100; // boven € 50 blijft de slider helemaal rechts staan
+    slider.style.setProperty('--fill', `${((slider.value - slider.min) / (slider.max - slider.min)) * 100}%`);
+    slider.setAttribute('aria-valuetext', euro(cents));
   };
-
-  // Zelf een bedrag typen haalt het vinkje bij de knoppen weg, en omgekeerd.
-  custom?.addEventListener('input', () => {
-    if (custom.value) $$('[name=amount]', form).forEach((r) => (r.checked = false));
-    updateButton();
-  });
-  $$('[name=amount]', form).forEach((r) =>
-    r.addEventListener('change', () => {
-      if (custom) custom.value = '';
-      updateButton();
-    }),
-  );
-  updateButton();
+  const choose = (euros) => {
+    custom.value = euros;
+    sync();
+  };
+  custom.addEventListener('input', sync);
+  slider.addEventListener('input', () => choose(slider.value));
+  quick.forEach((r) => r.addEventListener('change', () => choose(r.value / 100)));
+  sync();
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();

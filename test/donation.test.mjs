@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseDonation } from '../api/_lib/gifts.js';
 import { containsLink, eurosToCents, sameSecret } from '../api/_lib/util.js';
+import { parseEuro } from '../public/js/common.js';
 
 const slugs = ['warme-pot', 'soepverdeling'];
 
@@ -49,6 +50,12 @@ test('euro naar centen begrijpt Belgische en Engelse notatie', () => {
   assert.equal(eurosToCents('€ 20'), 2000);
   assert.equal(eurosToCents(12.5), 1250);
   assert.ok(Number.isNaN(eurosToCents('twintig')));
+});
+
+test('getypt bedrag in het doneerformulier: komma, punt, duizendtallen en onzin', () => {
+  const cases = { 2: 200, '12,50': 1250, '12.50': 1250, '12,5': 1250, '€ 20': 2000, '20 euro': 2000, '2.500': 250000, '1.234,56': 123456, '17,': 1700 };
+  for (const [text, cents] of Object.entries(cases)) assert.equal(parseEuro(text), cents, text);
+  for (const text of ['', 'abc', '-5', '1,234', '12..5', null]) assert.ok(Number.isNaN(parseEuro(text)), String(text));
 });
 
 test('links herkennen zonder gewone zinnen te weigeren', () => {

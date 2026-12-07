@@ -361,8 +361,12 @@
               <label><input type="radio" name="amount" value="5000"><span>€ 50</span></label>
               <label><input type="radio" name="amount" value="10000"><span>€ 100</span></label>
             </div>
-            <label class="field"><span class="label-text">Of een ander bedrag <span class="optional">(in €, vanaf € 2)</span></span>
-              <input name="custom" inputmode="decimal" autocomplete="off" placeholder="bv. 15">
+            <div class="amount-slider">
+              <input type="range" min="2" max="50" step="1" value="25" autocomplete="off" aria-label="Schuif naar een bedrag tussen 2 en 50 euro">
+              <p aria-hidden="true"><span>€ 2</span><span>€ 50</span></p>
+            </div>
+            <label class="field"><span class="label-text">Of typ je bedrag <span class="optional">(in €, vanaf € 2, meer dan € 50 mag ook)</span></span>
+              <input name="custom" inputmode="decimal" autocomplete="off" placeholder="bv. 15" value="25">
             </label>
           </fieldset>
           <label class="field" id="project-field"><span class="label-text">Waarvoor geef je?</span>
