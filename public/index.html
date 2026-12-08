@@ -9,12 +9,12 @@
   <meta property="og:description" content="Kerstserre op de Oude Beestenmarkt, Gent · 18 t.e.m. 22 december · samen € 15.000 voor Gentse dak- en thuislozen">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="nl_BE">
-  <meta property="og:image" content="https://beestig-flame.vercel.app/og.png">
+  <meta property="og:image" content="https://www.beestig.gent/og-warme-winter.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#cfeefb">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/jpeg" href="/img/beestig-festival.jpg" imagesrcset="/img/beestig-festival-800.jpg 800w, /img/beestig-festival.jpg 1400w" imagesizes="(max-width: 860px) 82vw, 34vw">
@@ -26,8 +26,8 @@
     "@type": "Event",
     "name": "Een Beestig Warme Winter",
     "description": "Vijf dagen een verwarmde kerstserre op de Oude Beestenmarkt in Gent, met lokaal eten en drinken, elke dag een ander programma en een inzamelactie voor Gentse dak- en thuislozen.",
-    "image": ["https://beestig-flame.vercel.app/og.png"],
-    "url": "https://beestig-flame.vercel.app/",
+    "image": ["https://www.beestig.gent/og-warme-winter.jpg"],
+    "url": "https://www.beestig.gent/",
     "startDate": "2026-12-18T16:00:00+01:00",
     "endDate": "2026-12-22T22:00:00+01:00",
     "eventStatus": "https://schema.org/EventScheduled",
@@ -81,6 +81,7 @@
         <a href="#goede-doel">Goede doel</a>
         <a href="/nieuws">Nieuws</a>
         <a href="/vrijwilligers">Vrijwilligers</a>
+        <a class="pill pill-sponsor" href="#sponsors">Sponsor</a>
         <a class="pill" href="#doneer">Geef</a>
       </div>
     </nav>
@@ -99,6 +100,7 @@
         <p class="cta intro-in" style="--i:8">
           <a class="btn btn-warm btn-big" href="#doneer">Geef warmte</a>
           <a class="btn btn-line" href="#programma">Bekijk het programma</a>
+          <a class="btn btn-line" href="#sponsors">Word sponsor</a>
         </p>
         <ul class="facts intro-in" style="--i:9" aria-label="In het kort">
           <li><strong>Waar</strong> Oude Beestenmarkt, Gent</li>
@@ -109,7 +111,7 @@
       </div>
       <figure class="hero-photos intro-in" style="--i:4">
         <img class="photo-main" src="/img/beestig-festival.jpg" srcset="/img/beestig-festival-800.jpg 800w, /img/beestig-festival.jpg 1400w" sizes="(max-width: 860px) 82vw, 34vw" width="1400" height="933" fetchpriority="high" alt="Beestig op de Oude Beestenmarkt tijdens de Gentse Feesten: een volle plein voor het houten podium, iedereen met de handen in de lucht.">
-        <img class="photo-small" src="/img/jaren-2025.jpg" sizes="(max-width: 860px) 42vw, 18vw" width="473" height="800" alt="Het plein van de Oude Beestenmarkt overdag, met bomen, banken en fietsen.">
+        <img class="photo-small" src="/img/beestig-plein.jpg" sizes="(max-width: 860px) 42vw, 18vw" width="800" height="800" alt="Een vol plein op Beestig, Gentse Feesten 2025: iedereen kijkt naar een grote opblaasdonut boven de menigte, onder een blauwe avondlucht.">
         <figcaption class="sticker">Elke drank<br>helpt mee</figcaption>
       </figure>
     </div>
@@ -124,9 +126,10 @@
 
   <main id="main">
 
-    <!-- ============ IN SAMENWERKING MET (de twee Beestig Goud-partners, groot) ============
-         Over de volle breedte van het scherm. Wordt automatisch gevuld vanuit /admin → Partners (pakket Goud). -->
-    <section class="cowork-band" data-cowork aria-label="In samenwerking met"><p class="cowork-label">In samenwerking met</p><ul class="cowork-logos"><li class="logo-ph tier-goud"><a href="#sponsors"><strong>Beestig Goud</strong><span>Jouw logo hier</span></a></li><li class="logo-ph tier-goud"><a href="#sponsors"><strong>Beestig Goud</strong><span>Jouw logo hier</span></a></li></ul></section>
+    <!-- ============ DE CAFÉS VAN HET PLEIN (bovenaan) ============
+         Zolang er geen Goud-sponsors zijn, staan hier de logo's van de vier cafés (beslist door Ran, 08/12).
+         Komen er Goud-sponsors, zet dan data-cowork terug op deze band: dan vult js/home.js ze in vanuit /admin. -->
+    <section class="cowork-band logo-band" aria-label="Een initiatief van de Dekenij Beestig en de cafés van het plein"><p class="cowork-label">Een initiatief van de Dekenij Beestig en de cafés van het plein</p><ul class="brand-logos brand-5"><li class="brand brand-light"><a href="#wie"><img src="/img/logo-dekenij.png" alt="Dekenij Beestig" loading="lazy"></a></li><li class="brand brand-light"><a href="https://cafecopain.gent/" rel="noopener" target="_blank"><img src="/img/logos/copain.png" alt="Café Copain" loading="lazy"></a></li><li class="brand brand-black"><a href="https://clawcoffee.be" rel="noopener" target="_blank"><img src="/img/logos/claw.png" alt="CLAW" loading="lazy"></a></li><li class="brand brand-black brand-fill"><a href="https://barbroos.be/" rel="noopener" target="_blank"><img src="/img/logos/barbroos.jpg" alt="BarBroos" loading="lazy"></a></li><li class="brand brand-guido brand-fill"><a href="https://cafeguido.be/" rel="noopener" target="_blank"><img src="/img/logos/guido.jpg" alt="Café Guido" loading="lazy"></a></li></ul></section>
 
     <!-- ============ WAT IS HET ============ -->
     <section class="section wrap" id="over" aria-labelledby="over-titel">
@@ -148,7 +151,7 @@
             <figcaption><strong>1886.</strong> Café In het Gouden Schip, op de hoek met de Nieuwbrug.</figcaption>
           </figure>
           <figure class="photo-card tilt-left">
-            <img src="/img/jaren-barbroos.jpg" width="455" height="800" loading="lazy" alt="De gevel van BarBroos aan de Oude Beestenmarkt, met een grote graffitimuur.">
+            <img src="/img/jaren-barbroos-terras.jpg" width="800" height="600" loading="lazy" alt="Het volle terras van BarBroos met lichtjes voor de groene gevel, 's avonds op de Oude Beestenmarkt.">
             <figcaption><strong>2018.</strong> BarBroos opent: het danscafé van het plein.</figcaption>
           </figure>
           <figure class="photo-card tilt-right">
@@ -173,14 +176,15 @@
       <div data-reveal>
         <p class="kicker">Programma</p>
         <h2 id="programma-titel">Elke dag een ander verhaal</h2>
-        <p class="intro">De toegang is gratis. Elke dag stelt een van de vier organisaties zich voor. Het programma groeit nog: kom gerust terug.</p>
-        <p class="intro small">Op de <a href="/programma">programmapagina</a> zie je per dag ook wat er bij elk café te doen is, en welk goed doel die dag in de kijker staat.</p>
+        <p class="intro">De toegang is gratis. Het programma groeit nog: kom gerust terug.</p>
+        <p class="intro small">Op de <a href="/programma">programmapagina</a> zie je per dag ook wat er bij elk café te doen is.</p>
       </div>
-      <section class="cowork-band cowork-compact" data-cowork aria-label="Mede mogelijk gemaakt door"><p class="cowork-label">Mede mogelijk gemaakt door</p><ul class="cowork-logos"><li class="logo-ph tier-goud"><a href="#sponsors"><strong>Beestig Goud</strong><span>Jouw logo hier</span></a></li><li class="logo-ph tier-goud"><a href="#sponsors"><strong>Beestig Goud</strong><span>Jouw logo hier</span></a></li></ul></section>
+      <!-- De vier organisaties die we steunen. Exit vzw: logo volgt (nu nog de naam). -->
+      <section class="cowork-band cowork-compact logo-band" aria-label="Ten voordele van"><p class="cowork-label">Ten voordele van</p><ul class="brand-logos"><li class="brand brand-light"><a href="https://www.instagram.com/gentsamensolidairvzw/" rel="noopener" target="_blank"><img src="/img/logos/samen-solidair.jpg" alt="Gent Samen Solidair" loading="lazy"></a></li><li class="brand brand-light brand-text"><span>Exit vzw</span></li><li class="brand brand-light"><a href="#goede-doel"><img src="/img/logos/reno.png" alt="Reno vzw" loading="lazy"></a></li><li class="brand brand-light"><a href="https://hospitalityhotel.be/" rel="noopener" target="_blank"><img src="/img/logos/hospitality-hotel.svg" alt="Hospitality Hotel" loading="lazy"></a></li></ul></section>
 
       <div class="day-zero" data-date="2026-12-17" data-reveal>
         <p class="day-date"><span class="day-num">17</span><span class="day-wd">donderdag<br>dag 0</span></p>
-        <p>De leerlingen van De Oogappel en het Sint-Lievenscollege versieren de kerstbomen en beschilderen de ramen van de serre. De terrassen van de cafés zijn al open, de bar in de serre nog niet.</p>
+        <p>Pre kick-off van het hele project: de cafés rond het plein zijn open en trappen Een Beestig Warme Winter op gang. De bar in de serre is nog dicht.</p>
       </div>
 
       <div class="days-bar">
@@ -261,7 +265,7 @@
         <div data-zone="food"><dt>Foodstanden</dt><dd>Standen met fondue, raclette en tartiflette van ROK, oesters en zeevruchten, Beuk Burgers, pannenkoeken en wafels.</dd></div>
         <div data-zone="jenever"><dt>Jeneverkot</dt><dd>Een borrel jenever om op te warmen.</dd></div>
         <div data-zone="beer"><dt>Belgian beer bar</dt><dd>Belgische bieren van de tap en uit de fles.</dd></div>
-        <div data-zone="kerstboom"><dt>Kerstboom</dt><dd>Versierd door de leerlingen van De Oogappel en het Sint-Lievenscollege.</dd></div>
+        <div data-zone="kerstboom"><dt>Kerstboom</dt><dd>De kerstboom van het plein, naast de grote drankstand.</dd></div>
         <div data-zone="podium"><dt>Podium</dt><dd>Hier spelen de DJ's en de bands en worden de bingo en de quiz gepresenteerd.</dd></div>
         <div data-zone="wc"><dt>Toiletten</dt><dd>Buiten de serre: bij de ingang (aan de Piscine) en achter het podium.</dd></div>
         <div data-zone="nooduitgang"><dt>Nooduitgangen</dt><dd>Aan alle kanten van de serre. Hou ze altijd vrij.</dd></div>
@@ -273,7 +277,7 @@
          Zodra er een Goud-partner is (in /admin → Partners), toont de site hier automatisch zijn logo met link.
          Een echte advertentie (beeld van 1600 × 400 pixels, liggend) zet je in public/img/ en vervang je hieronder door:
          <a href="https://…" rel="noopener sponsored" target="_blank"><img src="/img/advertentie-goud.jpg" width="1600" height="400" alt="…"></a> -->
-    <aside class="section-tight wrap ad-goud" aria-label="Advertenties van onze sponsors" data-ad-goud data-reveal>
+    <aside class="section-tight wrap ad-goud" aria-label="Advertenties van onze sponsors" data-ad-goud data-reveal hidden>
       <p class="ad-label">In samenwerking met</p>
       <a class="ad-ph" href="#sponsors"><strong>Advertentie Beestig Goud</strong><span>Jouw boodschap hier, midden op de site. Bekijk de sponsorpakketten.</span></a>
     </aside>
@@ -299,10 +303,8 @@
           </div>
         </div>
         <div class="photo-stack" data-reveal style="--i:1">
-          <!-- PLAATSHOUDER: foto van de foodstanden of de bar in de serre. Nog geen bruikbare foto gevonden in de Drive van Dekenij Beestig. -->
-          <figure class="photo-ph tilt-left"><span>Foto volgt</span><small>De foodstanden in de serre</small></figure>
-          <!-- PLAATSHOUDER: foto van de terrassen of de gezamenlijke bar. Elke foto staat maar één keer op de site. -->
-          <figure class="photo-ph tilt-right"><span>Foto volgt</span><small>Samen aan tafel op de Beestenmarkt</small></figure>
+          <img src="/img/beestig-bar.jpg" srcset="/img/beestig-bar-800.jpg 800w, /img/beestig-bar.jpg 1400w" sizes="(max-width: 860px) 45vw, 300px" width="1400" height="933" loading="lazy" alt="Volk aan de bar onder het tentdoek van Beestig, 's avonds op de Oude Beestenmarkt">
+          <img src="/img/beestig-statafels.jpg" srcset="/img/beestig-statafels-800.jpg 600w, /img/beestig-statafels.jpg 1049w" sizes="(max-width: 860px) 45vw, 300px" width="1049" height="1400" loading="lazy" alt="Mensen babbelen aan gele statafels op het plein van Beestig, Gentse Feesten 2025">
         </div>
       </div>
     </section>
@@ -314,8 +316,10 @@
       <div class="supporters" data-supporters aria-label="Zij steunen al">
         <p class="supporters-label">Zij steunen al</p>
         <div class="supporters-viewport">
-          <ul class="supporters-track"><li class="slide-ph"><a href="#sponsors">Jouw logo of advertentie hier</a></li><li class="slide-ph"><a href="#sponsors">Jouw logo of advertentie hier</a></li><li class="slide-ph"><a href="#sponsors">Jouw logo of advertentie hier</a></li><li class="slide-ph"><a href="#sponsors">Jouw logo of advertentie hier</a></li><li class="slide-ph"><a href="#sponsors">Jouw logo of advertentie hier</a></li><li class="slide-ph"><a href="#sponsors">Jouw logo of advertentie hier</a></li></ul>
-          <ul class="supporters-track" aria-hidden="true"><li class="slide-ph"><a href="#sponsors">Jouw logo of advertentie hier</a></li><li class="slide-ph"><a href="#sponsors">Jouw logo of advertentie hier</a></li><li class="slide-ph"><a href="#sponsors">Jouw logo of advertentie hier</a></li><li class="slide-ph"><a href="#sponsors">Jouw logo of advertentie hier</a></li><li class="slide-ph"><a href="#sponsors">Jouw logo of advertentie hier</a></li><li class="slide-ph"><a href="#sponsors">Jouw logo of advertentie hier</a></li></ul>
+          <!-- Onze drankenpartners, Stad Gent en de partners die al steunen. Partners uit /admin komen er vooraan bij.
+               STIELKRAFT: logo volgt. -->
+          <ul class="supporters-track"><li class="slide slide-fixed"><a href="https://www.ab-inbev.com/" rel="noopener" target="_blank"><img src="/img/logos/abinbev.svg" alt="AB InBev" loading="lazy"></a></li><li class="slide slide-fixed"><a href="https://www.coca-cola.com/be/nl" rel="noopener" target="_blank"><img src="/img/logos/coca-cola.svg" alt="Coca-Cola" loading="lazy"></a></li><li class="slide slide-fixed"><a href="https://www.duvelmoortgat.com/nl" rel="noopener" target="_blank"><img src="/img/logos/duvel-moortgat.svg" alt="Duvel Moortgat" loading="lazy"></a></li><li class="slide slide-fixed"><a href="https://stad.gent" rel="noopener" target="_blank"><img src="/img/logo-stad-gent.png" alt="Stad Gent" loading="lazy"></a></li><li class="slide slide-fixed"><a href="https://deomgekeerdewereld.be" rel="noopener" target="_blank"><img src="/img/logos/omgekeerde-wereld.png" alt="De Omgekeerde Wereld" loading="lazy"></a></li><li class="slide slide-fixed"><span><img src="/img/logos/madcat.png" alt="MADCAT" loading="lazy"></span></li><li class="slide slide-fixed slide-dark"><a href="https://www.deflesjesfabriek.be" rel="noopener" target="_blank"><img src="/img/logos/flesjesfabriek.png" alt="De Flesjesfabriek" loading="lazy"></a></li><li class="slide slide-fixed slide-dark"><a href="https://fittin.be" rel="noopener" target="_blank"><img src="/img/logos/fittin.png" alt="Fittin'" loading="lazy"></a></li><li class="slide slide-fixed"><a href="https://www.ticketbalie.be" rel="noopener" target="_blank"><img src="/img/logos/ticketbalie.png" alt="Ticketbalie" loading="lazy"></a></li><li class="slide slide-fixed slide-dark"><a href="https://superhoreca.app" rel="noopener" target="_blank"><img src="/img/logos/superhoreca.png" alt="SuperHoreca" loading="lazy"></a></li><li class="slide slide-fixed slide-dark"><a href="https://sidestream.be" rel="noopener" target="_blank"><img src="/img/logos/sidestream.png" alt="Sidestream" loading="lazy"></a></li><li class="slide slide-fixed"><span><img src="/img/logos/chaflo.png" alt="Chaflo wijnrestaurant" loading="lazy"></span></li><li class="slide slide-fixed"><span><img src="/img/logos/bobo.png" alt="BOBO, eat happy" loading="lazy"></span></li><li class="slide slide-fixed slide-dark"><a href="https://tkanon.com/" rel="noopener" target="_blank"><img src="/img/logos/tkanon.png" alt="'t Kanon" loading="lazy"></a></li><li class="slide slide-fixed"><a href="https://www.amigosareforever.com/" rel="noopener" target="_blank"><img src="/img/logos/amigo.png" alt="Amigo" loading="lazy"></a></li><li class="slide slide-fixed slide-dark"><a href="https://www.charlatan.be/" rel="noopener" target="_blank"><img src="/img/logos/charlatan.svg" alt="Charlatan" loading="lazy"></a></li></ul>
+          <ul class="supporters-track" aria-hidden="true"><li class="slide slide-fixed"><a href="https://www.ab-inbev.com/" rel="noopener" target="_blank"><img src="/img/logos/abinbev.svg" alt="AB InBev" loading="lazy"></a></li><li class="slide slide-fixed"><a href="https://www.coca-cola.com/be/nl" rel="noopener" target="_blank"><img src="/img/logos/coca-cola.svg" alt="Coca-Cola" loading="lazy"></a></li><li class="slide slide-fixed"><a href="https://www.duvelmoortgat.com/nl" rel="noopener" target="_blank"><img src="/img/logos/duvel-moortgat.svg" alt="Duvel Moortgat" loading="lazy"></a></li><li class="slide slide-fixed"><a href="https://stad.gent" rel="noopener" target="_blank"><img src="/img/logo-stad-gent.png" alt="Stad Gent" loading="lazy"></a></li><li class="slide slide-fixed"><a href="https://deomgekeerdewereld.be" rel="noopener" target="_blank"><img src="/img/logos/omgekeerde-wereld.png" alt="De Omgekeerde Wereld" loading="lazy"></a></li><li class="slide slide-fixed"><span><img src="/img/logos/madcat.png" alt="MADCAT" loading="lazy"></span></li><li class="slide slide-fixed slide-dark"><a href="https://www.deflesjesfabriek.be" rel="noopener" target="_blank"><img src="/img/logos/flesjesfabriek.png" alt="De Flesjesfabriek" loading="lazy"></a></li><li class="slide slide-fixed slide-dark"><a href="https://fittin.be" rel="noopener" target="_blank"><img src="/img/logos/fittin.png" alt="Fittin'" loading="lazy"></a></li><li class="slide slide-fixed"><a href="https://www.ticketbalie.be" rel="noopener" target="_blank"><img src="/img/logos/ticketbalie.png" alt="Ticketbalie" loading="lazy"></a></li><li class="slide slide-fixed slide-dark"><a href="https://superhoreca.app" rel="noopener" target="_blank"><img src="/img/logos/superhoreca.png" alt="SuperHoreca" loading="lazy"></a></li><li class="slide slide-fixed slide-dark"><a href="https://sidestream.be" rel="noopener" target="_blank"><img src="/img/logos/sidestream.png" alt="Sidestream" loading="lazy"></a></li><li class="slide slide-fixed"><span><img src="/img/logos/chaflo.png" alt="Chaflo wijnrestaurant" loading="lazy"></span></li><li class="slide slide-fixed"><span><img src="/img/logos/bobo.png" alt="BOBO, eat happy" loading="lazy"></span></li><li class="slide slide-fixed slide-dark"><a href="https://tkanon.com/" rel="noopener" target="_blank"><img src="/img/logos/tkanon.png" alt="'t Kanon" loading="lazy"></a></li><li class="slide slide-fixed"><a href="https://www.amigosareforever.com/" rel="noopener" target="_blank"><img src="/img/logos/amigo.png" alt="Amigo" loading="lazy"></a></li><li class="slide slide-fixed slide-dark"><a href="https://www.charlatan.be/" rel="noopener" target="_blank"><img src="/img/logos/charlatan.svg" alt="Charlatan" loading="lazy"></a></li></ul>
         </div>
       </div>
       <div class="wrap">
@@ -344,9 +348,9 @@
               <li>De kerstcadeaus met producten van onze partners</li>
               <li>Alle inkomsten van de soepverdeling</li>
               <li>Alle inkomsten van de verzoeknummers</li>
-              <li>Elke gift: online, in het donatievarken en via de eigen acties</li>
+              <li>Elke gift: online, cash aan de bar en via de eigen acties</li>
             </ul>
-            <p class="small">De teller op het grote scherm in de serre en op deze site telt live mee. Eind januari 2027 maken we publiek bekend hoeveel naar welke organisatie gaat.</p>
+            <p class="small">De teller op deze site telt live mee. Eind januari 2027 maken we publiek bekend hoeveel naar welke organisatie gaat.</p>
           </div>
         </div>
 
@@ -629,17 +633,52 @@
         <div data-reveal>
           <p class="kicker">Sponsors</p>
           <h2 id="sponsor-titel">Zet je naam bij iets warms</h2>
-          <p class="intro">Wil je met je zaak of organisatie Een Beestig Warme Winter mee mogelijk maken? Als sponsor steun je Gentse dak- en thuislozen en komt je naam bij iets warms. Schrijf je in, dan nemen we contact met je op en bekijken we samen wat past.</p>
-          <ul class="sponsor-cats" aria-label="Sponsorcategorieën">
-            <li>Beestig Brons</li>
-            <li>Beestig Zilver</li>
-            <li>Beestig Goud</li>
-          </ul>
+          <p class="intro">Wil je met je zaak of organisatie Een Beestig Warme Winter mee mogelijk maken? Je sponsoring komt ook bij jezelf terug: de helft van het bedrag krijg je als budget voor eten en drinken in de serre, op een plek die we voor jou reserveren. Je kiest zelf de dag.</p>
         </div>
+        <!-- Sponsorpakketten: zelfde inhoud als het sponsordossier (Drive › 06 Partners & sponsoring). Pas ze samen aan. -->
+        <div class="packs" data-reveal>
+          <article class="pack pack-brons">
+            <h3>Beestig Brons</h3>
+            <p class="pack-price">€ 500</p>
+            <ul>
+              <li>Gereserveerde plek in de serre met hapjes en drank voor € 250, op 1 van de 5 dagen</li>
+              <li>Logo op de affiches en de online communicatie</li>
+              <li>Logo op het LED-scherm en op sociale media</li>
+              <li>Logo op de website bij "Met dank aan"</li>
+              <li>Officiële schenker van Een Beestig Warme Winter</li>
+            </ul>
+            <button class="btn btn-line" type="button" data-form="sponsor" data-pack="Beestig Brons">Kies Brons</button>
+          </article>
+          <article class="pack pack-zilver">
+            <h3>Beestig Zilver</h3>
+            <p class="pack-price">€ 1.500</p>
+            <ul>
+              <li>Alles van Brons, met hapjes en drank voor € 750</li>
+              <li>Videospot op het LED-scherm (max. 10 seconden)</li>
+              <li>Logo op de website bij "Met dank aan"</li>
+              <li>Officiële partner van Een Beestig Warme Winter</li>
+            </ul>
+            <button class="btn btn-line" type="button" data-form="sponsor" data-pack="Beestig Zilver">Kies Zilver</button>
+          </article>
+          <article class="pack pack-goud">
+            <p class="pack-flag">Presenting partner</p>
+            <h3>Beestig Goud</h3>
+            <p class="pack-price">€ 3.000</p>
+            <ul>
+              <li>Gereserveerde plek met maaltijden van de foodstanden en drank voor € 1.500, op 1 van de 5 dagen</li>
+              <li>Alles van Zilver</li>
+              <li>Brandactivatie op het plein</li>
+              <li>Groot logo bovenaan de website, in het programma en onderaan elke pagina (2 plaatsen)</li>
+              <li>Eigen advertentie midden op de website</li>
+            </ul>
+            <button class="btn btn-warm" type="button" data-form="sponsor" data-pack="Beestig Goud">Kies Goud</button>
+          </article>
+        </div>
+        <p class="packs-extra">Gebruik je budget voor een eindejaarsmoment met je team of om klanten en partners uit te nodigen: wij zorgen voor de plek, het eten, de drank en de sfeer. Op vrijdag 18 december trappen we af met een afterwork voor onze partners en sponsors.</p>
         <p class="cta-row center"><button class="btn btn-warm btn-big" type="button" data-form="sponsor">Ik wil sponsoren</button></p>
         <!-- Sponsorwand: per pakket vaste plaatsen. Lege plaatsen tonen "Jouw logo hier", zodat kandidaat-sponsors zien waar ze komen.
              Echte partners geef je in via /admin → Partners; ze vullen de plaatsen van hun pakket (zie renderPartners in js/home.js). -->
-        <div class="partner-wall sponsor-wall" id="partners">
+        <div class="partner-wall sponsor-wall" id="partners" hidden>
           <h3 class="wall-group">In samenwerking met</h3>
           <div class="partner-tier tier-goud">
             <p class="kicker">Beestig Goud</p>
@@ -656,9 +695,9 @@
           </div>
           <p class="small">Ook jouw logo hier? <a href="#" data-form="sponsor">Word sponsor</a>.</p>
         </div>
-        <div class="partner-wall partner-city">
-          <h3 class="wall-group">Partner</h3>
-          <ul class="partner-logos"><li><a href="https://stad.gent" rel="noopener"><img src="/img/logo-stad-gent.png" width="180" height="130" loading="lazy" alt="Stad Gent"></a></li></ul>
+        <div class="partner-wall partner-drinks">
+          <h3 class="wall-group">Met de steun van</h3>
+          <ul class="brand-logos"><li class="brand brand-light"><a href="https://www.ab-inbev.com/" rel="noopener" target="_blank"><img src="/img/logos/abinbev.svg" alt="AB InBev" loading="lazy"></a></li><li class="brand brand-light"><a href="https://www.coca-cola.com/be/nl" rel="noopener" target="_blank"><img src="/img/logos/coca-cola.svg" alt="Coca-Cola" loading="lazy"></a></li><li class="brand brand-light"><a href="https://www.duvelmoortgat.com/nl" rel="noopener" target="_blank"><img src="/img/logos/duvel-moortgat.svg" alt="Duvel Moortgat" loading="lazy"></a></li><li class="brand brand-light"><a href="https://stad.gent" rel="noopener" target="_blank"><img src="/img/logo-stad-gent.png" alt="Stad Gent" loading="lazy"></a></li></ul>
         </div>
       </div>
     </section>
@@ -692,17 +731,17 @@
               <span class="cafe-links"><a href="https://cafeguido.be/" rel="noopener" target="_blank">Website</a> · <a href="https://www.instagram.com/cafeguido.gent/" rel="noopener" target="_blank">Instagram</a></span>
             </li>
           </ul>
-          <p><strong>Met dank aan</strong> Café Copain, BarBroos, Café Guido, CLAW, de leerlingen van het Sint-Lievenscollege, Oh Lala voor de versiering en de makersmarkt, de makers van de soepbedeling en de foodstanden, de artiesten, de radio's en alle vrijwilligers.</p>
+          <p><strong>Met dank aan</strong> Café Copain, BarBroos, Café Guido, CLAW, Oh Lala voor de versiering en de makersmarkt, de makers van de soepbedeling en de foodstanden, de artiesten, de radio's en alle vrijwilligers.</p>
           <p>Ons doel op lange termijn: een warme traditie die elk jaar terugkomt.</p>
         </div>
         <div class="who-photos" data-reveal style="--i:1">
           <figure class="photo-card tilt-right">
-            <img src="/img/beestig-podium.jpg" srcset="/img/beestig-podium-800.jpg 800w, /img/beestig-podium.jpg 1400w" sizes="(max-width: 860px) 92vw, 44vw" width="1400" height="933" loading="lazy" alt="Het podium van Beestig op de Oude Beestenmarkt tijdens de Gentse Feesten, met publiek ervoor.">
+            <img src="/img/beestig-podium-avond.jpg" srcset="/img/beestig-podium-avond-800.jpg 800w, /img/beestig-podium-avond.jpg 1400w" sizes="(max-width: 860px) 92vw, 44vw" width="1400" height="933" loading="lazy" alt="Het verlichte podium van Beestig op de Oude Beestenmarkt, 's avonds tijdens de Gentse Feesten, met een vol plein ervoor.">
             <figcaption><strong>Beestig.</strong> De Dekenij op de Gentse Feesten, Oude Beestenmarkt.</figcaption>
           </figure>
           <ul class="zaken" aria-label="De zaken die meedoen">
             <li><figure><img src="/img/copain-600.jpg" width="600" height="900" loading="lazy" alt="Een lange tafel vol gasten en gerechten in Café Copain, met het roze neonlogo van Café Copain aan de muur."><figcaption>Café Copain</figcaption></figure></li>
-            <!-- PLAATSHOUDERS: vraag elke zaak een eigen foto (met toestemming om ze online te zetten). -->
+            <!-- Foto van BarBroos volgt: de gevelfoto wacht op toestemming van de fotograaf. De terrasfoto staat in de tijdlijn; elke foto maar één keer. -->
             <li><figure class="photo-ph"><span>Foto volgt</span><figcaption>BarBroos</figcaption></figure></li>
             <li><figure><img src="/img/claw-600.jpg" width="600" height="900" loading="lazy" alt="Het uithangbord van CLAW met een kerstslinger met lichtjes boven de deur."><figcaption>CLAW</figcaption></figure></li>
             <li><figure><img src="/img/guido-600.jpg" width="600" height="800" loading="lazy" alt="Achter de houten toog van Café Guido, onder een rek vol glazen, maken twee mensen koffie."><figcaption>Café Guido</figcaption></figure></li>
@@ -744,7 +783,7 @@
         <details><summary>Kan ik anoniem geven?</summary><p>Ja. Laat je naam gewoon leeg, dan verschijn je op de warme muur als "Iemand". Je kan ook je bedrag verbergen. Je e-mailadres tonen we nooit.</p></details>
         <details id="faq-attest"><summary>Krijg ik een fiscaal attest?</summary><p>Nee. In België krijg je alleen belastingvermindering voor een gift van minstens € 40 per jaar aan een <strong>erkende instelling</strong> die een fiscaal attest uitreikt. Je gift komt eerst binnen bij Beestig. Daarna verdelen we de opbrengst over de vier goede doelen. Wij reiken geen fiscaal attest uit, dus een gift via deze site geeft geen belastingvermindering. Je krijgt wel een bedankmail en een <strong>betaalbewijs</strong> dat je kan downloaden.</p></details>
         <details><summary>Ik ben zelfstandige. Kan ik mijn gift in mijn boekhouding zetten?</summary><p>Na je gift kan je een betaalbewijs downloaden met het bedrag, de datum, een referentie en de ontvanger. Daar kan je je bedrijfsnaam bij zetten. Of je de gift als kost mag inbrengen, hangt af van je situatie: vraag het na bij je boekhouder. Wil je in ruil zichtbaarheid voor je zaak? Kijk dan bij de <a href="#sponsors">sponsorpakketten</a>.</p></details>
-        <details><summary>Kan ik ook cash geven?</summary><p>Ja, in het donatievarken in de serre of aan de bar. Wat ter plekke binnenkomt, tellen we elke dag mee op de teller.</p></details>
+        <details><summary>Kan ik ook cash geven?</summary><p>Ja, aan de bar. Wat ter plekke binnenkomt, tellen we elke dag mee op de teller.</p></details>
         <details><summary>Ik wil zelf iets organiseren voor het goede doel. Kan dat?</summary><p>Graag! Wil je iets doen op het plein of in de serre, zoals een optreden of een workshop? <a href="#" data-form="plein">Vraag het hier aan</a>: het is pas definitief na goedkeuring door de organisatie. Doe je iets elders, zoals taarten bakken of een loopje? <a href="#" data-form="actie">Start je eigen actie</a>. Je krijgt een eigen pagina met teller die je kan delen, en via je account pas je ze zelf aan. Haal je cash op? Breng het binnen in de serre, dan tellen wij het mee voor jouw actie.</p></details>
         <details><summary>Is het geschikt voor kinderen?</summary><p>Zeker. Zondag 20 december is het buurtfeest, met vanaf 13 uur grime en animatie en om 15 uur een kinderdisco.</p></details>
         <details><summary>Voor wie zamelen jullie in?</summary><p>Voor mensen in Gent die dak- of thuisloos zijn. Voor wie op straat slaapt, en ook voor jongeren zonder thuis: zij slapen meestal niet op straat, maar logeren bij vrienden, in de opvang of ergens tijdelijk. Ze hebben wel een dak, maar geen thuis.</p></details>
@@ -790,9 +829,9 @@
         <p><a class="btn btn-warm" href="#doneer">Geef nu</a></p>
       </div>
     </div>
-    <!-- PLAATSHOUDERS "In samenwerking met" onderaan de pagina: Beestig Goud. -->
-    <div class="wrap footer-presenting" data-cowork><span>In samenwerking met</span><ul class="cowork-logos"><li class="logo-ph tier-goud"><a href="#sponsors"><strong>Beestig Goud</strong><span>Jouw logo hier</span></a></li><li class="logo-ph tier-goud"><a href="#sponsors"><strong>Beestig Goud</strong><span>Jouw logo hier</span></a></li></ul></div>
-    <p class="wrap credits">Logo: Dekenij Beestig. Foto's van Beestig op de Gentse Feesten: JVB Photography. Foto's van de Oude Beestenmarkt en van Café Copain: Café Copain. Foto's van CLAW: CLAW. Foto's van Café Guido: Café Guido. Schilderij van de Oude Beestenmarkt (19de eeuw): anoniem, Beeldbank Stad Gent, publiek domein (<a href="https://commons.wikimedia.org/wiki/File:Schilderij_van_de_Oude_Beestenmarkt_in_de_19e_eeuw.jpg" rel="noopener" target="_blank">Wikimedia Commons</a>). Foto 1886: anoniem, Beeldbank Stad Gent, publiek domein (<a href="https://commons.wikimedia.org/wiki/File:In_het_Gouden_Schip_en_caf%C3%A9_Au_Nouveau_Miroir_Estaminet_in_1886.jpg" rel="noopener" target="_blank">Wikimedia Commons</a>). Foto van het plein in 2025: Kobe9k, publiek domein (<a href="https://commons.wikimedia.org/wiki/File:De_Oude_Beestenmarkt.jpg" rel="noopener" target="_blank">Wikimedia Commons</a>). Foto van de gevel van BarBroos: Kobe9k, publiek domein (<a href="https://commons.wikimedia.org/wiki/File:De_graffitimuur_van_Bar_Broos_in_April_2025.jpg" rel="noopener" target="_blank">Wikimedia Commons</a>). Lettertype: Archivo (SIL Open Font License).</p>
+    <!-- Onderaan: de cafés van het plein (zolang er geen Goud-sponsors zijn). -->
+    <div class="wrap footer-presenting"><span>Een initiatief van</span><ul class="brand-logos brand-small"><li class="brand brand-light"><a href="#wie"><img src="/img/logo-dekenij.png" alt="Dekenij Beestig" loading="lazy"></a></li><li class="brand brand-light"><a href="https://cafecopain.gent/" rel="noopener" target="_blank"><img src="/img/logos/copain.png" alt="Café Copain" loading="lazy"></a></li><li class="brand brand-black"><a href="https://clawcoffee.be" rel="noopener" target="_blank"><img src="/img/logos/claw.png" alt="CLAW" loading="lazy"></a></li><li class="brand brand-black brand-fill"><a href="https://barbroos.be/" rel="noopener" target="_blank"><img src="/img/logos/barbroos.jpg" alt="BarBroos" loading="lazy"></a></li><li class="brand brand-guido brand-fill"><a href="https://cafeguido.be/" rel="noopener" target="_blank"><img src="/img/logos/guido.jpg" alt="Café Guido" loading="lazy"></a></li></ul></div>
+    <p class="wrap credits">Logo: Dekenij Beestig. Foto's van Beestig op de Gentse Feesten en van het terras van BarBroos: JVB Photography. Foto's van de Oude Beestenmarkt en van Café Copain: Café Copain. Foto's van CLAW: CLAW. Foto's van Café Guido: Café Guido. Schilderij van de Oude Beestenmarkt (19de eeuw): anoniem, Beeldbank Stad Gent, publiek domein (<a href="https://commons.wikimedia.org/wiki/File:Schilderij_van_de_Oude_Beestenmarkt_in_de_19e_eeuw.jpg" rel="noopener" target="_blank">Wikimedia Commons</a>). Foto 1886: anoniem, Beeldbank Stad Gent, publiek domein (<a href="https://commons.wikimedia.org/wiki/File:In_het_Gouden_Schip_en_caf%C3%A9_Au_Nouveau_Miroir_Estaminet_in_1886.jpg" rel="noopener" target="_blank">Wikimedia Commons</a>). Lettertype: Archivo (SIL Open Font License).</p>
   </footer>
 
   <a class="float-donate" href="#doneer" id="float-donate" hidden><span class="float-label">Geef warmte</span><span class="meter meter-mini"><span></span></span><small><span data-total>€ 0</span> van € 15.000</small></a>

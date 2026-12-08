@@ -49,13 +49,13 @@ export function cafeBlock(day) {
           ...CAFES.filter((cafe) => info.cafes[cafe]).map((cafe) => el('li', {}, el('strong', {}, cafe), el('span', {}, info.cafes[cafe]))),
         )
       : null,
-    el(
-      'div',
-      { class: `per-cafe-goal${goal ? '' : ' is-empty'}` },
-      el('h4', { class: 'per-cafe-title' }, 'Goed doel van de dag'),
-      goal
-        ? el('p', {}, el('strong', {}, goal.naam), goal.tekst ? ` · ${goal.tekst}` : '')
-        : el('p', {}, 'Volgt nog: elke dag stelt een van de goede doelen zich voor en vult een deel van het programma in.'),
-    ),
+    goal
+      ? el(
+          'div',
+          { class: 'per-cafe-goal' },
+          el('h4', { class: 'per-cafe-title' }, 'Goed doel van de dag'),
+          el('p', {}, el('strong', {}, goal.naam), goal.tekst ? ` · ${goal.tekst}` : ''),
+        )
+      : null,
   );
 }

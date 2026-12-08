@@ -52,8 +52,9 @@ test('quiz: € 20 per ploeg van maximaal 4; bingo: all-in of per ronde', () => 
   assert.equal(parseRegistration({ ...bingo, ticket: perRonde }, before).data.ticket, perRonde);
 });
 
-test('Ticketbalie: zolang er geen link is, gewoon inschrijven', () => {
-  assert.equal(TICKET_LINKS.bingo, null);
+test('Ticketbalie: de quiz heeft een link; de bingo loopt via onze eigen betaling tot de prijs klopt', () => {
+  assert.match(TICKET_LINKS.quiz, /^https:\/\/ticketbalie\.com\//);
+  assert.equal(publicForms(before).quiz.ticketUrl, TICKET_LINKS.quiz);
   assert.equal(publicForms(before).bingo.ticketUrl, null);
 });
 
@@ -98,16 +99,17 @@ test('grondplan: het nieuwe plan van Communicatie, liggend en voor gsm', () => {
   assert.doesNotMatch(home, /<svg class="plan"/);
 });
 
-test('sponsors: Goud "in samenwerking met" bovenaan, de rest "met dank aan"; geen Diamond meer', () => {
-  const top = home.match(/<section class="cowork-band" data-cowork[^>]*>([\s\S]*?)<\/section>/);
+test('zolang er geen sponsors zijn: de cafés bovenaan en onderaan, drankenpartners bij de sponsors; geen Diamond', () => {
+  const top = home.match(/<section class="cowork-band logo-band"[^>]*>([\s\S]*?)<\/section>/);
   assert.ok(top, 'band bovenaan gevonden');
-  assert.ok(home.indexOf('cowork-band') < home.indexOf('id="programma"'), 'band staat bovenaan');
-  assert.match(top[1], /In samenwerking met/);
+  assert.ok(home.indexOf('logo-band') < home.indexOf('id="programma"'), 'band staat bovenaan');
+  for (const cafe of ['copain', 'claw', 'barbroos', 'guido']) assert.match(top[1], new RegExp(`/img/logos/${cafe}\\.`));
   assert.doesNotMatch(home, /diamond/i);
-  assert.equal((top[1].match(/tier-goud/g) ?? []).length, 2);
-  assert.match(home, /<h3 class="wall-group">Met dank aan<\/h3>\s*<div class="partner-tier tier-zilver">/);
-  assert.doesNotMatch(home, /Mogelijk gemaakt door/);
-  assert.match(home, /<strong>Met dank aan<\/strong> Café Copain, BarBroos, Café Guido, CLAW, de leerlingen van het Sint-Lievenscollege/);
+  assert.doesNotMatch(home, /Jouw logo hier<\/span>/);
+  const wall = home.slice(home.indexOf('Ik wil sponsoren'), home.indexOf('id="wie"'));
+  assert.match(wall, /id="partners" hidden/);
+  for (const p of ['abinbev', 'coca-cola', 'duvel-moortgat', 'logo-stad-gent']) assert.match(wall, new RegExp(p));
+  assert.match(home, /<strong>Met dank aan<\/strong> Café Copain, BarBroos, Café Guido, CLAW, Oh Lala voor de versiering/);
 });
 
 test('iets doen op het plein: wat, welke dag, pas definitief na goedkeuring', () => {
@@ -132,10 +134,11 @@ test('advertentieplek voor de Goud-sponsors midden op de pagina', () => {
   assert.ok(ad > home.indexOf('id="grondplan"') && ad < home.indexOf('id="sponsors"'));
 });
 
-test('programma: mede mogelijk gemaakt door Goud; band met steuners bij het goede doel', () => {
+test('programma: ten voordele van de vier organisaties; band met steuners bij het goede doel', () => {
   const prog = home.slice(home.indexOf('id="programma"'), home.indexOf('id="grondplan"'));
-  assert.match(prog, /Mede mogelijk gemaakt door/);
-  assert.match(prog, /tier-goud/);
+  assert.match(prog, /Ten voordele van/);
+  for (const org of ['Gent Samen Solidair', 'Exit vzw', 'Reno vzw', 'Hospitality Hotel']) assert.match(prog, new RegExp(org));
+  assert.doesNotMatch(home, /stelt een van de vier organisaties zich voor/);
   const cause = home.slice(home.indexOf('id="goede-doel"'), home.indexOf('id="doel-titel"'));
   assert.match(cause, /data-supporters/);
   assert.match(cause, /Zij steunen al/);
