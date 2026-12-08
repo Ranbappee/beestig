@@ -21,8 +21,8 @@ test('betaallink: wijst naar onze eigen site en vervalt dus niet', () => {
   assert.equal(payLink('https://x', 'abc-123'), 'https://x/api/register?betaal=abc-123');
   const before = process.env.STRIPE_SECRET_KEY;
   delete process.env.STRIPE_SECRET_KEY;
-  // Zonder Stripe geen knop: dan beloven we niets wat niet werkt.
-  assert.equal(payLinkFor('quiz', {}, 'abc-123', 'https://x'), null);
+  // Zonder Stripe (en zonder Ticketbalie-link, zoals bij de bingo) geen knop: dan beloven we niets wat niet werkt.
+  assert.equal(payLinkFor('bingo', { ticket: allIn, people: 1 }, 'abc-123', 'https://x'), null);
   if (before) process.env.STRIPE_SECRET_KEY = before;
 });
 

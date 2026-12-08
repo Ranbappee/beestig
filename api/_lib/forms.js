@@ -37,7 +37,10 @@ export const NEIGHBOURHOOD_STREETS = [
  * een knop om meteen te betalen. Zolang het null is, krijgt men na het inschrijven automatisch een
  * eigen betaallink (api/_lib/tickets.js).
  */
-export const TICKET_LINKS = { bingo: null, quiz: null };
+export const TICKET_LINKS = {
+  bingo: null,
+  quiz: 'https://ticketbalie.com/events/331c2c64-c1d8-4ae2-8ead-679de88996c3/event?eventId=4c547b92-5c2e-4c2a-97ec-8aeb42241f0a',
+};
 
 export const FORMS = {
   brunch: {
