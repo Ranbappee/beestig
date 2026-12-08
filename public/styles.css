@@ -1019,7 +1019,6 @@ html:has(.prog-days) { scroll-padding-top: 84px; }
 .pack { position: relative; display: flex; flex-direction: column; gap: 6px; background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius); padding: 24px 22px 22px; }
 .pack h3 { margin: 0; font-size: 1.25rem; }
 .pack-price { margin: 4px 0 0; font-size: 2.2rem; font-weight: 800; line-height: 1; }
-.pack-split { margin: 0; font-size: 0.9rem; font-weight: 600; color: var(--ink-2); }
 .pack ul { margin: 12px 0 18px; padding-left: 1.1em; display: grid; gap: 6px; font-size: 0.95rem; }
 .pack .btn { margin-top: auto; align-self: flex-start; }
 .pack-brons { border-top: 6px solid #b5773b; }
