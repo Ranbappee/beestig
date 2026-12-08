@@ -211,11 +211,10 @@ function renderSupporters(partners) {
   if (!box) return;
   const order = ['goud', 'zilver', 'brons', 'partner'];
   const sorted = [...partners].sort((a, b) => order.indexOf(a.tier) - order.indexOf(b.tier));
-  const make = () => [
-    ...sorted.map((p) => el('li', { class: `slide tier-${p.tier}` }, partnerNode(p))),
-    ...Array.from({ length: Math.max(0, 6 - sorted.length) }, () => el('li', { class: 'slide-ph' }, el('a', { href: '#sponsors' }, 'Jouw logo of advertentie hier'))),
-  ];
   const [first, second] = box.querySelectorAll('.supporters-track');
+  // De vaste logo's (drankenpartners en Stad Gent) blijven staan; partners uit /admin komen ervoor.
+  const fixed = [...first.querySelectorAll('.slide-fixed')];
+  const make = () => [...sorted.map((p) => el('li', { class: `slide tier-${p.tier}` }, partnerNode(p))), ...fixed.map((n) => n.cloneNode(true))];
   first.replaceChildren(...make());
   second.replaceChildren(...make());
 }

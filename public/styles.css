@@ -1308,3 +1308,5 @@ main.wrap.page, main.wrap > .section {
 .footer-presenting .brand-small .brand-fill a { padding: 0; }
 @media (max-width: 640px) { .brand-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .per-cafe:not(:has(.per-cafe-goal)) { grid-template-columns: 1fr; }
+.supporters-track .slide-fixed a { display: block; width: 85%; height: 90px; }
+.supporters-track .slide-fixed img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; }
