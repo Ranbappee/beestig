@@ -46,6 +46,8 @@ export async function startTicketPayment(id, site) {
   if (!reg) return done('fout=link');
   if (reg.status === 'geannuleerd') return done('fout=geannuleerd');
   if (reg.data?.paid_cents) return done('al=1');
+  // Betalen zet de inschrijving op "bevestigd": van de wachtlijst mag alleen de organisatie je halen.
+  if (reg.status === 'wachtlijst') return done('fout=wachtlijst');
   const price = ticketPrice(reg.kind, reg.data);
   if (!price) return done('fout=niets');
   const stripe = getStripe();
@@ -84,14 +86,15 @@ export async function startTicketPayment(id, site) {
 
 /**
  * Betaalde ticketsessie (webhook): bedrag op de teller, inschrijving bevestigd, mail.
- * Idempotent: de tweede keer gebeurt er niets meer. Null voor sessies die geen ticket zijn.
+ * Idempotent, en elke stap apart: liep het vorige keer mis na het bewaren van het bedrag, dan
+ * bevestigt de volgende poging van Stripe de inschrijving alsnog. Null voor sessies die geen ticket zijn.
  */
 export async function processTicketSession(session, site) {
   const id = session.metadata?.ticket;
   if (session.payment_status !== 'paid' || !id) return null;
   const reg = await getRegistration(id);
   const title = FORMS[reg?.kind ?? session.metadata.kind]?.title ?? 'Ticket';
-  const isNew = await recordDonation({
+  await recordDonation({
     id: session.id,
     projectSlug: TICKET_PROJECT,
     amountCents: session.amount_total,
@@ -99,12 +102,12 @@ export async function processTicketSession(session, site) {
     source: 'ticket',
     paymentIntent: typeof session.payment_intent === 'string' ? session.payment_intent : session.payment_intent?.id ?? null,
   });
-  if (isNew && reg) {
-    await query(`update registrations set status = 'bevestigd', data = data || $2::jsonb where id = $1`, [
-      reg.id,
-      JSON.stringify({ paid_cents: session.amount_total, paid_at: new Date().toISOString() }),
-    ]);
-    if (reg.email) await sendMail({ to: reg.email, ...ticketPaid({ kind: reg.kind, data: reg.data, amountCents: session.amount_total, site }) });
+  if (reg) {
+    const confirmed = await query(
+      `update registrations set status = 'bevestigd', data = data || $2::jsonb where id = $1 and data->>'paid_cents' is null returning id`,
+      [reg.id, JSON.stringify({ paid_cents: session.amount_total, paid_at: new Date().toISOString() })],
+    );
+    if (confirmed.length && reg.email) await sendMail({ to: reg.email, ...ticketPaid({ kind: reg.kind, data: reg.data, amountCents: session.amount_total, site }) });
   }
   return { ticket: id, amountCents: session.amount_total };
 }

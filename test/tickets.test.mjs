@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { FORMS } from '../api/_lib/forms.js';
 import { registrationConfirmation, registrationNotice, ticketPaid, toHtml } from '../api/_lib/mail.js';
-import { BINGO_ALL_IN_CENTS, payLink, payLinkFor, QUIZ_CENTS, ticketPrice } from '../api/_lib/tickets.js';
+import { BINGO_ALL_IN_CENTS, payLink, payLinkFor, processTicketSession, QUIZ_CENTS, startTicketPayment, ticketPrice } from '../api/_lib/tickets.js';
 
 const [allIn, perRonde] = FORMS.bingo.fields.ticket.choice;
 
@@ -57,4 +57,44 @@ test('mails in de stijl van de site: rood, witte kaart met zwarte rand, gele kno
   assert.match(html, /&lt;b&gt;/, 'tekst blijft ontsnapt');
   assert.match(html, /betaal=1&amp;a=&quot;b&quot;/, 'knop-URL ontsnapt');
   assert.doesNotMatch(toHtml('Hallo'), /Betaal nu/);
+});
+
+/** Doet alsof het Neon is: geeft per query de rijen van `answer` terug. */
+async function withDatabase(answer, run) {
+  const before = { fetch: globalThis.fetch, url: process.env.DATABASE_URL };
+  process.env.DATABASE_URL = 'postgres://test:test@db.test.invalid/test';
+  const result = (rows) => ({ fields: Object.keys(rows[0] ?? {}).map((name) => ({ name, dataTypeID: 25 })), rows: rows.map(Object.values), rowCount: rows.length, command: '' });
+  globalThis.fetch = async (_url, { body }) => {
+    const sent = JSON.parse(body);
+    return Response.json(sent.queries ? { results: sent.queries.map(() => result([])) } : result(answer(sent.query)));
+  };
+  try {
+    return await run();
+  } finally {
+    globalThis.fetch = before.fetch;
+    if (before.url === undefined) delete process.env.DATABASE_URL;
+    else process.env.DATABASE_URL = before.url;
+  }
+}
+
+test('betaling: ook als het bedrag al bewaard was, wordt de inschrijving bevestigd', async () => {
+  const seen = [];
+  await withDatabase(
+    (sql) => {
+      seen.push(sql);
+      if (/from registrations/.test(sql)) return [{ id: 'reg-123', kind: 'quiz', status: 'nieuw', email: null }];
+      return /update registrations/.test(sql) ? [{ id: 'reg-123' }] : []; // insert into donations: stond er al
+    },
+    () => processTicketSession({ id: 'cs_1', payment_status: 'paid', amount_total: 2000, metadata: { ticket: 'reg-123', kind: 'quiz' } }, 'https://x'),
+  );
+  assert.ok(seen.some((sql) => /insert into donations/.test(sql)));
+  assert.ok(seen.some((sql) => /update registrations set status = 'bevestigd'/.test(sql)));
+});
+
+test('betaallink: wie op de wachtlijst staat, kan niet betalen', async () => {
+  const { redirect } = await withDatabase(
+    () => [{ id: 'reg-123', kind: 'quiz', status: 'wachtlijst', email: null }],
+    () => startTicketPayment('reg-123', 'https://x'),
+  );
+  assert.equal(redirect, 'https://x/betaald?fout=wachtlijst');
 });
