@@ -17,33 +17,51 @@ export const mailConfigured = () => Boolean(process.env.RESEND_API_KEY && proces
 
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-/** Platte tekst → eenvoudige, warme HTML-mail. Links worden klikbaar. */
-export function toHtml(text, { footerHtml = '' } = {}) {
-  const body = String(text)
-    .split(/\n{2,}/)
-    .map((block) => {
+/*
+ * Platte tekst → HTML-mail in de stijl van de site: rode achtergrond, witte kaart met
+ * zwarte rand en harde schaduw, ronde titel en gele accenten. Alles inline en in tabellen,
+ * zodat het ook in Outlook en Gmail goed oogt. Links worden klikbaar; `button` zet één
+ * grote knop onder de tekst (bv. de betaallink).
+ */
+const C = { red: '#e03247', redDark: '#b3182c', black: '#1d1d1b', yellow: '#edd64a', paper: '#fffdf6', muted: '#3f3b38' };
+const SERIF = "'Fraunces','Cooper Black',Georgia,'Times New Roman',serif";
+const SANS = "Arial,Helvetica,sans-serif";
+
+export function toHtml(text, { footerHtml = '', button = null } = {}) {
+  const blocks = String(text).split(/\n{2,}/);
+  // De knop komt net onder de alinea met dezelfde link (bv. "Betaal hier…"), anders onderaan.
+  const at = button?.url ? blocks.findIndex((block) => block.includes(button.url)) : -1;
+  const body = blocks
+    .map((block, i) => {
       const html = escapeHtml(block)
-        .replace(/https?:\/\/[^\s<]+/g, (url) => `<a href="${url}" style="color:#c2410c">${url}</a>`)
+        .replace(/https?:\/\/[^\s<]+/g, (url) => `<a href="${url}" style="color:${C.redDark};font-weight:bold;text-decoration:underline;word-break:break-all">${url}</a>`)
         .replace(/\n/g, '<br>');
-      return `<p style="margin:0 0 16px">${html}</p>`;
+      return `<p style="margin:0 0 16px">${html}</p>${i === at ? '%%KNOP%%' : ''}`;
     })
     .join('');
-  return `<!doctype html><html lang="nl"><body style="margin:0;background:#fff7ee;font-family:Arial,Helvetica,sans-serif;color:#17131a">
-<div style="max-width:560px;margin:0 auto;padding:24px 16px">
-<div style="height:10px;border-radius:10px;background:linear-gradient(90deg,#6cc6ee,#ff7a1a,#e5337a,#6c2bd9)"></div>
-<h1 style="font-family:'Arial Black',Arial,sans-serif;font-size:26px;line-height:1.05;margin:20px 0 18px;text-transform:uppercase">Een Beestig Warme Winter</h1>
-<div style="font-size:16px;line-height:1.55">${body}</div>
-<p style="font-size:12px;color:#6b5f66;border-top:1px solid #f0dccb;padding-top:12px;margin-top:24px">${escapeHtml(FOOTER)}${footerHtml}</p>
-</div></body></html>`;
+  const knop = button?.url
+    ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 20px"><tr><td style="background:${C.yellow};border:3px solid ${C.black};border-radius:999px;box-shadow:4px 4px 0 ${C.black}">
+<a href="${escapeHtml(button.url)}" style="display:inline-block;padding:13px 26px;font-family:${SANS};font-size:17px;font-weight:bold;color:${C.black};text-decoration:none">${escapeHtml(button.label || 'Open de link')} &rarr;</a></td></tr></table>`
+    : '';
+  return `<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head>
+<body style="margin:0;padding:0;background:${C.red}">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.red}"><tr><td align="center" style="padding:28px 14px 36px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:580px">
+<tr><td style="padding:0 6px 16px;font-family:${SERIF};font-size:30px;line-height:1.05;font-weight:900;color:#ffffff">Een <span style="color:${C.yellow}">Beestig</span> Warme Winter</td></tr>
+<tr><td style="background:${C.paper};border:4px solid ${C.black};border-radius:22px;box-shadow:6px 6px 0 ${C.black};padding:26px 24px 10px;font-family:${SANS};font-size:16px;line-height:1.55;color:${C.black}">
+<div style="display:inline-block;background:${C.yellow};border:2px solid ${C.black};border-radius:999px;padding:3px 12px;margin:0 0 18px;font-family:${SANS};font-size:12px;font-weight:bold;letter-spacing:0.06em;text-transform:uppercase">18 &ndash; 22 december &middot; Oude Beestenmarkt</div>
+${at >= 0 ? body.replace('%%KNOP%%', knop) : body + knop}</td></tr>
+<tr><td style="padding:18px 6px 0;font-family:${SANS};font-size:12px;line-height:1.5;color:#ffffff">${escapeHtml(FOOTER)}${footerHtml}</td></tr>
+</table></td></tr></table></body></html>`;
 }
 
-function payload({ to, subject, text, replyTo, headers, footerHtml }) {
+function payload({ to, subject, text, replyTo, headers, footerHtml, button }) {
   return {
     from: process.env.MAIL_FROM,
     to: [to],
     subject,
     text: `${text}\n\n--\n${FOOTER}`,
-    html: toHtml(text, { footerHtml }),
+    html: toHtml(text, { footerHtml, button }),
     reply_to: replyTo || process.env.MAIL_REPLY_TO || undefined,
     headers,
   };
@@ -148,6 +166,7 @@ export function donationThanks({ name, amountCents, projectName, projectSlug, si
   const share = projectSlug === 'warme-pot' ? `${site}/#doneer` : `${site}/actie/${projectSlug}`;
   return {
     subject: 'Bedankt voor je gift, dat is beestig warm!',
+    button: { label: 'Volg de teller', url: `${site}/#doneer` },
     text: `Dag ${name || 'warme gever'},
 
 Bedankt! Je gift van ${euro(amountCents)} voor "${projectName}" is goed aangekomen.
@@ -166,14 +185,15 @@ ${receiptUrl ? `Je betaalbewijs (om af te drukken of als PDF te bewaren, bijvoor
   };
 }
 
-export function registrationConfirmation({ kind, data, site }) {
+export function registrationConfirmation({ kind, data, site, pay = null }) {
   const form = FORMS[kind];
   return {
     subject: `Ontvangen: ${form.title}`,
+    button: pay ? { label: `Betaal nu ${euro(pay.cents)}`, url: pay.url } : null,
     text: `Dag ${data.name || ''},
 
 ${form.confirmation}
-
+${pay ? `\nBetaal hier ${euro(pay.cents)}, dan is je plaats zeker:\n${pay.url}\n\nDe link blijft werken: betaal gerust later via deze mail.\n` : ''}
 Dit hebben we genoteerd:
 ${describe(kind, data)}
 
@@ -190,6 +210,7 @@ export function registrationApproved({ kind, data, site }) {
   const form = FORMS[kind];
   return {
     subject: `Goedgekeurd: ${form.title}`,
+    button: { label: 'Bekijk het programma', url: `${site}/programma` },
     text: `Dag ${data.name || ''},
 
 ${form.approvedText ?? `Goed nieuws: je inschrijving voor "${form.title}" is goedgekeurd.`}
@@ -205,21 +226,43 @@ ${SIGNATURE}`,
   };
 }
 
-export function registrationNotice({ kind, data, site }) {
+export function registrationNotice({ kind, data, site, pay = null }) {
   const form = FORMS[kind];
   return {
     subject: `[Beestig] Nieuw: ${form.title} · ${data.name ?? ''}`,
     text: `Er is een nieuwe inschrijving binnengekomen: ${form.title}.
 
 ${describe(kind, data)}
-${form.approval ? '\nNog goed te keuren: kijk na of dit adres in de buurt ligt. Zet de status in /admin op "bevestigd" om goed te keuren (de buur krijgt dan automatisch een mail), of op "afgehandeld" als het niet klopt.\n' : ''}${form.price ? `\nPrijs: ${form.price}. Stuur een betaallink als dat nodig is.\n` : ''}
+${form.approval ? '\nNog goed te keuren: kijk na of dit adres in de buurt ligt. Zet de status in /admin op "bevestigd" om goed te keuren (de buur krijgt dan automatisch een mail), of op "afgehandeld" als het niet klopt.\n' : ''}${pay ? `\nTe betalen: ${euro(pay.cents)}. De betaallink is automatisch meegestuurd. Na betaling staat de inschrijving vanzelf op "bevestigd" en telt het bedrag mee op de teller.\n` : form.price ? `\nPrijs: ${form.price}. Niets online te betalen voor deze inschrijving.\n` : ''}
 Alle inschrijvingen: ${site}/admin`,
+  };
+}
+
+/** Quiz of bingo: de betaling is binnen, de plaats is zeker. */
+export function ticketPaid({ kind, data, amountCents, site }) {
+  const form = FORMS[kind] ?? { title: 'je inschrijving' };
+  return {
+    subject: `Betaald: ${form.title}`,
+    button: { label: 'Bekijk het programma', url: `${site}/programma` },
+    text: `Dag ${data?.name || ''},
+
+Bedankt! We kregen je betaling van ${euro(amountCents)} voor "${form.title}". Je plaats is zeker.
+
+Dit hebben we genoteerd:
+${describe(kind, data ?? {})}
+
+Het hele bedrag gaat naar het goede doel en telt mee op de teller: ${site}/#doneer
+
+Tot in de kerstserre op de Oude Beestenmarkt! Kan je toch niet komen? Antwoord gewoon op deze mail.
+
+${SIGNATURE}`,
   };
 }
 
 export function actionOnline({ ownerName, projectName, slug, site }) {
   return {
     subject: `Je actie "${projectName}" staat online`,
+    button: { label: 'Bekijk je actiepagina', url: `${site}/actie/${slug}` },
     text: `Dag ${ownerName || ''},
 
 Goed nieuws: je actie "${projectName}" staat online! Dit is je eigen pagina, met een teller die meetelt:
@@ -253,6 +296,7 @@ ${SIGNATURE}`,
 export function loginLink({ link }) {
   return {
     subject: 'Je inloglink voor Een Beestig Warme Winter',
+    button: { label: 'Inloggen', url: link },
     text: `Hallo!
 
 Klik op deze link om in te loggen. Hij werkt één keer en is 20 minuten geldig:
@@ -267,6 +311,7 @@ ${SIGNATURE}`,
 export function subscribeConfirm({ link }) {
   return {
     subject: 'Bevestig je inschrijving op de nieuwsbrief',
+    button: { label: 'Ja, bevestig', url: link },
     text: `Hallo!
 
 Nog één klik en je krijgt het nieuws van Een Beestig Warme Winter: het programma, de line-up, hoeveel we samen ophalen en waar het geld naartoe gaat.

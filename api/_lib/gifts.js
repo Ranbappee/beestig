@@ -192,6 +192,7 @@ export async function donationTotals() {
   const [row] = await query(`select coalesce(sum(${NET}), 0)::int as total_cents,
        coalesce(sum(${NET}) filter (where d.source = 'online'), 0)::int as online_cents,
        coalesce(sum(${NET}) filter (where d.source = 'kassa'), 0)::int as kassa_cents,
+       coalesce(sum(${NET}) filter (where d.source = 'ticket'), 0)::int as ticket_cents,
        (count(*) filter (where d.source = 'online'))::int as online_count,
        coalesce(sum(d.refunded_cents), 0)::int as refunded_cents
      from donations d`);
@@ -199,6 +200,7 @@ export async function donationTotals() {
     totalCents: row.total_cents,
     onlineCents: row.online_cents,
     kassaCents: row.kassa_cents,
+    ticketCents: row.ticket_cents,
     onlineCount: row.online_count,
     refundedCents: row.refunded_cents,
     goalCents: GOAL_CENTS,
