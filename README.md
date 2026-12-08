@@ -156,7 +156,7 @@ Claude heeft 21 tools: overzicht, giften, inschrijvingen, acties, kassa, moderat
 - [ ] Teksten nagekeken en goedgekeurd: programma, artiesten, goede doelen, FAQ.
 - [ ] Stripe live: keys, webhook en een echte testgift (en die terugbetaald).
 - [ ] Resend ingesteld, testmail ontvangen, inloggen getest op de online site.
-- [ ] Domein gekoppeld in Vercel en `SITE_URL` ingevuld. Vervang dan ook `beestig-flame.vercel.app` in de `og:image`-tags en de JSON-LD (`public/*.html`) door het domein.
+- [ ] Domein gekoppeld in Vercel en `SITE_URL` ingevuld. De `og:image`-tags en de JSON-LD (`public/*.html`) staan al op `www.beestig.gent`.
 - [ ] De regel `X-Robots-Tag: noindex` uit `vercel.json` gehaald. Die staat er nu zolang de inhoud niet goedgekeurd is.
 - [ ] QR-codes voor affiches gemaakt via `/admin`, met het definitieve domein.
 - [ ] Shifts voor vrijwilligers ingegeven.

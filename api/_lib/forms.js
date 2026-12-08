@@ -38,7 +38,9 @@ export const NEIGHBOURHOOD_STREETS = [
  * eigen betaallink (api/_lib/tickets.js).
  */
 export const TICKET_LINKS = {
-  bingo: 'https://ticketbalie.com/events/88287f5a-8535-4530-b960-7b0b8dcb8980/event?eventId=a3329637-a166-4e8f-a6db-ff5afcb9fd2c',
+  // Wacht op de juiste prijs: op Ticketbalie kosten 10 rondes € 30, op de site € 25 (08/12). Link:
+  // https://ticketbalie.com/events/88287f5a-8535-4530-b960-7b0b8dcb8980/event?eventId=a3329637-a166-4e8f-a6db-ff5afcb9fd2c
+  bingo: null,
   quiz: 'https://ticketbalie.com/events/88287f5a-8535-4530-b960-7b0b8dcb8980/event?eventId=3d2d8e3b-f51c-4521-ae2d-b3d73af5c4f0',
 };
 

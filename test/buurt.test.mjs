@@ -52,11 +52,10 @@ test('quiz: € 20 per ploeg van maximaal 4; bingo: all-in of per ronde', () => 
   assert.equal(parseRegistration({ ...bingo, ticket: perRonde }, before).data.ticket, perRonde);
 });
 
-test('Ticketbalie: quiz en bingo hebben een link, ook in het formulier', () => {
-  for (const kind of ['quiz', 'bingo']) {
-    assert.match(TICKET_LINKS[kind], /^https:\/\/ticketbalie\.com\//);
-    assert.equal(publicForms(before)[kind].ticketUrl, TICKET_LINKS[kind]);
-  }
+test('Ticketbalie: de quiz heeft een link; de bingo loopt via onze eigen betaling tot de prijs klopt', () => {
+  assert.match(TICKET_LINKS.quiz, /^https:\/\/ticketbalie\.com\//);
+  assert.equal(publicForms(before).quiz.ticketUrl, TICKET_LINKS.quiz);
+  assert.equal(publicForms(before).bingo.ticketUrl, null);
 });
 
 test('vrijwilligers: één of meer dagen, met 8 uur, € 40, maaltijd en drankbonnen', () => {
