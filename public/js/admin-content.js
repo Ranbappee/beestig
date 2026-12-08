@@ -65,7 +65,7 @@ export function renderPosts() {
 
 /* ---------- partners ---------- */
 
-const TIERS = { diamond: 'Diamond', goud: 'Goud', zilver: 'Zilver', brons: 'Brons', partner: 'Partner' };
+const TIERS = { goud: 'Goud', zilver: 'Zilver', brons: 'Brons', partner: 'Partner' };
 
 export function renderPartners() {
   const partners = state.data.partners;

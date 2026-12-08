@@ -177,7 +177,6 @@ function renderNews(posts) {
  * Lege plaatsen blijven "Jouw logo hier", zodat kandidaat-sponsors zien waar ze komen.
  */
 const TIERS = [
-  { tier: 'diamond', name: 'Beestig Diamond', slots: 1, group: 'In samenwerking met' },
   { tier: 'goud', name: 'Beestig Goud', slots: 2, group: 'In samenwerking met' },
   { tier: 'zilver', name: 'Beestig Zilver', slots: 3, group: 'Met dank aan' },
   { tier: 'brons', name: 'Beestig Brons', slots: 4, group: 'Met dank aan' },
@@ -191,7 +190,7 @@ function partnerNode(p) {
 
 const placeholder = (tier) => el('li', { class: 'logo-ph' }, el('a', { href: '#', dataset: { form: 'sponsor' } }, tier === 'brons' ? 'Logo' : 'Jouw logo hier'));
 
-/** Bovenaan en onderaan de site: "In samenwerking met" de Diamond- en Goud-partners, met lege plaatsen zolang er geen zijn. */
+/** Bovenaan en onderaan de site: "In samenwerking met" de Goud-partners, met lege plaatsen zolang er geen zijn. */
 function coworkList(partners) {
   return TIERS.filter((t) => t.group === 'In samenwerking met').flatMap(({ tier, name, slots }) => {
     const mine = partners.filter((p) => p.tier === tier);
@@ -210,7 +209,7 @@ function coworkList(partners) {
 function renderSupporters(partners) {
   const box = $('[data-supporters]');
   if (!box) return;
-  const order = ['diamond', 'goud', 'zilver', 'brons', 'partner'];
+  const order = ['goud', 'zilver', 'brons', 'partner'];
   const sorted = [...partners].sort((a, b) => order.indexOf(a.tier) - order.indexOf(b.tier));
   const make = () => [
     ...sorted.map((p) => el('li', { class: `slide tier-${p.tier}` }, partnerNode(p))),
@@ -246,10 +245,9 @@ function renderPartners(partners) {
   $$('[data-cowork] .cowork-logos').forEach((node) => node.replaceChildren(...coworkList(partners)));
   renderSupporters(partners);
 
-  // Advertentieplek midden op de pagina (Diamond en Goud): zolang er geen eigen advertentie staat,
-  // hun logo's met link, Diamond eerst.
-  const adPartners = [...partners.filter((p) => p.tier === 'diamond'), ...partners.filter((p) => p.tier === 'goud')];
-  const ad = $('[data-ad-diamond]');
+  // Advertentieplek midden op de pagina (Goud): zolang er geen eigen advertentie staat, hun logo's met link.
+  const adPartners = partners.filter((p) => p.tier === 'goud');
+  const ad = $('[data-ad-goud]');
   if (adPartners.length && ad?.querySelector('.ad-ph')) {
     ad.replaceChildren(el('p', { class: 'ad-label' }, 'In samenwerking met'), ...adPartners.map((p) => el('div', { class: 'ad-partner' }, partnerNode(p))));
   }

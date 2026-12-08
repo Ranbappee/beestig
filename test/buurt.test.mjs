@@ -98,12 +98,12 @@ test('grondplan: het nieuwe plan van Communicatie, liggend en voor gsm', () => {
   assert.doesNotMatch(home, /<svg class="plan"/);
 });
 
-test('sponsors: Diamond en Goud "in samenwerking met" bovenaan, de rest "met dank aan"', () => {
+test('sponsors: Goud "in samenwerking met" bovenaan, de rest "met dank aan"; geen Diamond meer', () => {
   const top = home.match(/<section class="cowork-band" data-cowork[^>]*>([\s\S]*?)<\/section>/);
   assert.ok(top, 'band bovenaan gevonden');
   assert.ok(home.indexOf('cowork-band') < home.indexOf('id="programma"'), 'band staat bovenaan');
   assert.match(top[1], /In samenwerking met/);
-  assert.equal((top[1].match(/tier-diamond/g) ?? []).length, 1);
+  assert.doesNotMatch(home, /diamond/i);
   assert.equal((top[1].match(/tier-goud/g) ?? []).length, 2);
   assert.match(home, /<h3 class="wall-group">Met dank aan<\/h3>\s*<div class="partner-tier tier-zilver">/);
   assert.doesNotMatch(home, /Mogelijk gemaakt door/);
@@ -127,15 +127,15 @@ test('iets doen op het plein: wat, welke dag, pas definitief na goedkeuring', ()
   assert.match(home, /data-form="plein"/);
 });
 
-test('advertentieplek voor de Diamond-sponsor midden op de pagina', () => {
-  const ad = home.indexOf('data-ad-diamond');
+test('advertentieplek voor de Goud-sponsors midden op de pagina', () => {
+  const ad = home.indexOf('data-ad-goud');
   assert.ok(ad > home.indexOf('id="grondplan"') && ad < home.indexOf('id="sponsors"'));
 });
 
-test('programma: mede mogelijk gemaakt door Diamond en Goud; band met steuners bij het goede doel', () => {
+test('programma: mede mogelijk gemaakt door Goud; band met steuners bij het goede doel', () => {
   const prog = home.slice(home.indexOf('id="programma"'), home.indexOf('id="grondplan"'));
   assert.match(prog, /Mede mogelijk gemaakt door/);
-  assert.match(prog, /tier-diamond/);
+  assert.match(prog, /tier-goud/);
   const cause = home.slice(home.indexOf('id="goede-doel"'), home.indexOf('id="doel-titel"'));
   assert.match(cause, /data-supporters/);
   assert.match(cause, /Zij steunen al/);
