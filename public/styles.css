@@ -1013,6 +1013,7 @@ html:has(.prog-days) { scroll-padding-top: 84px; }
 .ad-ph:hover { color: var(--orange-dark); }
 .ad-diamond img { display: block; width: 100%; max-width: 1100px; height: auto; margin-inline: auto; border-radius: var(--radius); }
 .ad-partner img { max-height: 140px; width: auto; border-radius: 0; }
+.ad-partner + .ad-partner { margin-top: 18px; }
 @media (max-width: 600px) { .ad-ph { aspect-ratio: 2 / 1; } }
 
 .plein-ask { margin-top: 28px; padding: 18px 20px; border-left: 3px solid var(--orange); background: rgb(255 255 255 / 55%); border-radius: 0 var(--radius) var(--radius) 0; }
@@ -1246,7 +1247,8 @@ main.wrap.page, main.wrap > .section {
 .page h1 .big { background: none; color: var(--red-dark); -webkit-text-fill-color: currentColor; font-stretch: 100%; }
 .page-hero h1, .page-hero .page h1 { color: #fff; }
 .page-hero h1 .big { color: var(--yellow); }
-.prog-day { --c1: var(--red-dark); --c2: var(--green); --soft: #fff6d9; border: 3px solid var(--black); box-shadow: 5px 5px 0 var(--black); }
+.prog-day { --c1: var(--red-dark); --c2: var(--green); --soft: #fff6d9; border: 3px solid var(--black); box-shadow: 5px 5px 0 var(--black); padding: clamp(16px, 3vw, 32px); }
+.per-cafe-list li { align-content: start; }
 .prog-day[data-hue] { --c1: var(--red-dark); --c2: var(--green); --soft: #fff6d9; }
 .prog-day[data-hue="1"], .prog-day[data-hue="3"] { --c1: #1d6b45; --c2: var(--red); --soft: #e6f5ec; }
 .prog-day-zero { --c1: var(--red-dark); --c2: var(--green); --soft: #fff6d9; border: 3px dashed var(--black); box-shadow: none; }
