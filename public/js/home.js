@@ -283,6 +283,8 @@ if (today < '2026-12-18') {
 } else {
   countdown.textContent = 'Bedankt voor de warme winter! De teller loopt nog even door.';
 }
+const zero = $(`.day-zero[data-date="${today}"]`);
+if (zero) zero.classList.add('is-today');
 $(`[data-chip="${today}"]`)?.classList.add('is-today');
 
 /* ---------- programma-carrousel: knoppen en dagchips schuiven horizontaal ---------- */
