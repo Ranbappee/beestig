@@ -1143,6 +1143,10 @@ h3, .h3 { font-family: var(--display); font-weight: 800; letter-spacing: 0; }
 .nav-links a:not(.pill)::after { background: var(--yellow); }
 .nav-links .pill { background: var(--yellow); color: var(--black); border: 3px solid var(--black); }
 .nav-links .pill:hover { background: #fff; color: var(--black); }
+.nav-links .pill-sponsor { background: #fff; }
+.nav-links .pill-sponsor:hover { background: var(--yellow); }
+@media (max-width: 960px) { .nav-links { flex-wrap: nowrap; gap: 8px; } .nav-links .pill { white-space: nowrap; } }
+@media (max-width: 400px) { .nav-links .pill { padding: 0.4em 0.8em; } }
 
 .hero-brand { color: #fff; }
 .hero-brand img { filter: brightness(0) invert(1); }
