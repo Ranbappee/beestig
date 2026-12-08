@@ -39,7 +39,7 @@ export const NEIGHBOURHOOD_STREETS = [
  */
 export const TICKET_LINKS = {
   bingo: null,
-  quiz: 'https://ticketbalie.com/events/331c2c64-c1d8-4ae2-8ead-679de88996c3/event?eventId=4c547b92-5c2e-4c2a-97ec-8aeb42241f0a',
+  quiz: 'https://ticketbalie.com/events/88287f5a-8535-4530-b960-7b0b8dcb8980/event?eventId=3d2d8e3b-f51c-4521-ae2d-b3d73af5c4f0',
 };
 
 export const FORMS = {
