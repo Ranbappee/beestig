@@ -246,11 +246,12 @@ function renderPartners(partners) {
   $$('[data-cowork] .cowork-logos').forEach((node) => node.replaceChildren(...coworkList(partners)));
   renderSupporters(partners);
 
-  // Advertentieplek midden op de pagina: zolang er geen eigen advertentie staat, het logo van de Diamond-partner.
-  const diamond = partners.find((p) => p.tier === 'diamond');
+  // Advertentieplek midden op de pagina (Diamond en Goud): zolang er geen eigen advertentie staat,
+  // hun logo's met link, Diamond eerst.
+  const adPartners = [...partners.filter((p) => p.tier === 'diamond'), ...partners.filter((p) => p.tier === 'goud')];
   const ad = $('[data-ad-diamond]');
-  if (diamond && ad?.querySelector('.ad-ph')) {
-    ad.replaceChildren(el('p', { class: 'ad-label' }, 'In samenwerking met'), el('div', { class: 'ad-partner' }, partnerNode(diamond)));
+  if (adPartners.length && ad?.querySelector('.ad-ph')) {
+    ad.replaceChildren(el('p', { class: 'ad-label' }, 'In samenwerking met'), ...adPartners.map((p) => el('div', { class: 'ad-partner' }, partnerNode(p))));
   }
 }
 
