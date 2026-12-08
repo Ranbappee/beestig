@@ -81,17 +81,17 @@ export const FORMS = {
   },
   bingo: {
     title: 'Xmas Bingo',
-    intro: 'Maandag 21 december, van 19 tot 22 uur. 10 rondes, met prijzen. Kies: € 30 per persoon all-in voor alle 10 rondes (vooraf online betalen), of € 3 per ronde (ter plaatse betalen). Alles gaat naar het goede doel.',
+    intro: 'Maandag 21 december, van 19 tot 22 uur. 10 rondes, met prijzen. Kies: € 25 per persoon all-in voor alle 10 rondes (vooraf online betalen), of € 3 per ronde (ter plaatse betalen). Alles gaat naar het goede doel.',
     closes: '2026-12-21T16:00:00+01:00',
-    price: '€ 30 per persoon all-in (10 rondes) of € 3 per ronde',
+    price: '€ 25 per persoon all-in (10 rondes) of € 3 per ronde',
     ticketUrl: TICKET_LINKS.bingo,
     confirmation:
-      'We hebben je genoteerd voor de Xmas Bingo op maandag 21 december om 19 uur. Koos je all-in (€ 30 per persoon)? Betaal dan meteen via de knop, of later via de betaallink in je mail. Je plaats is zeker zodra je betaald hebt. Koos je per ronde (€ 3)? Dan betaal je ter plaatse. De plaatsen zijn beperkt en buren krijgen voorrang.',
+      'We hebben je genoteerd voor de Xmas Bingo op maandag 21 december om 19 uur. Koos je all-in (€ 25 per persoon)? Betaal dan meteen via de knop, of later via de betaallink in je mail. Je plaats is zeker zodra je betaald hebt. Koos je per ronde (€ 3)? Dan betaal je ter plaatse. De plaatsen zijn beperkt en buren krijgen voorrang.',
     fields: {
       name,
       email,
       people: { label: 'Met hoeveel kom je?', int: [1, 8], required: true },
-      ticket: { label: 'Hoe speel je?', choice: ['All-in: 10 rondes voor € 30 per persoon, vooraf online betalen', 'Per ronde: € 3, ter plaatse betalen'], required: true },
+      ticket: { label: 'Hoe speel je?', choice: ['All-in: 10 rondes voor € 25 per persoon, vooraf online betalen', 'Per ronde: € 3, ter plaatse betalen'], required: true },
       neighbour,
       newsletter,
     },

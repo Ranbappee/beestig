@@ -47,7 +47,7 @@ test('quiz: € 20 per ploeg van maximaal 4; bingo: all-in of per ronde', () => 
   const bingo = { kind: 'bingo', name: 'A', email: 'a@b.be', people: 2 };
   assert.match(parseRegistration(bingo, before).error, /Hoe speel je/);
   const [allIn, perRonde] = FORMS.bingo.fields.ticket.choice;
-  assert.match(allIn, /10 rondes.*€ 30/);
+  assert.match(allIn, /10 rondes.*€ 25/);
   assert.match(perRonde, /€ 3/);
   assert.equal(parseRegistration({ ...bingo, ticket: perRonde }, before).data.ticket, perRonde);
 });

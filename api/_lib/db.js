@@ -167,7 +167,7 @@ const SCHEMA = [
   `insert into program_items (id, day, starts, ends, title, description, link, link_label, highlight, sort) values
      ('vr-afterwork', '2026-12-18', '16:00', '', 'Afterwork in de Beestig Wünderbar', 'We trappen af met onze partners en sponsors.', '', '', false, 10),
      ('vr-verzoek', '2026-12-18', '16:00', '24:00', 'Verzoeknummertjes', 'De DJ draait je verzoeknummertjes voor het goede doel.', 'project:verzoeknummer', 'Vraag er een aan', false, 20),
-     ('za-brunch', '2026-12-19', '11:00', '14:00', 'Kerstbrunch voor de buurt', 'Met vrije bijdrage. Inschrijven tot 16 december.', 'form:brunch', 'Schrijf je in', false, 10),
+     ('za-brunch', '2026-12-19', '11:00', '14:00', 'Kerstbrunch voor de buurt', 'Gratis, voor buren. Inschrijven tot 16 december.', 'form:brunch', 'Schrijf je in', false, 10),
      ('za-openair', '2026-12-19', '16:00', '23:00', 'Xmas Open Air', 'Met ''t Kanon x Amigo, Charlatan, Bolis Pupul en Lucky Tree.', '', '', true, 20),
      ('zo-bazaar', '2026-12-20', '13:00', '15:00', 'Grime en animatie', 'Voor de kleintjes.', '', '', false, 30),
      ('zo-disco', '2026-12-20', '15:00', '', 'Kinderdisco', '', '', '', false, 40),
