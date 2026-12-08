@@ -116,7 +116,7 @@ export const TOOLS = [
   {
     name: 'add_cash_entry',
     title: 'Kassa ingeven',
-    description: 'Voeg geld toe dat ter plekke binnenkwam (5% van bar en food, donatievarken, quiz, bingo, soep...). Telt mee op de teller.',
+    description: 'Voeg geld toe dat ter plekke binnenkwam (5% van bar en food, cash aan de bar, quiz, bingo, soep...). Telt mee op de teller.',
     inputSchema: schema(
       { label: str('Omschrijving, bv. "Bar 5% vrijdag"'), amount_eur: num('Bedrag in euro', { minimum: 0.01 }), project: str('Voor welke actie (slug, standaard warme-pot)') },
       ['label', 'amount_eur'],
