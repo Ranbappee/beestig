@@ -14,7 +14,7 @@ import { sendMail, ticketPaid } from './mail.js';
 
 export const TICKET_PROJECT = 'warme-pot';
 export const QUIZ_CENTS = 2000; // per ploeg
-export const BINGO_ALL_IN_CENTS = 2500; // per persoon
+export const BINGO_ALL_IN_CENTS = 3000; // per persoon
 
 /** Wat moet deze inschrijving online betalen? Null = niets (bv. bingo per ronde, ter plaatse). */
 export function ticketPrice(kind, data) {
