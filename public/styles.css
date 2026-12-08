@@ -1013,6 +1013,7 @@ html:has(.prog-days) { scroll-padding-top: 84px; }
 .ad-ph:hover { color: var(--orange-dark); }
 .ad-diamond img { display: block; width: 100%; max-width: 1100px; height: auto; margin-inline: auto; border-radius: var(--radius); }
 .ad-partner img { max-height: 140px; width: auto; border-radius: 0; }
+.ad-partner + .ad-partner { margin-top: 18px; }
 @media (max-width: 600px) { .ad-ph { aspect-ratio: 2 / 1; } }
 
 .plein-ask { margin-top: 28px; padding: 18px 20px; border-left: 3px solid var(--orange); background: rgb(255 255 255 / 55%); border-radius: 0 var(--radius) var(--radius) 0; }
