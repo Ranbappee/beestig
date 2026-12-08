@@ -222,6 +222,7 @@ function renderSupporters(partners) {
 
 function renderPartners(partners) {
   if (!partners.length) return;
+  $('#partners').hidden = false;
   let group = null;
   $('#partners').replaceChildren(
     ...TIERS.flatMap(({ tier, name, slots, group: g }) => {
@@ -249,6 +250,7 @@ function renderPartners(partners) {
   const adPartners = partners.filter((p) => p.tier === 'goud');
   const ad = $('[data-ad-goud]');
   if (adPartners.length && ad?.querySelector('.ad-ph')) {
+    ad.hidden = false;
     ad.replaceChildren(el('p', { class: 'ad-label' }, 'In samenwerking met'), ...adPartners.map((p) => el('div', { class: 'ad-partner' }, partnerNode(p))));
   }
 }
