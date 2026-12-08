@@ -6,15 +6,15 @@ import { BINGO_ALL_IN_CENTS, payLink, payLinkFor, processTicketSession, QUIZ_CEN
 
 const [allIn, perRonde] = FORMS.bingo.fields.ticket.choice;
 
-test('betaallink: quiz € 20 per ploeg, bingo all-in € 30 per persoon, per ronde niets', () => {
+test('betaallink: quiz € 20 per ploeg, bingo all-in € 25 per persoon, per ronde niets', () => {
   assert.equal(QUIZ_CENTS, 2000);
-  assert.equal(BINGO_ALL_IN_CENTS, 3000);
+  assert.equal(BINGO_ALL_IN_CENTS, 2500);
   assert.equal(ticketPrice('quiz', { people: 4 }).cents, 2000);
-  assert.equal(ticketPrice('bingo', { ticket: allIn, people: 3 }).cents, 9000);
+  assert.equal(ticketPrice('bingo', { ticket: allIn, people: 3 }).cents, 7500);
   assert.equal(ticketPrice('bingo', { ticket: allIn, people: 3 }).quantity, 3);
   assert.equal(ticketPrice('bingo', { ticket: perRonde, people: 3 }), null);
   assert.equal(ticketPrice('brunch', { people: 2 }), null);
-  assert.match(allIn, /€ 30 per persoon/);
+  assert.match(allIn, /€ 25 per persoon/);
 });
 
 test('betaallink: wijst naar onze eigen site en vervalt dus niet', () => {
