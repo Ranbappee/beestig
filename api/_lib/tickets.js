@@ -28,17 +28,10 @@ export function ticketPrice(kind, data) {
 
 export const payLink = (site, id) => `${site}/api/register?betaal=${encodeURIComponent(id)}`;
 
-/**
- * Betaallink voor een nieuwe inschrijving, alleen als online betalen kan.
- * Staat er een Ticketbalie-link in forms.js (TICKET_LINKS), dan gaat die voor: dan betaalt men
- * daar en maakt de site zelf geen betaling aan (en zet ze de inschrijving dus ook niet vanzelf op "bevestigd").
- */
+/** Betaallink voor een nieuwe inschrijving, alleen als online betalen kan. */
 export function payLinkFor(kind, data, id, site) {
   const price = ticketPrice(kind, data);
-  if (!price) return null;
-  const ticketbalie = FORMS[kind]?.ticketUrl;
-  if (ticketbalie) return { url: ticketbalie, cents: price.cents, ticketbalie: true };
-  return getStripe() ? { url: payLink(site, id), cents: price.cents } : null;
+  return price && getStripe() ? { url: payLink(site, id), cents: price.cents } : null;
 }
 
 const ID = /^[A-Za-z0-9_-]{6,80}$/;
@@ -57,9 +50,6 @@ export async function startTicketPayment(id, site) {
   if (reg.status === 'wachtlijst') return done('fout=wachtlijst');
   const price = ticketPrice(reg.kind, reg.data);
   if (!price) return done('fout=niets');
-  // Kwam er intussen een Ticketbalie-link bij? Dan stuurt ook een oude betaallink daarheen.
-  const ticketbalie = FORMS[reg.kind]?.ticketUrl;
-  if (ticketbalie) return { redirect: ticketbalie };
   const stripe = getStripe();
   if (!stripe) return done('fout=dicht');
 
