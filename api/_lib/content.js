@@ -98,7 +98,7 @@ export async function saveProgramDay(day, body) {
 
 /* ---------- partners en sponsors ---------- */
 
-export const TIERS = ['diamond', 'goud', 'zilver', 'brons', 'partner'];
+export const TIERS = ['goud', 'zilver', 'brons', 'partner'];
 const LOGO_TYPES = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' };
 const MAX_LOGO_BYTES = 400 * 1024;
 
@@ -112,7 +112,8 @@ export async function listPartners({ activeOnly = true } = {}) {
   return rows.map((p) => ({
     id: p.id,
     name: p.name,
-    tier: p.tier,
+    // Diamond bestaat niet meer (08/12): een oude Diamond-partner telt als Goud.
+    tier: p.tier === 'diamond' ? 'goud' : p.tier,
     url: p.url,
     sort: p.sort,
     active: p.active,

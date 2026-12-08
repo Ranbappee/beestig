@@ -124,9 +124,9 @@
 
   <main id="main">
 
-    <!-- ============ IN SAMENWERKING MET (Beestig Diamond groot, Beestig Goud eronder) ============
-         Over de volle breedte van het scherm. Wordt automatisch gevuld vanuit /admin → Partners (pakket Diamond en Goud). -->
-    <section class="cowork-band" data-cowork aria-label="In samenwerking met"><p class="cowork-label">In samenwerking met</p><ul class="cowork-logos"><li class="logo-ph tier-diamond"><a href="#sponsors"><strong>Beestig Diamond</strong><span>Jouw logo hier</span></a></li><li class="logo-ph tier-goud"><a href="#sponsors"><strong>Beestig Goud</strong><span>Jouw logo hier</span></a></li><li class="logo-ph tier-goud"><a href="#sponsors"><strong>Beestig Goud</strong><span>Jouw logo hier</span></a></li></ul></section>
+    <!-- ============ IN SAMENWERKING MET (de twee Beestig Goud-partners, groot) ============
+         Over de volle breedte van het scherm. Wordt automatisch gevuld vanuit /admin → Partners (pakket Goud). -->
+    <section class="cowork-band" data-cowork aria-label="In samenwerking met"><p class="cowork-label">In samenwerking met</p><ul class="cowork-logos"><li class="logo-ph tier-goud"><a href="#sponsors"><strong>Beestig Goud</strong><span>Jouw logo hier</span></a></li><li class="logo-ph tier-goud"><a href="#sponsors"><strong>Beestig Goud</strong><span>Jouw logo hier</span></a></li></ul></section>
 
     <!-- ============ WAT IS HET ============ -->
     <section class="section wrap" id="over" aria-labelledby="over-titel">
@@ -176,7 +176,7 @@
         <p class="intro">De toegang is gratis. Elke dag stelt een van de vier organisaties zich voor. Het programma groeit nog: kom gerust terug.</p>
         <p class="intro small">Op de <a href="/programma">programmapagina</a> zie je per dag ook wat er bij elk café te doen is, en welk goed doel die dag in de kijker staat.</p>
       </div>
-      <section class="cowork-band cowork-compact" data-cowork aria-label="Mede mogelijk gemaakt door"><p class="cowork-label">Mede mogelijk gemaakt door</p><ul class="cowork-logos"><li class="logo-ph tier-diamond"><a href="#sponsors"><strong>Beestig Diamond</strong><span>Jouw logo hier</span></a></li><li class="logo-ph tier-goud"><a href="#sponsors"><strong>Beestig Goud</strong><span>Jouw logo hier</span></a></li><li class="logo-ph tier-goud"><a href="#sponsors"><strong>Beestig Goud</strong><span>Jouw logo hier</span></a></li></ul></section>
+      <section class="cowork-band cowork-compact" data-cowork aria-label="Mede mogelijk gemaakt door"><p class="cowork-label">Mede mogelijk gemaakt door</p><ul class="cowork-logos"><li class="logo-ph tier-goud"><a href="#sponsors"><strong>Beestig Goud</strong><span>Jouw logo hier</span></a></li><li class="logo-ph tier-goud"><a href="#sponsors"><strong>Beestig Goud</strong><span>Jouw logo hier</span></a></li></ul></section>
 
       <div class="day-zero" data-date="2026-12-17" data-reveal>
         <p class="day-date"><span class="day-num">17</span><span class="day-wd">donderdag<br>dag 0</span></p>
@@ -268,14 +268,14 @@
       </dl>
     </section>
 
-    <!-- ============ ADVERTENTIE BEESTIG DIAMOND EN GOUD ============ -->
-    <!-- PLAATSHOUDER advertenties van de Diamond- en Goud-sponsors, midden op de pagina.
-         Zodra er een Diamond- of Goud-partner is (in /admin → Partners), toont de site hier automatisch zijn logo met link.
+    <!-- ============ ADVERTENTIE BEESTIG GOUD ============ -->
+    <!-- PLAATSHOUDER advertenties van de Goud-sponsors, midden op de pagina.
+         Zodra er een Goud-partner is (in /admin → Partners), toont de site hier automatisch zijn logo met link.
          Een echte advertentie (beeld van 1600 × 400 pixels, liggend) zet je in public/img/ en vervang je hieronder door:
-         <a href="https://…" rel="noopener sponsored" target="_blank"><img src="/img/advertentie-diamond.jpg" width="1600" height="400" alt="…"></a> -->
-    <aside class="section-tight wrap ad-diamond" aria-label="Advertenties van onze sponsors" data-ad-diamond data-reveal>
+         <a href="https://…" rel="noopener sponsored" target="_blank"><img src="/img/advertentie-goud.jpg" width="1600" height="400" alt="…"></a> -->
+    <aside class="section-tight wrap ad-goud" aria-label="Advertenties van onze sponsors" data-ad-goud data-reveal>
       <p class="ad-label">In samenwerking met</p>
-      <a class="ad-ph" href="#sponsors"><strong>Advertentie Beestig Diamond en Goud</strong><span>Jouw boodschap hier, midden op de site. Bekijk de sponsorpakketten.</span></a>
+      <a class="ad-ph" href="#sponsors"><strong>Advertentie Beestig Goud</strong><span>Jouw boodschap hier, midden op de site. Bekijk de sponsorpakketten.</span></a>
     </aside>
 
     <!-- ============ ETEN & DRINKEN ============ -->
@@ -634,7 +634,6 @@
             <li>Beestig Brons</li>
             <li>Beestig Zilver</li>
             <li>Beestig Goud</li>
-            <li>Beestig Diamond</li>
           </ul>
         </div>
         <p class="cta-row center"><button class="btn btn-warm btn-big" type="button" data-form="sponsor">Ik wil sponsoren</button></p>
@@ -642,10 +641,6 @@
              Echte partners geef je in via /admin → Partners; ze vullen de plaatsen van hun pakket (zie renderPartners in js/home.js). -->
         <div class="partner-wall sponsor-wall" id="partners">
           <h3 class="wall-group">In samenwerking met</h3>
-          <div class="partner-tier tier-diamond">
-            <p class="kicker">Beestig Diamond</p>
-            <ul class="partner-logos"><li class="logo-ph"><a href="#" data-form="sponsor">Jouw logo hier</a></li></ul>
-          </div>
           <div class="partner-tier tier-goud">
             <p class="kicker">Beestig Goud</p>
             <ul class="partner-logos"><li class="logo-ph"><a href="#" data-form="sponsor">Jouw logo hier</a></li><li class="logo-ph"><a href="#" data-form="sponsor">Jouw logo hier</a></li></ul>
@@ -795,8 +790,8 @@
         <p><a class="btn btn-warm" href="#doneer">Geef nu</a></p>
       </div>
     </div>
-    <!-- PLAATSHOUDERS "In samenwerking met" onderaan de pagina: Beestig Diamond en Beestig Goud. -->
-    <div class="wrap footer-presenting" data-cowork><span>In samenwerking met</span><ul class="cowork-logos"><li class="logo-ph tier-diamond"><a href="#sponsors"><strong>Beestig Diamond</strong><span>Jouw logo hier</span></a></li><li class="logo-ph tier-goud"><a href="#sponsors"><strong>Beestig Goud</strong><span>Jouw logo hier</span></a></li><li class="logo-ph tier-goud"><a href="#sponsors"><strong>Beestig Goud</strong><span>Jouw logo hier</span></a></li></ul></div>
+    <!-- PLAATSHOUDERS "In samenwerking met" onderaan de pagina: Beestig Goud. -->
+    <div class="wrap footer-presenting" data-cowork><span>In samenwerking met</span><ul class="cowork-logos"><li class="logo-ph tier-goud"><a href="#sponsors"><strong>Beestig Goud</strong><span>Jouw logo hier</span></a></li><li class="logo-ph tier-goud"><a href="#sponsors"><strong>Beestig Goud</strong><span>Jouw logo hier</span></a></li></ul></div>
     <p class="wrap credits">Logo: Dekenij Beestig. Foto's van Beestig op de Gentse Feesten: JVB Photography. Foto's van de Oude Beestenmarkt en van Café Copain: Café Copain. Foto's van CLAW: CLAW. Foto's van Café Guido: Café Guido. Schilderij van de Oude Beestenmarkt (19de eeuw): anoniem, Beeldbank Stad Gent, publiek domein (<a href="https://commons.wikimedia.org/wiki/File:Schilderij_van_de_Oude_Beestenmarkt_in_de_19e_eeuw.jpg" rel="noopener" target="_blank">Wikimedia Commons</a>). Foto 1886: anoniem, Beeldbank Stad Gent, publiek domein (<a href="https://commons.wikimedia.org/wiki/File:In_het_Gouden_Schip_en_caf%C3%A9_Au_Nouveau_Miroir_Estaminet_in_1886.jpg" rel="noopener" target="_blank">Wikimedia Commons</a>). Foto van het plein in 2025: Kobe9k, publiek domein (<a href="https://commons.wikimedia.org/wiki/File:De_Oude_Beestenmarkt.jpg" rel="noopener" target="_blank">Wikimedia Commons</a>). Foto van de gevel van BarBroos: Kobe9k, publiek domein (<a href="https://commons.wikimedia.org/wiki/File:De_graffitimuur_van_Bar_Broos_in_April_2025.jpg" rel="noopener" target="_blank">Wikimedia Commons</a>). Lettertype: Archivo (SIL Open Font License).</p>
   </footer>
 
