@@ -1308,7 +1308,7 @@ main.wrap.page, main.wrap > .section {
 .footer-presenting .brand-small .brand-fill a { padding: 0; }
 @media (max-width: 640px) { .brand-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .per-cafe:not(:has(.per-cafe-goal)) { grid-template-columns: 1fr; }
-.supporters-track .slide-fixed a { display: block; width: 85%; height: 90px; }
+.supporters-track .slide-fixed a, .supporters-track .slide-fixed > span { display: block; width: 85%; height: 90px; }
 .supporters-track .slide-fixed img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; }
 .brand-logos.brand-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 1300px; }
 .footer-presenting .brand-small { grid-template-columns: repeat(5, minmax(0, 72px)); }
@@ -1317,3 +1317,5 @@ main.wrap.page, main.wrap > .section {
 .days .day, .day[data-hue] { background: #EDD64A; --soft: #f6e98f; }
 .day .day-foot { border-top-color: rgb(29 29 27 / 35%); color: var(--black, #1d1d1b); }
 .day-wd, .day-more { color: var(--red-dark); }
+.supporters-track .slide-dark { background: #1d1d1b; }
+.supporters-track { animation-duration: 90s; }
