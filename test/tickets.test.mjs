@@ -98,3 +98,21 @@ test('betaallink: wie op de wachtlijst staat, kan niet betalen', async () => {
   );
   assert.equal(redirect, 'https://x/betaald?fout=wachtlijst');
 });
+
+test('Ticketbalie-link gaat voor op de eigen betaallink', async () => {
+  const { FORMS } = await import('../api/_lib/forms.js');
+  const { payLinkFor } = await import('../api/_lib/tickets.js');
+  const { registrationConfirmation, registrationNotice } = await import('../api/_lib/mail.js');
+  const before = FORMS.quiz.ticketUrl;
+  FORMS.quiz.ticketUrl = 'https://ticketbalie.example/quiz';
+  try {
+    const pay = payLinkFor('quiz', { people: 4 }, 'abc-123', 'https://x');
+    assert.equal(pay.url, 'https://ticketbalie.example/quiz');
+    assert.equal(pay.ticketbalie, true);
+    const mail = registrationConfirmation({ kind: 'quiz', data: { name: 'An', team: 'B', people: 4 }, site: 'https://x', pay });
+    assert.equal(mail.button.label, 'Betaal via Ticketbalie');
+    assert.match(registrationNotice({ kind: 'quiz', data: { name: 'An' }, site: 'https://x', pay }).text, /Kijk in Ticketbalie/);
+  } finally {
+    FORMS.quiz.ticketUrl = before;
+  }
+});

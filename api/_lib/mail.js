@@ -189,7 +189,7 @@ export function registrationConfirmation({ kind, data, site, pay = null }) {
   const form = FORMS[kind];
   return {
     subject: `Ontvangen: ${form.title}`,
-    button: pay ? { label: `Betaal nu ${euro(pay.cents)}`, url: pay.url } : null,
+    button: pay ? { label: pay.ticketbalie ? 'Betaal via Ticketbalie' : `Betaal nu ${euro(pay.cents)}`, url: pay.url } : null,
     text: `Dag ${data.name || ''},
 
 ${form.confirmation}
@@ -233,7 +233,7 @@ export function registrationNotice({ kind, data, site, pay = null }) {
     text: `Er is een nieuwe inschrijving binnengekomen: ${form.title}.
 
 ${describe(kind, data)}
-${form.approval ? '\nNog goed te keuren: kijk na of dit adres in de buurt ligt. Zet de status in /admin op "bevestigd" om goed te keuren (de buur krijgt dan automatisch een mail), of op "afgehandeld" als het niet klopt.\n' : ''}${pay ? `\nTe betalen: ${euro(pay.cents)}. De betaallink is automatisch meegestuurd. Na betaling staat de inschrijving vanzelf op "bevestigd" en telt het bedrag mee op de teller.\n` : form.price ? `\nPrijs: ${form.price}. Niets online te betalen voor deze inschrijving.\n` : ''}
+${form.approval ? '\nNog goed te keuren: kijk na of dit adres in de buurt ligt. Zet de status in /admin op "bevestigd" om goed te keuren (de buur krijgt dan automatisch een mail), of op "afgehandeld" als het niet klopt.\n' : ''}${pay ? `\nTe betalen: ${euro(pay.cents)}. ${pay.ticketbalie ? 'De deelnemer kreeg de Ticketbalie-link. Kijk in Ticketbalie of er betaald is en zet de status hier dan op "bevestigd".' : 'De betaallink is automatisch meegestuurd. Na betaling staat de inschrijving vanzelf op "bevestigd" en telt het bedrag mee op de teller.'}\n` : form.price ? `\nPrijs: ${form.price}. Niets online te betalen voor deze inschrijving.\n` : ''}
 Alle inschrijvingen: ${site}/admin`,
   };
 }

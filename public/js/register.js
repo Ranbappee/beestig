@@ -119,7 +119,7 @@ function render(dialog, kind) {
         spec.approval ? el('p', { class: 'approval-note' }, el('strong', {}, 'Nog niet definitief. '), 'Je krijgt een mail zodra de organisatie je inschrijving goedkeurt.') : null,
         el('p', {}, spec.confirmation),
         pay?.url
-          ? el('p', { class: 'pay-now' }, el('a', { class: 'btn btn-warm', href: pay.url }, `Betaal nu ${new Intl.NumberFormat('nl-BE', { style: 'currency', currency: 'EUR' }).format(pay.cents / 100)}`), ' ', el('span', { class: 'small' }, 'Of later, via de link in je mail.'))
+          ? el('p', { class: 'pay-now' }, el('a', { class: 'btn btn-warm', href: pay.url }, pay.ticketbalie ? 'Betaal via Ticketbalie' : `Betaal nu ${new Intl.NumberFormat('nl-BE', { style: 'currency', currency: 'EUR' }).format(pay.cents / 100)}`), ' ', el('span', { class: 'small' }, 'Of later, via de link in je mail.'))
           : null,
         el(
           'p',
@@ -147,7 +147,7 @@ function render(dialog, kind) {
     spec.price ? el('p', { class: 'price-note' }, el('strong', {}, 'Prijs: '), spec.price) : null,
     // Ticketbalie: zodra er een ticketlink is (api/_lib/forms.js → TICKET_LINKS), kan je meteen betalen.
     spec.ticketUrl
-      ? el('p', {}, el('a', { class: 'btn btn-warm', href: spec.ticketUrl, target: '_blank', rel: 'noopener' }, 'Betaal meteen via Ticketbalie'), ' ', el('span', { class: 'small' }, 'of schrijf je hieronder in, dan sturen we een betaallink.'))
+      ? el('p', {}, el('a', { class: 'btn btn-warm', href: spec.ticketUrl, target: '_blank', rel: 'noopener' }, 'Betaal meteen via Ticketbalie'), ' ', el('span', { class: 'small' }, 'of schrijf je hieronder in: dan krijg je de link ook per mail.'))
       : null,
     form,
   ];
