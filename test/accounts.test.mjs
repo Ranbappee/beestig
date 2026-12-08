@@ -15,7 +15,7 @@ test('geknoeide, verlopen of vreemde sessies worden geweigerd', () => {
   const [id, exp, sig] = cookie.split('.');
   assert.equal(verifySession(`user-999.${exp}.${sig}`), null, 'andere id');
   assert.equal(verifySession(`${id}.${Number(exp) + 100}.${sig}`), null, 'langer geldig gemaakt');
-  assert.equal(verifySession(`${id}.${exp}.x${sig.slice(1)}`), null, 'handtekening');
+  assert.equal(verifySession(`${id}.${exp}.${sig[0] === 'x' ? 'y' : 'x'}${sig.slice(1)}`), null, 'handtekening');
   assert.equal(verifySession(cookie, Date.now() + 31 * 24 * 3600 * 1000), null, 'verlopen');
   assert.equal(verifySession('onzin'), null);
   assert.equal(verifySession(null), null);

@@ -112,12 +112,15 @@ function render(dialog, kind) {
     submit.disabled = true;
     submit.textContent = 'Even geduld…';
     try {
-      const { mailed } = await postJson('/api/register', payload);
+      const { mailed, pay } = await postJson('/api/register', payload);
       body.replaceChildren(
         ...[
         el('h2', {}, spec.approval ? 'Aanvraag ontvangen' : 'Gelukt, bedankt!'),
         spec.approval ? el('p', { class: 'approval-note' }, el('strong', {}, 'Nog niet definitief. '), 'Je krijgt een mail zodra de organisatie je inschrijving goedkeurt.') : null,
         el('p', {}, spec.confirmation),
+        pay?.url
+          ? el('p', { class: 'pay-now' }, el('a', { class: 'btn btn-warm', href: pay.url }, `Betaal nu ${new Intl.NumberFormat('nl-BE', { style: 'currency', currency: 'EUR' }).format(pay.cents / 100)}`), ' ', el('span', { class: 'small' }, 'Of later, via de link in je mail.'))
+          : null,
         el(
           'p',
           { class: 'small' },

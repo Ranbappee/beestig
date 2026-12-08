@@ -153,7 +153,7 @@ const SCHEMA = [
   // ---------- startinhoud (wordt nooit overschreven) ----------
   `insert into projects (slug, name, description, sort) values
      ('warme-pot', 'De Warme Pot', 'De algemene pot. Wordt verdeeld over Gent Samen Solidair, Exit vzw, Reno vzw en Hospitality Hotel.', 0),
-     ('verzoeknummer', 'Verzoeknummertje', 'Zet je nummer in je boodschap. We geven het door aan de DJ of de radio van de dag.', 10),
+     ('verzoeknummer', 'Verzoeknummertje', 'Zet je nummer in je boodschap. We geven het door aan de DJ.', 10),
      ('soepverdeling', 'Warmste soepverdeling', 'Je vrije bijdrage voor de soep van maandag 21 december.', 20),
      ('kerstbrunch', 'Kerstbrunch voor de buurt', 'Je vrije bijdrage voor de brunch van zaterdag 19 december.', 30)
    on conflict (slug) do nothing`,
@@ -174,7 +174,6 @@ const SCHEMA = [
      ('zo-bands', '2026-12-20', '17:00', '22:00', 'De wArmste bands', 'De line-up maken we binnenkort bekend.', '', '', true, 50),
      ('ma-markt', '2026-12-21', 'Overdag', '', 'Makersmarkt: koop je cadeaus voor kerst', 'De uren volgen.', 'form:makers', 'Standje aanvragen', false, 5),
      ('ma-soep', '2026-12-21', '12:00', '18:00', 'Warmste soepverdeling', 'Tegen vrije bijdrage. Iedereen is welkom.', 'project:soepverdeling', 'Geef voor de soep', false, 10),
-     ('ma-debat', '2026-12-21', '18:00', '19:00', 'Het grote woondebat', 'Onder voorbehoud.', '', '', false, 20),
      ('ma-bingo', '2026-12-21', '19:00', '22:00', 'Xmas Bingo', 'Buren krijgen voorrang.', 'form:bingo', 'Schrijf je in', true, 30),
      ('di-markt', '2026-12-22', 'Overdag', '', 'Closet sale', 'De uren volgen.', '', '', false, 10),
      ('di-quiz', '2026-12-22', '19:00', '22:00', 'Quizmas: de Beestige Quiz', 'Buren krijgen voorrang.', 'form:quiz', 'Schrijf je ploeg in', true, 20)

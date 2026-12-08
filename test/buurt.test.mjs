@@ -142,7 +142,7 @@ test('programma: mede mogelijk gemaakt door Diamond en Goud; band met steuners b
 });
 
 test('terug-knoppen: nav.js op elke publieke pagina', () => {
-  for (const page of ['index', 'account', 'actie', 'bedankt', 'betaalbewijs', 'nieuws', 'privacy', 'programma', 'vrijwilligers', '404']) {
+  for (const page of ['index', 'account', 'actie', 'bedankt', 'betaald', 'betaalbewijs', 'nieuws', 'privacy', 'programma', 'vrijwilligers', '404']) {
     const html = readFileSync(new URL(`../public/${page}.html`, import.meta.url), 'utf8');
     assert.match(html, /<script type="module" src="\/js\/nav\.js"><\/script>/, page);
   }

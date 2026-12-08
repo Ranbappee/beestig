@@ -34,7 +34,8 @@ export const NEIGHBOURHOOD_STREETS = [
 
 /*
  * Ticketbalie: zodra er een ticketpagina is, zet je de link hier (https://…). Dan toont het formulier
- * een knop om meteen te betalen. Zolang het null is, schrijft men in en stuurt de organisatie een betaallink.
+ * een knop om meteen te betalen. Zolang het null is, krijgt men na het inschrijven automatisch een
+ * eigen betaallink (api/_lib/tickets.js).
  */
 export const TICKET_LINKS = { bingo: null, quiz: null };
 
@@ -65,7 +66,7 @@ export const FORMS = {
     price: '€ 20 per ploeg (max. 4 personen)',
     ticketUrl: TICKET_LINKS.quiz,
     confirmation:
-      'We hebben je ploeg genoteerd voor Quizmas op dinsdag 22 december om 19 uur. Je plaats is pas zeker als je betaald hebt: we sturen je een betaallink van € 20 per ploeg. De plaatsen zijn beperkt en buren krijgen voorrang.',
+      'We hebben je ploeg genoteerd voor Quizmas op dinsdag 22 december om 19 uur. Je plaats is pas zeker als je betaald hebt: € 20 per ploeg. Betaal meteen via de knop, of later via de betaallink in je mail. De plaatsen zijn beperkt en buren krijgen voorrang.',
     fields: {
       team: { label: 'Naam van je ploeg', max: 60, required: true },
       name,
@@ -77,17 +78,17 @@ export const FORMS = {
   },
   bingo: {
     title: 'Xmas Bingo',
-    intro: 'Maandag 21 december, van 19 tot 22 uur. 10 rondes, met prijzen. Kies: € 25 all-in voor alle 10 rondes (vooraf betalen), of € 3 per ronde (ter plaatse betalen). Alles gaat naar het goede doel.',
+    intro: 'Maandag 21 december, van 19 tot 22 uur. 10 rondes, met prijzen. Kies: € 25 per persoon all-in voor alle 10 rondes (vooraf online betalen), of € 3 per ronde (ter plaatse betalen). Alles gaat naar het goede doel.',
     closes: '2026-12-21T16:00:00+01:00',
-    price: '€ 25 all-in (10 rondes) of € 3 per ronde',
+    price: '€ 25 per persoon all-in (10 rondes) of € 3 per ronde',
     ticketUrl: TICKET_LINKS.bingo,
     confirmation:
-      'We hebben je genoteerd voor de Xmas Bingo op maandag 21 december om 19 uur. Koos je all-in (€ 25)? Dan sturen we je een betaallink, en je plaats is zeker zodra je betaald hebt. Koos je per ronde (€ 3)? Dan betaal je ter plaatse. De plaatsen zijn beperkt en buren krijgen voorrang.',
+      'We hebben je genoteerd voor de Xmas Bingo op maandag 21 december om 19 uur. Koos je all-in (€ 25 per persoon)? Betaal dan meteen via de knop, of later via de betaallink in je mail. Je plaats is zeker zodra je betaald hebt. Koos je per ronde (€ 3)? Dan betaal je ter plaatse. De plaatsen zijn beperkt en buren krijgen voorrang.',
     fields: {
       name,
       email,
       people: { label: 'Met hoeveel kom je?', int: [1, 8], required: true },
-      ticket: { label: 'Hoe speel je?', choice: ['All-in: 10 rondes voor € 25, vooraf betalen', 'Per ronde: € 3, ter plaatse betalen'], required: true },
+      ticket: { label: 'Hoe speel je?', choice: ['All-in: 10 rondes voor € 25 per persoon, vooraf online betalen', 'Per ronde: € 3, ter plaatse betalen'], required: true },
       neighbour,
       newsletter,
     },
