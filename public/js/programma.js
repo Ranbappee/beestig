@@ -218,13 +218,11 @@ async function init() {
   countdown(date);
   const [content, forms] = await Promise.all([getJson('/api/content?type=program').catch(() => null), getJson('/api/register').catch(() => null)]);
   $('#prog-loading').remove();
-  // Dag 0 (donderdag) staat vast in de HTML; ook daar komt het blok per café bij.
-  $('#dag-2026-12-17').append(cafeBlock('2026-12-17'));
   if (!content?.program?.length) {
     $('#prog-error').hidden = false;
     $('#signup-grid').replaceChildren();
     // Zonder programma toch de dagen tonen, met de plaatsen per café en voor het goede doel.
-    const empty = DAYS.slice(1).map((day) => ({ day, title: longDate(day, { weekday: 'long', day: 'numeric', month: 'long' }), items: [] }));
+    const empty = DAYS.map((day) => ({ day, title: longDate(day, { weekday: 'long', day: 'numeric', month: 'long' }), items: [] }));
     $('#prog').append(...empty.map((day, i) => renderDay(day, i, forms, { date, now: [] })));
     reveal();
     return;

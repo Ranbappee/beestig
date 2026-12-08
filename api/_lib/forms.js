@@ -160,7 +160,7 @@ export const FORMS = {
       description: { label: 'Vertel er meer over', max: 800, required: true, multiline: true, hint: 'Wat gebeurt er precies, voor wie, en hoe brengt het iets op voor het goede doel?' },
       days: {
         label: 'Op welke dag(en)? (één of meer)',
-        multi: ['Do 17 december', 'Vr 18 december', 'Za 19 december', 'Zo 20 december', 'Ma 21 december', 'Di 22 december'],
+        multi: ['Vr 18 december', 'Za 19 december', 'Zo 20 december', 'Ma 21 december', 'Di 22 december'],
         required: true,
       },
       time: { label: 'Welk uur en hoe lang?', max: 120, hint: 'Bijvoorbeeld: zaterdag rond 15 uur, een half uur.' },

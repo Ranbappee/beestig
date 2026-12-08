@@ -4,13 +4,13 @@ import { el } from './common.js';
 
 export const CAFES = ['CLAW', 'BarBroos', 'Café en Club Copain', 'Café Guido'];
 
-/** Donderdag 17 december is dag 0, dinsdag 22 december dag 5. */
-export const DAYS = ['2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20', '2026-12-21', '2026-12-22'];
+/** Vrijdag 18 tot en met dinsdag 22 december. (Dag 0 op donderdag 17 gaat niet door.) */
+export const DAYS = ['2026-12-18', '2026-12-19', '2026-12-20', '2026-12-21', '2026-12-22'];
 
 /*
  * Wat de cafés zelf doen, per dag (teksten van Ran, 07/12). Zelfde inhoud als het blok
  * "Ook in de cafés rond het plein" op de homepagina: pas beide samen aan.
- * Een dag zonder cafés (dag 0) toont geen lijst. goedDoel: { naam, tekst } of null.
+ * Een dag zonder cafés toont geen lijst. goedDoel: { naam, tekst } of null.
  */
 const CLAW = 'Open van 10u tot 18u: koffie en warme dranken';
 const weekend = {
@@ -25,7 +25,6 @@ const week = {
   'Café Guido': 'Open van 11u tot middernacht',
 };
 export const PER_DAY = {
-  '2026-12-17': { cafes: {}, goedDoel: null },
   '2026-12-18': { cafes: { ...weekend, 'Café en Club Copain': 'Stoverij afterwork vanaf 18u, clubnight vanaf 01u in de club' }, goedDoel: null },
   '2026-12-19': { cafes: { ...weekend, 'Café en Club Copain': 'Sidequest vanaf 23u in de club' }, goedDoel: null },
   '2026-12-20': { cafes: week, goedDoel: null },
