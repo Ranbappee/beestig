@@ -172,6 +172,9 @@ export function wireRegistrations() {
     dialog.showModal();
     specs ??= await getJson('/api/register').catch(() => null);
     render(dialog, kind);
+    // Knop bij een sponsorpakket: dat pakket staat al gekozen.
+    const pack = $('select[name=pack]', dialog);
+    if (pack && trigger.dataset.pack) pack.value = trigger.dataset.pack;
     $('input:not([type=hidden]):not([tabindex="-1"]), select, textarea', dialog)?.focus();
   });
 }
