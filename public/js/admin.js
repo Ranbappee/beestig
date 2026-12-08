@@ -63,6 +63,7 @@ function renderOverview() {
     ['Van het doel', `${d.percent ?? 0}%`],
     ['Online giften', `${euro(d.onlineCents)} · ${d.onlineCount}×`],
     ['Kassa (ter plekke)', euro(d.kassaCents)],
+    ['Tickets quiz en bingo', euro(d.ticketCents ?? 0)],
     ['Terugbetaald', euro(d.refundedCents ?? 0)],
     ['Accounts', String(d.users ?? 0)],
     ['Nieuwsbrief', String(d.subscriberCounts?.confirmed ?? 0)],

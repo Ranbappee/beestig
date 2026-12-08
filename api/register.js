@@ -3,10 +3,21 @@ import { clientIp, json, readJson, siteUrl } from './_lib/http.js';
 import { registrationConfirmation, registrationNotice, sendMail, shiftConfirmation } from './_lib/mail.js';
 import { subscribe } from './_lib/newsletter.js';
 import { parseSignup, signupForShift } from './_lib/shifts.js';
+import { payLinkFor, startTicketPayment } from './_lib/tickets.js';
 import { allow } from './_lib/throttle.js';
 
-/** GET /api/register → de formulieren (velden, open of dicht). */
-export function GET() {
+/**
+ * GET /api/register → de formulieren (velden, open of dicht).
+ * GET /api/register?betaal=<id> → de betaallink uit de mail: stuurt door naar een verse betaalpagina.
+ */
+export async function GET(req) {
+  const pay = new URL(req.url).searchParams.get('betaal');
+  if (pay !== null) {
+    const site = siteUrl(req);
+    if (!(await allow(`betaal:${clientIp(req)}`, 30, 600))) return Response.redirect(`${site}/betaald?fout=druk`, 303);
+    const { redirect } = await startTicketPayment(pay, site);
+    return new Response(null, { status: 303, headers: { location: redirect, 'cache-control': 'no-store' } });
+  }
   return json(publicForms(), 200, {
     'cache-control': 'public, max-age=0, must-revalidate',
     'vercel-cdn-cache-control': 'max-age=60',
@@ -33,12 +44,14 @@ export async function POST(req) {
 
   const parsed = parseRegistration(body);
   if (parsed.error) return json({ error: parsed.error }, 400);
-  await insertRegistration(parsed.kind, parsed.data);
+  const id = await insertRegistration(parsed.kind, parsed.data);
+  // Quiz en bingo all-in: meteen een eigen betaallink (alleen als Stripe ingesteld is).
+  const pay = payLinkFor(parsed.kind, parsed.data, id, site);
 
   const [confirmation] = await Promise.allSettled([
-    sendMail({ to: parsed.data.email, ...registrationConfirmation({ ...parsed, site }) }),
-    sendMail({ to: process.env.NOTIFY_EMAIL, replyTo: parsed.data.email, ...registrationNotice({ ...parsed, site }) }),
+    sendMail({ to: parsed.data.email, ...registrationConfirmation({ ...parsed, site, pay }) }),
+    sendMail({ to: process.env.NOTIFY_EMAIL, replyTo: parsed.data.email, ...registrationNotice({ ...parsed, site, pay }) }),
     parsed.data.newsletter && subscribe({ email: parsed.data.email, name: parsed.data.name, source: parsed.kind, site }),
   ]);
-  return json({ ok: true, mailed: confirmation.value === true });
+  return json({ ok: true, mailed: confirmation.value === true, pay });
 }
