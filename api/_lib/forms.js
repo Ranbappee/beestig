@@ -64,12 +64,12 @@ export const FORMS = {
   },
   quiz: {
     title: 'Quizmas: de Beestige Quiz',
-    intro: 'Dinsdag 22 december, van 19 tot 22 uur. Inschrijven kost € 20 per ploeg van maximaal 4 personen. Alles gaat naar het goede doel.',
+    intro: 'Dinsdag 22 december, van 19 tot 22 uur. Inschrijven kost € 30 per ploeg van maximaal 4 personen. Alles gaat naar het goede doel.',
     closes: '2026-12-22T16:00:00+01:00',
-    price: '€ 20 per ploeg (max. 4 personen)',
+    price: '€ 30 per ploeg (max. 4 personen)',
     ticketUrl: TICKET_LINKS.quiz,
     confirmation:
-      'We hebben je ploeg genoteerd voor Quizmas op dinsdag 22 december om 19 uur. Je plaats is pas zeker als je betaald hebt: € 20 per ploeg. Betaal meteen via de knop, of later via de betaallink in je mail. De plaatsen zijn beperkt en buren krijgen voorrang.',
+      'We hebben je ploeg genoteerd voor Quizmas op dinsdag 22 december om 19 uur. Je plaats is pas zeker als je betaald hebt: € 30 per ploeg. Betaal meteen via de knop, of later via de betaallink in je mail. De plaatsen zijn beperkt en buren krijgen voorrang.',
     fields: {
       team: { label: 'Naam van je ploeg', max: 60, required: true },
       name,
@@ -107,7 +107,7 @@ export const FORMS = {
       phone,
       craft: { label: 'Wat maak of verkoop je?', max: 400, required: true, multiline: true },
       link: { label: 'Website of Instagram', max: 200 },
-      day: { label: 'Welke dag?', choice: ['Zondag 20 december', 'Dinsdag 22 december', 'Allebei'], required: true },
+      day: { label: 'Welke dag?', choice: ['Maandag 21 december', 'Dinsdag 22 december', 'Allebei'], required: true },
     },
   },
   vrijwilliger: {

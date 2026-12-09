@@ -38,11 +38,11 @@ test('de stratenlijst op de homepagina is dezelfde als in het formulier', () => 
   assert.deepEqual(shown, NEIGHBOURHOOD_STREETS);
 });
 
-test('quiz: € 20 per ploeg van maximaal 4; bingo: all-in of per ronde', () => {
+test('quiz: € 30 per ploeg van maximaal 4; bingo: all-in of per ronde', () => {
   const quiz = { kind: 'quiz', team: 'De Beesten', name: 'A', email: 'a@b.be' };
   assert.ok(parseRegistration({ ...quiz, people: 4 }, before).data);
   assert.match(parseRegistration({ ...quiz, people: 5 }, before).error, /tussen 1 en 4/);
-  assert.match(FORMS.quiz.price, /€ 20/);
+  assert.match(FORMS.quiz.price, /€ 30/);
 
   const bingo = { kind: 'bingo', name: 'A', email: 'a@b.be', people: 2 };
   assert.match(parseRegistration(bingo, before).error, /Hoe speel je/);
@@ -158,4 +158,8 @@ test('terug-knoppen: nav.js op elke publieke pagina', () => {
 test('verzoeknummers staan bij wat naar het goede doel gaat', () => {
   const list = home.slice(home.indexOf('Wat gaat naar het goede doel?'));
   assert.match(list.slice(0, 800), /Alle inkomsten van de verzoeknummers/);
+});
+
+test('makersmarkt: kiezen tussen maandag en dinsdag', () => {
+  assert.deepEqual(FORMS.makers.fields.day.choice, ['Maandag 21 december', 'Dinsdag 22 december', 'Allebei']);
 });
