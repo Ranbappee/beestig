@@ -1332,3 +1332,6 @@ main.wrap.page, main.wrap > .section {
 .day-wd, .day-more { color: var(--red-dark); }
 .supporters-track .slide-dark { background: #1d1d1b; }
 .supporters-track { animation-duration: 90s; }
+/* Sfeervideo bij "Het idee": rechtop, niet breder dan een gsm-scherm. */
+.sfeer-video { max-width: 300px; margin-top: 28px; }
+.sfeer-video video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 15px; background: #1d1d1b; }
