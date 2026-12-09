@@ -277,7 +277,7 @@ const today = todayInGent();
 const countdown = $('#countdown');
 if (today < '2026-12-18') {
   const days = Math.round((Date.parse('2026-12-18') - Date.parse(today)) / 86_400_000);
-  countdown.textContent = days === 1 ? 'Morgen is het zover! Vr 18 t.e.m. di 22 december' : `Nog ${days} dagen · vr 18 t.e.m. di 22 december`;
+  countdown.textContent = days === 1 ? 'Morgen gaat de kerstserre open!' : `Nog ${days} dagen tot de kerstserre opengaat`;
 } else if (today <= '2026-12-22') {
   countdown.textContent = 'Nu open op de Oude Beestenmarkt!';
 } else {
@@ -286,6 +286,7 @@ if (today < '2026-12-18') {
 const zero = $(`.day-zero[data-date="${today}"]`);
 if (zero) zero.classList.add('is-today');
 $(`[data-chip="${today}"]`)?.classList.add('is-today');
+$(`[data-hero-day="${today}"]`)?.classList.add('is-today');
 
 /* ---------- programma-carrousel: knoppen en dagchips schuiven horizontaal ---------- */
 
