@@ -9,7 +9,7 @@ const KINDS = {
   brunch: 'Kerstbrunch',
   quiz: 'Quiz',
   bingo: 'Bingo',
-  makers: 'Makersmarkt',
+  makers: 'Makersmarkt / closet sale',
   vrijwilliger: 'Vrijwilligers',
   actie: 'Eigen acties',
   plein: 'Iets doen op het plein',

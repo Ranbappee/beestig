@@ -97,17 +97,18 @@ export const FORMS = {
     },
   },
   makers: {
-    title: 'Standje op de makersmarkt',
-    intro: 'Maak je zelf iets moois? Op maandag 21 december is er een makersmarkt in de serre, waar bezoekers hun cadeaus voor kerst kopen.',
+    title: 'Standje op de makersmarkt of closet sale',
+    intro: 'Huur een standje in de kerstserre. Maandag 21 december is er een makersmarkt: verkoop wat je zelf maakt, voor wie nog kerstcadeaus zoekt. Dinsdag 22 december is er een closet sale: verkoop kleren en spullen uit je eigen kast. Je kunt je voor één dag of voor beide inschrijven.',
+    price: '€ 5 per standje per dag. Dat geld gaat integraal naar het goede doel.',
     closes: '2026-12-19T23:59:59+01:00',
-    confirmation: 'Bedankt voor je aanvraag voor de makersmarkt. We bekijken alle aanvragen en nemen contact met je op over een plekje.',
+    confirmation: 'Bedankt voor je aanvraag voor een standje. We bekijken alle aanvragen en nemen contact met je op over je plekje.',
     fields: {
       name,
       email,
       phone,
-      craft: { label: 'Wat maak of verkoop je?', max: 400, required: true, multiline: true },
+      day: { label: 'Waarvoor schrijf je je in?', choice: ['Makersmarkt, maandag 21 december', 'Closet sale, dinsdag 22 december', 'Allebei'], required: true },
+      craft: { label: 'Wat maak of verkoop je?', max: 400, required: true, multiline: true, hint: 'Bijvoorbeeld: keramiek, juwelen, prints, of vintage kleren uit mijn kast.' },
       link: { label: 'Website of Instagram', max: 200 },
-      day: { label: 'Welke dag?', choice: ['Maandag 21 december', 'Dinsdag 22 december', 'Allebei'], required: true },
     },
   },
   vrijwilliger: {

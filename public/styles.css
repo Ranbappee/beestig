@@ -1388,3 +1388,17 @@ main.wrap.page, main.wrap > .section {
 .plein-empty { margin: 0; color: var(--ink-2, #4a4150); }
 @media (max-width: 860px) { .plein-ask { grid-template-columns: 1fr; } }
 .plein-ask .btn-warm { background: var(--red-dark); color: #fff; }
+
+/* Standjes huren: makersmarkt en closet sale (vraag Ran 10/12) */
+.stand-card { margin-top: 32px; background: var(--yellow); border: 4px solid var(--black); border-radius: 28px; box-shadow: 8px 8px 0 var(--black); padding: clamp(18px, 3vw, 34px); }
+.stand-card[hidden] { display: none; }
+.stand-card .kicker { color: var(--red-dark); margin: 0; }
+.stand-card h3 { font-family: var(--display); font-size: clamp(1.7rem, 3.6vw, 2.6rem); line-height: 1.04; margin: 6px 0 10px; }
+.stand-days { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.stand-days li { background: #fff; border: 3px solid var(--black); border-radius: 18px; padding: 14px 16px; }
+.stand-days p { margin: 0; }
+.stand-day { font-weight: 800; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--green); }
+.stand-name { font-family: var(--display); font-size: 1.5rem; line-height: 1.1; margin: 2px 0 4px !important; }
+.stand-card .cta-row { margin: 20px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.stand-card .btn-warm { background: var(--red-dark); color: #fff; }
+@media (max-width: 600px) { .stand-days { grid-template-columns: 1fr; } }

@@ -175,7 +175,7 @@ const SCHEMA = [
      ('ma-markt', '2026-12-21', 'Overdag', '', 'Makersmarkt: koop je cadeaus voor kerst', 'De uren volgen.', 'form:makers', 'Standje aanvragen', false, 5),
      ('ma-soep', '2026-12-21', '12:00', '18:00', 'Warmste soepverdeling', 'Tegen vrije bijdrage. Iedereen is welkom.', 'project:soepverdeling', 'Geef voor de soep', false, 10),
      ('ma-bingo', '2026-12-21', '19:00', '22:00', 'Xmas Bingo', 'Buren krijgen voorrang.', 'form:bingo', 'Schrijf je in', true, 30),
-     ('di-markt', '2026-12-22', 'Overdag', '', 'Closet sale', 'De uren volgen.', '', '', false, 10),
+     ('di-markt', '2026-12-22', 'Overdag', '', 'Closet sale: verkoop uit je eigen kast', 'De uren volgen.', 'form:makers', 'Standje aanvragen', false, 10),
      ('di-quiz', '2026-12-22', '19:00', '22:00', 'Quizmas: de Beestige Quiz', 'Buren krijgen voorrang.', 'form:quiz', 'Schrijf je ploeg in', true, 20)
    on conflict (id) do nothing`,
 ];

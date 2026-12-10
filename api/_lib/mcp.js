@@ -61,7 +61,7 @@ export const TOOLS = [
   {
     name: 'list_registrations',
     title: 'Inschrijvingen',
-    description: 'Inschrijvingen voor brunch, quiz, bingo, makersmarkt, vrijwilligers, eigen acties, aanvragen om iets te doen op het plein, sponsors en contactberichten.',
+    description: 'Inschrijvingen voor brunch, quiz, bingo, makersmarkt of closet sale, vrijwilligers, eigen acties, aanvragen om iets te doen op het plein, sponsors en contactberichten.',
     inputSchema: schema({
       kind: str('Soort', { enum: ['brunch', 'quiz', 'bingo', 'makers', 'vrijwilliger', 'actie', 'plein', 'sponsor', 'contact'] }),
       status: str('Status', { enum: STATUSES }),
