@@ -160,6 +160,6 @@ test('verzoeknummers staan bij wat naar het goede doel gaat', () => {
   assert.match(list.slice(0, 800), /Alle inkomsten van de verzoeknummers/);
 });
 
-test('makersmarkt: kiezen tussen maandag en dinsdag', () => {
-  assert.deepEqual(FORMS.makers.fields.day.choice, ['Maandag 21 december', 'Dinsdag 22 december', 'Allebei']);
+test('makersmarkt of closet sale: kiezen tussen maandag en dinsdag', () => {
+  assert.deepEqual(FORMS.makers.fields.day.choice, ['Makersmarkt, maandag 21 december', 'Closet sale, dinsdag 22 december', 'Allebei']);
 });
