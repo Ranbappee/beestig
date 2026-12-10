@@ -169,6 +169,11 @@ export const FORMS = {
       time: { label: 'Welk uur en hoe lang?', max: 120, hint: 'Bijvoorbeeld: zaterdag rond 15 uur, een half uur.' },
       people: { label: 'Met hoeveel personen ben je?', int: [1, 100], required: true },
       needs: { label: 'Wat heb je nodig?', multi: ['Een plek in de serre', 'Een plek buiten op het plein', 'Het podium of geluid', 'Stroom', 'Een tafel en stoelen', 'Niets speciaals'] },
+      publicOk: {
+        label: 'Jullie mogen mijn activiteit op de website tonen zodra ze goedgekeurd is.',
+        checkbox: true,
+        hint: 'We tonen alleen wat je doet, namens wie en op welke dag. Nooit je naam, e-mailadres of gsm-nummer.',
+      },
       rules: {
         label: 'Ik ga akkoord: de opbrengst gaat volledig naar het goede doel, mijn activiteit heeft geen politieke, religieuze of commerciële boodschap, en de organisatie beslist of en wanneer ze past in het programma.',
         checkbox: true,
@@ -347,4 +352,33 @@ export async function registrationCounts() {
   const rows = await query(`select kind, count(*)::int as count, coalesce(sum(people), 0)::int as people
      from registrations where status <> 'geannuleerd' group by kind`);
   return Object.fromEntries(rows.map((r) => [r.kind, { count: r.count, people: r.people }]));
+}
+
+/* ---------- goedgekeurde activiteiten op het plein: publiek ---------- */
+
+const DAY_ORDER = FORMS.plein.fields.days.multi;
+
+/**
+ * Wat we publiek tonen van een goedgekeurde plein-aanvraag: alleen wat, namens wie, de dag(en)
+ * en een korte uitleg. Nooit naam, e-mail of gsm. Alleen als de aanvrager het toeliet.
+ */
+export function toPublicPlein(row) {
+  const d = row?.data ?? {};
+  if (row?.status !== 'bevestigd' || d.publicOk !== true || !d.what) return null;
+  const description = d.description ?? '';
+  return {
+    what: d.what,
+    group: d.group || null,
+    days: (d.days ?? []).filter((day) => DAY_ORDER.includes(day)).sort((a, b) => DAY_ORDER.indexOf(a) - DAY_ORDER.indexOf(b)),
+    description: description.length > 220 ? `${description.slice(0, 220).trim()}…` : description,
+  };
+}
+
+/** Alle goedgekeurde plein-activiteiten die op de site mogen, gesorteerd op de eerste dag. */
+export async function publicPleinActivities() {
+  const rows = await query(
+    `select data, status from registrations where kind = 'plein' and status = 'bevestigd' and data->>'publicOk' = 'true' order by created_at limit 100`,
+  );
+  const first = (item) => (item.days.length ? DAY_ORDER.indexOf(item.days[0]) : 99);
+  return rows.map(toPublicPlein).filter(Boolean).sort((a, b) => first(a) - first(b));
 }

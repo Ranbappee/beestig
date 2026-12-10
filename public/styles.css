@@ -1369,3 +1369,22 @@ main.wrap.page, main.wrap > .section {
 .teaser-action[hidden] { display: none; }
 .teaser-card .btn-warm { background: var(--red-dark); color: #fff; }
 @media (max-width: 700px) { .teaser-facts b { display: block; min-width: 0; } }
+
+/* "Wil je zelf iets doen op het plein?" uitgelicht, met de goedgekeurde activiteiten (vraag Ran, 09/12) */
+.plein-ask { margin-top: 36px; padding: clamp(20px, 3vw, 36px); border: 4px solid var(--black); border-left-width: 4px; border-radius: 28px; background: var(--yellow); box-shadow: 8px 8px 0 var(--black); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
+.plein-ask h3 { font-family: var(--display); font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 1.02; margin: 4px 0 12px; }
+.plein-ask .kicker { color: var(--red-dark); margin: 0; }
+.plein-ask .approval-note { background: rgb(255 255 255 / 70%); }
+.plein-ask .cta-row { margin: 18px 0 0; }
+.plein-ask-list { background: #fff; border: 3px solid var(--black); border-radius: 20px; padding: 18px 20px; }
+.plein-ask-list h4 { margin: 0 0 12px; font-size: 1.05rem; text-transform: uppercase; letter-spacing: .05em; color: var(--red-dark); }
+.plein-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.plein-item { border-top: 2px dashed rgb(29 29 27 / 25%); padding-top: 12px; }
+.plein-item:first-child { border-top: 0; padding-top: 0; }
+.plein-item h5 { margin: 2px 0 2px; font-family: var(--display); font-size: 1.25rem; line-height: 1.1; }
+.plein-days { margin: 0; font-weight: 800; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--green); }
+.plein-group { margin: 0; font-weight: 700; font-size: .9rem; }
+.plein-desc { margin: 4px 0 0; font-size: .92rem; }
+.plein-empty { margin: 0; color: var(--ink-2, #4a4150); }
+@media (max-width: 860px) { .plein-ask { grid-template-columns: 1fr; } }
+.plein-ask .btn-warm { background: var(--red-dark); color: #fff; }

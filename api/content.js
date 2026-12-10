@@ -1,4 +1,5 @@
 import { listPartners, partnerLogo, programDays } from './_lib/content.js';
+import { publicPleinActivities } from './_lib/forms.js';
 import { json } from './_lib/http.js';
 import { listPosts } from './_lib/newsletter.js';
 import { publicShifts } from './_lib/shifts.js';
@@ -6,7 +7,7 @@ import { publicShifts } from './_lib/shifts.js';
 const CDN = { 'cache-control': 'public, max-age=0, must-revalidate', 'vercel-cdn-cache-control': 'max-age=30, stale-while-revalidate=60' };
 
 /**
- * GET /api/content?type=program|posts|partners|shifts (of meerdere: type=program,posts)
+ * GET /api/content?type=program|posts|partners|shifts|plein (of meerdere: type=program,posts)
  * GET /api/content?logo=<id>  → het logo van een partner
  */
 export async function GET(req) {
@@ -31,6 +32,7 @@ export async function GET(req) {
     posts: async () => (await listPosts({ publishedOnly: true })).map(({ sentCount, sentAt, ...post }) => post),
     partners: () => listPartners({ activeOnly: true }),
     shifts: publicShifts,
+    plein: publicPleinActivities,
   };
   const out = {};
   for (const type of types) {
