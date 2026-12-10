@@ -364,3 +364,8 @@ reveal();
 loadSummary();
 loadContent();
 setInterval(() => document.visibilityState === 'visible' && loadSummary(), 30_000);
+
+/* Tijdelijke aankondigingen (data-until) verdwijnen vanzelf als hun dag voorbij is. */
+for (const node of document.querySelectorAll('[data-until]')) {
+  if (Date.now() > Date.parse(node.dataset.until)) node.hidden = true;
+}
