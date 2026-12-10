@@ -267,6 +267,115 @@
       </div>
     </section>
 
+    <!-- ============ DONEER ============ -->
+    <section class="section wrap" id="doneer" aria-labelledby="doneer-titel">
+      <div class="thanks" id="bedankt" role="status" hidden>
+        <strong>Bedankt, dat is beestig warm!</strong> Je gift verschijnt op de teller zodra de betaling bevestigd is.
+      </div>
+      <div data-reveal>
+        <p class="kicker">Geven</p>
+        <h2 id="doneer-titel">Geef voor iets warms</h2>
+        <p class="intro">Geef aan de Warme Pot, of kies een actie die je een duwtje wilt geven. Alles gaat naar Gentse dak- en thuislozen. Je naam en je boodschap komen op de warme muur, tenzij je anoniem geeft.</p>
+      </div>
+
+      <div class="donate-grid">
+        <form class="card donate" id="donate-form" novalidate data-reveal>
+          <p class="donate-closed" hidden>Online geven gaat binnenkort open. Je kan al wel ter plekke geven in de serre.</p>
+          <p class="donate-proof" id="donate-proof" hidden></p>
+          <fieldset>
+            <legend>Hoeveel geef je?</legend>
+            <div class="amounts">
+              <label><input type="radio" name="amount" value="1000"><span>€ 10</span></label>
+              <label><input type="radio" name="amount" value="2500" checked><span>€ 25</span></label>
+              <label><input type="radio" name="amount" value="5000"><span>€ 50</span></label>
+              <label><input type="radio" name="amount" value="10000"><span>€ 100</span></label>
+            </div>
+            <div class="amount-slider">
+              <input type="range" min="2" max="50" step="1" value="25" autocomplete="off" aria-label="Schuif naar een bedrag tussen 2 en 50 euro">
+              <p aria-hidden="true"><span>€ 2</span><span>€ 50</span></p>
+            </div>
+            <label class="field"><span class="label-text">Of typ je bedrag <span class="optional">(in €, vanaf € 2, meer dan € 50 mag ook)</span></span>
+              <input name="custom" inputmode="decimal" autocomplete="off" placeholder="bv. 15" value="25">
+            </label>
+          </fieldset>
+          <label class="field" id="project-field"><span class="label-text">Waarvoor geef je?</span>
+            <select name="project" id="project">
+              <option value="warme-pot">De Warme Pot</option>
+            </select>
+            <span class="hint" id="project-description">De algemene pot. Wordt verdeeld over Gent Samen Solidair, Exit vzw, Reno vzw en Hospitality Hotel.</span>
+          </label>
+          <label class="field"><span class="label-text">Je naam <span class="optional">(laat leeg om anoniem te geven)</span></span>
+            <input name="name" maxlength="60" autocomplete="name">
+          </label>
+          <label class="field"><span class="label-text">Een warme boodschap <span class="optional">(mag leeg)</span></span>
+            <input name="message" maxlength="140" placeholder="bv. Warme groeten van de buren!">
+          </label>
+          <div class="options">
+            <label class="check"><input type="checkbox" name="hideAmount"> <span>Toon mijn bedrag niet op de warme muur</span></label>
+            <label class="check"><input type="checkbox" name="newsletter"> <span>Hou me op de hoogte via de nieuwsbrief</span></label>
+          </div>
+          <button class="btn btn-warm btn-big" type="submit">Geef<span data-submit-amount></span></button>
+          <p class="form-error" role="alert"></p>
+          <p class="small pay-note"><svg class="lock" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7zm2 0h4V5a2 2 0 0 0-4 0z"/></svg> Veilig betalen via Stripe met Bancontact, kaart, Apple Pay of Google Pay. Je krijgt een bedankmail met wat er met je geld gebeurt.</p>
+          <p class="small">Na je gift krijg je een <strong>betaalbewijs</strong> dat je kan afdrukken of bewaren, bijvoorbeeld voor je boekhouding. Dat is geen fiscaal attest: een gift aan deze actie geeft geen belastingvermindering. <a href="#faq-attest">Waarom niet?</a></p>
+        </form>
+
+        <div class="donate-side">
+          <div class="card counter" data-reveal style="--i:1">
+            <p class="counter-label">Samen al ingezameld</p>
+            <p class="counter-total"><span data-total>€ 0</span></p>
+            <div class="meter meter-big" role="progressbar" aria-label="Ingezameld" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+            <ol class="milestones" aria-label="Mijlpalen">
+              <li data-at="500000">€ 5.000</li>
+              <li data-at="1000000">€ 10.000</li>
+              <li data-at="1500000">€ 15.000</li>
+            </ol>
+            <p class="counter-sub"><span data-percent>0%</span> van <span data-goal>€ 15.000</span> · <span data-count>0 online giften</span></p>
+            <p class="small">Telt online giften én wat ter plekke binnenkomt.</p>
+            <p class="sr-only" id="milestone-live" aria-live="polite"></p>
+          </div>
+          <h3 class="wall-title">De warme muur</h3>
+          <ul class="wall" id="wall">
+            <li class="wall-empty">Nog geen giften. Word jij de eerste?</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ACTIES ============ -->
+    <section class="section wrap" id="acties" aria-labelledby="acties-titel">
+      <div data-reveal>
+        <p class="kicker">Acties</p>
+        <h2 id="acties-titel">Iedereen kan iets doen</h2>
+        <p class="intro">Elke actie heeft een eigen pagina en een eigen teller. Alles telt mee voor de € 15.000. Zet je eigen actie op: taarten bakken, een sponsorloop, een veiling of een quiz op je werk.</p>
+      </div>
+      <ul class="actions" id="actions"></ul>
+      <div class="action-how" data-reveal>
+        <ol class="steps">
+          <li><strong>Zet je actie op</strong> met een naam, wat je doet en eventueel een doelbedrag.</li>
+          <li><strong>Deel je pagina</strong> met vrienden, familie en collega's. Iedereen kan online geven.</li>
+          <li><strong>Breng je opbrengst binnen</strong>: online via je actiepagina of cash in de serre, uiterlijk 31 december.</li>
+        </ol>
+        <details class="rules">
+          <summary>Spelregels</summary>
+          <ul>
+            <li>De netto-opbrengst van je actie gaat volledig naar het goede doel.</li>
+            <li>Je regelt zelf eventuele vergunningen of toelatingen.</li>
+            <li>Je bent 18 jaar of ouder, of je hebt toestemming van je ouders.</li>
+            <li>Geen politieke, religieuze of commerciële boodschap. "€ 5 per knipbeurt" mag, een kortingsactie niet.</li>
+            <li>Je actie is een eigen initiatief: je spreekt niet in naam van de cafés of de Dekenij.</li>
+            <li>Het team mag een actie weigeren of offline halen.</li>
+          </ul>
+        </details>
+      </div>
+      <div class="plein-ask" data-reveal>
+        <h3>Liever iets doen op het plein zelf?</h3>
+        <p>Een optreden met je koor, een workshop, iets verkopen of een animatie voor kinderen, in de serre of op het plein, ten voordele van het goede doel? Vertel ons wat je wilt doen en op welke dag. De organisatie bekijkt elke aanvraag en laat je weten of en wanneer het past.</p>
+        <p class="approval-note"><strong>Pas definitief na goedkeuring.</strong> Je krijgt een mail zodra je aanvraag goedgekeurd is.</p>
+      </div>
+      <p class="cta-row"><button class="btn btn-warm" type="button" data-form="actie">Start je eigen actie</button> <button class="btn btn-line" type="button" data-form="plein">Iets doen op het plein</button></p>
+    </section>
+
     <!-- ============ GRONDPLAN ============ -->
     <section class="section wrap" id="grondplan" aria-labelledby="grondplan-titel">
       <div data-reveal>
@@ -403,115 +512,6 @@
         </ul>
         <p class="center"><a class="btn btn-warm btn-big" href="#doneer">Warm de pot op</a></p>
       </div>
-    </section>
-
-    <!-- ============ DONEER ============ -->
-    <section class="section wrap" id="doneer" aria-labelledby="doneer-titel">
-      <div class="thanks" id="bedankt" role="status" hidden>
-        <strong>Bedankt, dat is beestig warm!</strong> Je gift verschijnt op de teller zodra de betaling bevestigd is.
-      </div>
-      <div data-reveal>
-        <p class="kicker">Geven</p>
-        <h2 id="doneer-titel">Geef voor iets warms</h2>
-        <p class="intro">Geef aan de Warme Pot, of kies een actie die je een duwtje wilt geven. Alles gaat naar Gentse dak- en thuislozen. Je naam en je boodschap komen op de warme muur, tenzij je anoniem geeft.</p>
-      </div>
-
-      <div class="donate-grid">
-        <form class="card donate" id="donate-form" novalidate data-reveal>
-          <p class="donate-closed" hidden>Online geven gaat binnenkort open. Je kan al wel ter plekke geven in de serre.</p>
-          <p class="donate-proof" id="donate-proof" hidden></p>
-          <fieldset>
-            <legend>Hoeveel geef je?</legend>
-            <div class="amounts">
-              <label><input type="radio" name="amount" value="1000"><span>€ 10</span></label>
-              <label><input type="radio" name="amount" value="2500" checked><span>€ 25</span></label>
-              <label><input type="radio" name="amount" value="5000"><span>€ 50</span></label>
-              <label><input type="radio" name="amount" value="10000"><span>€ 100</span></label>
-            </div>
-            <div class="amount-slider">
-              <input type="range" min="2" max="50" step="1" value="25" autocomplete="off" aria-label="Schuif naar een bedrag tussen 2 en 50 euro">
-              <p aria-hidden="true"><span>€ 2</span><span>€ 50</span></p>
-            </div>
-            <label class="field"><span class="label-text">Of typ je bedrag <span class="optional">(in €, vanaf € 2, meer dan € 50 mag ook)</span></span>
-              <input name="custom" inputmode="decimal" autocomplete="off" placeholder="bv. 15" value="25">
-            </label>
-          </fieldset>
-          <label class="field" id="project-field"><span class="label-text">Waarvoor geef je?</span>
-            <select name="project" id="project">
-              <option value="warme-pot">De Warme Pot</option>
-            </select>
-            <span class="hint" id="project-description">De algemene pot. Wordt verdeeld over Gent Samen Solidair, Exit vzw, Reno vzw en Hospitality Hotel.</span>
-          </label>
-          <label class="field"><span class="label-text">Je naam <span class="optional">(laat leeg om anoniem te geven)</span></span>
-            <input name="name" maxlength="60" autocomplete="name">
-          </label>
-          <label class="field"><span class="label-text">Een warme boodschap <span class="optional">(mag leeg)</span></span>
-            <input name="message" maxlength="140" placeholder="bv. Warme groeten van de buren!">
-          </label>
-          <div class="options">
-            <label class="check"><input type="checkbox" name="hideAmount"> <span>Toon mijn bedrag niet op de warme muur</span></label>
-            <label class="check"><input type="checkbox" name="newsletter"> <span>Hou me op de hoogte via de nieuwsbrief</span></label>
-          </div>
-          <button class="btn btn-warm btn-big" type="submit">Geef<span data-submit-amount></span></button>
-          <p class="form-error" role="alert"></p>
-          <p class="small pay-note"><svg class="lock" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7zm2 0h4V5a2 2 0 0 0-4 0z"/></svg> Veilig betalen via Stripe met Bancontact, kaart, Apple Pay of Google Pay. Je krijgt een bedankmail met wat er met je geld gebeurt.</p>
-          <p class="small">Na je gift krijg je een <strong>betaalbewijs</strong> dat je kan afdrukken of bewaren, bijvoorbeeld voor je boekhouding. Dat is geen fiscaal attest: een gift aan deze actie geeft geen belastingvermindering. <a href="#faq-attest">Waarom niet?</a></p>
-        </form>
-
-        <div class="donate-side">
-          <div class="card counter" data-reveal style="--i:1">
-            <p class="counter-label">Samen al ingezameld</p>
-            <p class="counter-total"><span data-total>€ 0</span></p>
-            <div class="meter meter-big" role="progressbar" aria-label="Ingezameld" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
-            <ol class="milestones" aria-label="Mijlpalen">
-              <li data-at="500000">€ 5.000</li>
-              <li data-at="1000000">€ 10.000</li>
-              <li data-at="1500000">€ 15.000</li>
-            </ol>
-            <p class="counter-sub"><span data-percent>0%</span> van <span data-goal>€ 15.000</span> · <span data-count>0 online giften</span></p>
-            <p class="small">Telt online giften én wat ter plekke binnenkomt.</p>
-            <p class="sr-only" id="milestone-live" aria-live="polite"></p>
-          </div>
-          <h3 class="wall-title">De warme muur</h3>
-          <ul class="wall" id="wall">
-            <li class="wall-empty">Nog geen giften. Word jij de eerste?</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ ACTIES ============ -->
-    <section class="section wrap" id="acties" aria-labelledby="acties-titel">
-      <div data-reveal>
-        <p class="kicker">Acties</p>
-        <h2 id="acties-titel">Iedereen kan iets doen</h2>
-        <p class="intro">Elke actie heeft een eigen pagina en een eigen teller. Alles telt mee voor de € 15.000. Zet je eigen actie op: taarten bakken, een sponsorloop, een veiling of een quiz op je werk.</p>
-      </div>
-      <ul class="actions" id="actions"></ul>
-      <div class="action-how" data-reveal>
-        <ol class="steps">
-          <li><strong>Zet je actie op</strong> met een naam, wat je doet en eventueel een doelbedrag.</li>
-          <li><strong>Deel je pagina</strong> met vrienden, familie en collega's. Iedereen kan online geven.</li>
-          <li><strong>Breng je opbrengst binnen</strong>: online via je actiepagina of cash in de serre, uiterlijk 31 december.</li>
-        </ol>
-        <details class="rules">
-          <summary>Spelregels</summary>
-          <ul>
-            <li>De netto-opbrengst van je actie gaat volledig naar het goede doel.</li>
-            <li>Je regelt zelf eventuele vergunningen of toelatingen.</li>
-            <li>Je bent 18 jaar of ouder, of je hebt toestemming van je ouders.</li>
-            <li>Geen politieke, religieuze of commerciële boodschap. "€ 5 per knipbeurt" mag, een kortingsactie niet.</li>
-            <li>Je actie is een eigen initiatief: je spreekt niet in naam van de cafés of de Dekenij.</li>
-            <li>Het team mag een actie weigeren of offline halen.</li>
-          </ul>
-        </details>
-      </div>
-      <div class="plein-ask" data-reveal>
-        <h3>Liever iets doen op het plein zelf?</h3>
-        <p>Een optreden met je koor, een workshop, iets verkopen of een animatie voor kinderen, in de serre of op het plein, ten voordele van het goede doel? Vertel ons wat je wilt doen en op welke dag. De organisatie bekijkt elke aanvraag en laat je weten of en wanneer het past.</p>
-        <p class="approval-note"><strong>Pas definitief na goedkeuring.</strong> Je krijgt een mail zodra je aanvraag goedgekeurd is.</p>
-      </div>
-      <p class="cta-row"><button class="btn btn-warm" type="button" data-form="actie">Start je eigen actie</button> <button class="btn btn-line" type="button" data-form="plein">Iets doen op het plein</button></p>
     </section>
 
     <!-- ============ NIEUWS ============ -->
