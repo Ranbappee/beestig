@@ -139,7 +139,7 @@ function updateNowBar() {
 
 async function loadContent() {
   try {
-    const { program, posts, partners } = await getJson('/api/content?type=program,posts,partners');
+    const { program, posts, partners, plein } = await getJson('/api/content?type=program,posts,partners,plein');
     if (program.length) {
       programDays = program;
       renderProgram($('#days'), program);
@@ -149,10 +149,30 @@ async function loadContent() {
     }
     renderNews(posts);
     renderPartners(partners);
+    renderPlein(plein ?? []);
     reveal();
   } catch {
     // De statische versie in de HTML blijft staan.
   }
+}
+
+/* Goedgekeurde activiteiten op het plein (alleen wat de aanvrager liet tonen). */
+function renderPlein(items) {
+  const list = $('#plein-list');
+  if (!list) return;
+  $('#plein-empty').hidden = items.length > 0;
+  list.replaceChildren(
+    ...items.map((item) =>
+      el(
+        'li',
+        { class: 'plein-item' },
+        el('p', { class: 'plein-days' }, item.days.join(' · ')),
+        el('h5', {}, item.what),
+        item.group ? el('p', { class: 'plein-group' }, item.group) : null,
+        item.description ? el('p', { class: 'plein-desc' }, item.description) : null,
+      ),
+    ),
+  );
 }
 
 function renderNews(posts) {

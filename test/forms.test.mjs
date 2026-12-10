@@ -70,3 +70,17 @@ test('slugify maakt nette links', () => {
   assert.equal(slugify('  Café Après-Ski  '), 'cafe-apres-ski');
   assert.equal(slugify('!!!'), '');
 });
+
+test('plein: goedgekeurde activiteit wordt publiek zonder persoonsgegevens, enkel met toestemming', async () => {
+  const { toPublicPlein } = await import('../api/_lib/forms.js');
+  const parsed = parseRegistration(
+    { kind: 'plein', name: 'Els', email: 'els@koor.be', phone: '0470 00 00 00', group: 'Koor De Nachtegaal', what: 'Kerstliedjes zingen', description: 'We zingen een half uur kerstliedjes.', days: ['Za 19 december', 'Vr 18 december'], people: '12', publicOk: true, rules: true },
+    before,
+  );
+  assert.equal(parsed.data.publicOk, true);
+  const shown = toPublicPlein({ status: 'bevestigd', data: parsed.data });
+  assert.deepEqual(shown, { what: 'Kerstliedjes zingen', group: 'Koor De Nachtegaal', days: ['Vr 18 december', 'Za 19 december'], description: 'We zingen een half uur kerstliedjes.' });
+  assert.ok(!JSON.stringify(shown).includes('els@koor.be') && !JSON.stringify(shown).includes('Els"') && !JSON.stringify(shown).includes('0470'));
+  assert.equal(toPublicPlein({ status: 'nieuw', data: parsed.data }), null, 'nog niet goedgekeurd');
+  assert.equal(toPublicPlein({ status: 'bevestigd', data: { ...parsed.data, publicOk: false } }), null, 'geen toestemming');
+});
