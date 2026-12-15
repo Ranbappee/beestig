@@ -6,8 +6,9 @@ Website voor de kerstserre op de Oude Beestenmarkt in Gent (18–22 december 202
 
 - Er werken meerdere mensen tegelijk aan. Werk nooit rechtstreeks op `site/warme-winter` (de hoofdbranch): maak een eigen branch vanaf de laatste `origin/site/warme-winter` (bv. `ran/programma-teksten`) en open een pull request naar `site/warme-winter`.
 - Haal eerst de laatste versie op (`git pull`) voor je begint, en hou pull requests klein.
-- Deploy nooit zelf naar Vercel en verander geen Vercel-instellingen of omgevingsvariabelen: dat doet de eigenaar na het mergen.
-- Test voor je een pull request opent: `npm test` (geen frameworks, `node --test`).
+- Wat op `site/warme-winter` komt, staat binnen een minuut live op www.beestig.gent: Vercel bouwt de site vanzelf na elke merge. Deploy dus niet met de Vercel-CLI, en verander geen Vercel-instellingen of omgevingsvariabelen.
+- Andere branches krijgen een testversie (preview) op Vercel. Die gebruikt de **live database**: code die bij het opstarten gegevens wegschrijft, draait daar ook.
+- Test voor je een pull request opent en voor je merget: `npm test` (geen frameworks, `node --test`).
 
 ## Lokaal draaien
 

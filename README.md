@@ -9,6 +9,7 @@ De site van de kerstserre op de Oude Beestenmarkt in Gent (vr 18 t.e.m. di 22 de
 - **Database:** Neon (Postgres). De tabellen maken en migreren zichzelf.
 - **Betalingen:** Stripe Checkout.
 - **Mails:** Resend.
+- **Online zetten:** vanzelf. Vercel bouwt de site na elke push naar `site/warme-winter` (de productietak). Andere branches krijgen een preview, met dezelfde live database.
 
 ## Pagina's
 
