@@ -175,3 +175,10 @@ test('Ticketbalie: quiz en bingo kunnen niet meer via het eigen formulier (enkel
     assert.equal((await res.json()).redirect, TICKET_LINKS[kind]);
   }
 });
+
+test('partners staan alleen in de band Zij steunen al, niet op de sponsorwand', () => {
+  const js = readFileSync(new URL('../public/js/home.js', import.meta.url), 'utf8');
+  const tiers = js.slice(js.indexOf('const TIERS'), js.indexOf('];', js.indexOf('const TIERS')));
+  assert.doesNotMatch(tiers, /tier: 'partner'/);
+  assert.match(js, /order = \['goud', 'zilver', 'brons', 'partner'\]/);
+});

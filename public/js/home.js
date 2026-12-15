@@ -194,14 +194,14 @@ function renderNews(posts) {
 
 /*
  * Sponsorwand: grotere pakketten krijgen grotere logo's en staan hoger.
- * Alleen pakketten met echte partners verschijnen; er staan geen lege plaatsen op de site.
+ * Alleen pakketten met echte sponsors verschijnen; er staan geen lege plaatsen op de site.
+ * Partners (pakket 'partner') staan niet op de wand: zij staan in de band "Zij steunen al" (beslissing Ran, 15/12).
  * Een nieuwe sponsor via /admin → Partners komt vanzelf bij zijn pakket.
  */
 const TIERS = [
   { tier: 'goud', name: 'Beestig Goud', group: 'In samenwerking met' },
   { tier: 'zilver', name: 'Beestig Zilver', group: 'Met dank aan' },
   { tier: 'brons', name: 'Beestig Brons', group: 'Met dank aan' },
-  { tier: 'partner', name: 'Partners', group: 'Met dank aan' },
 ];
 
 function partnerNode(p) {
