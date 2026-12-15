@@ -109,7 +109,9 @@ test('zolang er geen sponsors zijn: de cafés bovenaan en onderaan, drankenpartn
   assert.doesNotMatch(home, /Jouw logo hier<\/span>/);
   const wall = home.slice(home.indexOf('Ik wil sponsoren'), home.indexOf('id="wie"'));
   assert.match(wall, /id="partners" hidden/);
-  for (const p of ['abinbev', 'coca-cola', 'duvel-moortgat', 'logo-stad-gent']) assert.match(wall, new RegExp(p));
+  for (const p of ['abinbev', 'coca-cola', 'logo-stad-gent']) assert.match(wall, new RegExp(p));
+  // Duvel Moortgat is Brons-sponsor (15/12) en komt via /admin; geen lege plaatsen op de sponsorwand.
+  assert.doesNotMatch(wall, /duvel-moortgat|logo-ph|Jouw logo hier/);
   assert.match(home, /<strong>Met dank aan<\/strong> Café Copain, BarBroos, Café Guido, CLAW, Oh Lala voor de versiering/);
 });
 
@@ -172,4 +174,11 @@ test('Ticketbalie: quiz en bingo kunnen niet meer via het eigen formulier (enkel
     assert.equal(res.status, 410);
     assert.equal((await res.json()).redirect, TICKET_LINKS[kind]);
   }
+});
+
+test('partners staan alleen in de band Zij steunen al, niet op de sponsorwand', () => {
+  const js = readFileSync(new URL('../public/js/home.js', import.meta.url), 'utf8');
+  const tiers = js.slice(js.indexOf('const TIERS'), js.indexOf('];', js.indexOf('const TIERS')));
+  assert.doesNotMatch(tiers, /tier: 'partner'/);
+  assert.match(js, /order = \['goud', 'zilver', 'brons', 'partner'\]/);
 });
