@@ -193,14 +193,15 @@ function renderNews(posts) {
 }
 
 /*
- * Sponsorwand: elk pakket heeft vaste plaatsen. Grotere pakketten krijgen grotere logo's en staan hoger.
- * Lege plaatsen blijven "Jouw logo hier", zodat kandidaat-sponsors zien waar ze komen.
+ * Sponsorwand: grotere pakketten krijgen grotere logo's en staan hoger.
+ * Alleen pakketten met echte sponsors verschijnen; er staan geen lege plaatsen op de site.
+ * Partners (pakket 'partner') staan niet op de wand: zij staan in de band "Zij steunen al" (beslissing Ran, 15/12).
+ * Een nieuwe sponsor via /admin → Partners komt vanzelf bij zijn pakket.
  */
 const TIERS = [
-  { tier: 'goud', name: 'Beestig Goud', slots: 2, group: 'In samenwerking met' },
-  { tier: 'zilver', name: 'Beestig Zilver', slots: 3, group: 'Met dank aan' },
-  { tier: 'brons', name: 'Beestig Brons', slots: 4, group: 'Met dank aan' },
-  { tier: 'partner', name: 'Partners', slots: 0, group: 'Met dank aan' },
+  { tier: 'goud', name: 'Beestig Goud', group: 'In samenwerking met' },
+  { tier: 'zilver', name: 'Beestig Zilver', group: 'Met dank aan' },
+  { tier: 'brons', name: 'Beestig Brons', group: 'Met dank aan' },
 ];
 
 function partnerNode(p) {
@@ -208,18 +209,9 @@ function partnerNode(p) {
   return p.url ? el('a', { href: p.url, target: '_blank', rel: 'noopener' }, content) : content;
 }
 
-const placeholder = (tier) => el('li', { class: 'logo-ph' }, el('a', { href: '#', dataset: { form: 'sponsor' } }, tier === 'brons' ? 'Logo' : 'Jouw logo hier'));
-
-/** Bovenaan en onderaan de site: "In samenwerking met" de Goud-partners, met lege plaatsen zolang er geen zijn. */
+/** Bovenaan en onderaan de site: "In samenwerking met" de Goud-partners (geen lege plaatsen). */
 function coworkList(partners) {
-  return TIERS.filter((t) => t.group === 'In samenwerking met').flatMap(({ tier, name, slots }) => {
-    const mine = partners.filter((p) => p.tier === tier);
-    const free = Math.max(0, slots - mine.length);
-    return [
-      ...mine.map((p) => el('li', { class: `tier-${tier}` }, partnerNode(p))),
-      ...Array.from({ length: free }, () => el('li', { class: `logo-ph tier-${tier}` }, el('a', { href: '#sponsors' }, el('strong', {}, name), el('span', {}, 'Jouw logo hier')))),
-    ];
-  });
+  return partners.filter((p) => p.tier === 'goud').map((p) => el('li', { class: 'tier-goud' }, partnerNode(p)));
 }
 
 /**
@@ -244,10 +236,9 @@ function renderPartners(partners) {
   $('#partners').hidden = false;
   let group = null;
   $('#partners').replaceChildren(
-    ...TIERS.flatMap(({ tier, name, slots, group: g }) => {
+    ...TIERS.flatMap(({ tier, name, group: g }) => {
       const mine = partners.filter((p) => p.tier === tier);
-      if (!mine.length && !slots) return [];
-      const free = Math.max(0, slots - mine.length);
+      if (!mine.length) return [];
       const heading = g !== group ? el('h3', { class: 'wall-group' }, g) : null;
       group = g;
       return [
@@ -256,13 +247,14 @@ function renderPartners(partners) {
           'div',
           { class: `partner-tier tier-${tier}` },
           el('p', { class: 'kicker' }, name),
-          el('ul', { class: 'partner-logos' }, ...mine.map((p) => el('li', {}, partnerNode(p))), ...Array.from({ length: free }, () => placeholder(tier))),
+          el('ul', { class: 'partner-logos' }, ...mine.map((p) => el('li', {}, partnerNode(p)))),
         ),
       ].filter(Boolean);
     }),
     el('p', { class: 'small' }, 'Ook jouw logo hier? ', el('a', { href: '#', dataset: { form: 'sponsor' } }, 'Word sponsor'), '.'),
   );
-  $$('[data-cowork] .cowork-logos').forEach((node) => node.replaceChildren(...coworkList(partners)));
+  const goud = coworkList(partners);
+  if (goud.length) $('[data-cowork] .cowork-logos').forEach((node) => node.replaceChildren(...goud.map((n) => n.cloneNode(true))));
   renderSupporters(partners);
 
   // Advertentieplek midden op de pagina (Goud): zolang er geen eigen advertentie staat, hun logo's met link.
