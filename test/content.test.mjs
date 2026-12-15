@@ -40,3 +40,12 @@ test('bericht: titel en tekst verplicht, alinea’s blijven', () => {
   assert.equal(post.body, 'Zondag spelen ...\n\nTot dan!');
   assert.ok(parsePost({ title: 'x', body: 'y' }).error);
 });
+
+test('voorpagina: resultaat kerstboompkes-actie van Sioen (€ 9.468,05), zichtbaar tot na het evenement', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const page = await readFile(new URL('../public/index.html', import.meta.url), 'utf8');
+  const block = page.slice(page.indexOf('id="kerstboompkes"'), page.indexOf('id="over"'));
+  assert.match(block, /€ 9\.468,05/);
+  assert.match(block, /data-until="2026-12-23/);
+  assert.doesNotMatch(block, /Route naar Trefpunt/);
+});
