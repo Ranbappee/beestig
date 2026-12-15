@@ -1406,3 +1406,8 @@ main.wrap.page, main.wrap > .section {
 
 /* Drie goede doelen na het schrappen van Exit vzw (Ran, 11/12): rij van drie, ook op de gsm. */
 .brand-logos:has(> li:last-child:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 840px; }
+
+/* Band bovenaan "Met de steun van": schuift onder de logo's van de cafés (15/12). */
+.logo-band .sponsor-band { padding: 0; margin: 26px auto 0; max-width: 1400px; }
+.logo-band .sponsor-band .supporters-track li { width: 220px; height: 100px; border: var(--border); border-radius: var(--radius); box-shadow: none; }
+.logo-band .sponsor-band .supporters-track li img { max-height: 70px; }

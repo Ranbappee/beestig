@@ -218,17 +218,24 @@ function coworkList(partners) {
  * Band "Zij steunen al" bij het goede doel: alle partners (sponsors en bedrijven die een gift deden) schuiven
  * van rechts naar links. Met minder dan 6 vullen plaatshouders aan. Twee keer dezelfde reeks = naadloze lus.
  */
-function renderSupporters(partners) {
-  const box = $('[data-supporters]');
+function fillBand(box, partners) {
   if (!box) return;
   const order = ['goud', 'zilver', 'brons', 'partner'];
   const sorted = [...partners].sort((a, b) => order.indexOf(a.tier) - order.indexOf(b.tier));
   const [first, second] = box.querySelectorAll('.supporters-track');
   // De vaste logo's (drankenpartners en Stad Gent) blijven staan; partners uit /admin komen ervoor.
   const fixed = [...first.querySelectorAll('.slide-fixed')];
-  const make = () => [...sorted.map((p) => el('li', { class: `slide tier-${p.tier}` }, partnerNode(p))), ...fixed.map((n) => n.cloneNode(true))];
+  const once = () => [...sorted.map((p) => el('li', { class: `slide tier-${p.tier}` }, partnerNode(p))), ...fixed.map((n) => n.cloneNode(true))];
+  // Met weinig logo's is één reeks smaller dan het scherm: herhaal ze, zodat de band nooit leeg loopt.
+  const make = () => { const items = once(); return items.length >= 8 ? items : [...items, ...once()]; };
   first.replaceChildren(...make());
   second.replaceChildren(...make());
+}
+
+function renderSupporters(partners) {
+  fillBand($('[data-supporters]'), partners);
+  // Band bovenaan "Met de steun van": alleen sponsors (geen partners), met de drankenpartners en Stad Gent.
+  fillBand($('[data-sponsor-band]'), partners.filter((p) => p.tier !== 'partner'));
 }
 
 function renderPartners(partners) {
