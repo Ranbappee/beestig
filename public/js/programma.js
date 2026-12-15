@@ -62,6 +62,7 @@ function actionFor(item, forms) {
   if (item.link.startsWith('form:')) {
     const kind = item.link.slice(5);
     if (forms?.[kind]?.closed) return el('span', { class: 'prog-closed' }, 'Inschrijvingen afgesloten');
+    if (forms?.[kind]?.ticketUrl) return el('a', { class: 'btn btn-warm btn-small', href: forms[kind].ticketUrl, target: '_blank', rel: 'noopener' }, 'Koop je ticket');
     return el('button', { class: 'btn btn-warm btn-small', type: 'button', dataset: { form: kind } }, label);
   }
   if (item.link.startsWith('project:')) return el('a', { class: 'btn btn-line btn-small', href: `/actie/${item.link.slice(8)}` }, label);
@@ -74,7 +75,7 @@ function tagsFor(item, forms) {
   if (item.highlight) tags.push(el('span', { class: 'tag tag-hot' }, 'Niet te missen'));
   if (item.link.startsWith('form:')) {
     const spec = forms?.[item.link.slice(5)];
-    tags.push(el('span', { class: 'tag tag-sign' }, spec?.closed ? 'Volzet of afgesloten' : spec?.closes ? `Inschrijven tot ${deadline(spec.closes)}` : 'Inschrijven'));
+    tags.push(el('span', { class: 'tag tag-sign' }, spec?.closed ? 'Volzet of afgesloten' : spec?.ticketUrl ? 'Tickets via Ticketbalie' : spec?.closes ? `Inschrijven tot ${deadline(spec.closes)}` : 'Inschrijven'));
   }
   if (item.link.startsWith('project:')) tags.push(el('span', { class: 'tag tag-give' }, 'Voor het goede doel'));
   return tags.length ? el('p', { class: 'prog-tags' }, ...tags) : null;
