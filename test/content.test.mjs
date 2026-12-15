@@ -49,3 +49,9 @@ test('voorpagina: resultaat kerstboompkes-actie van Sioen (€ 9.468,05), zichtb
   assert.match(block, /data-until="2026-12-23/);
   assert.doesNotMatch(block, /Route naar Trefpunt/);
 });
+
+test('voorpagina: cijferstrook telt drie organisaties (zonder Exit vzw)', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const page = await readFile(new URL('../public/index.html', import.meta.url), 'utf8');
+  assert.match(page, /<strong>3<\/strong><span>Gentse organisaties die we steunen/);
+});
