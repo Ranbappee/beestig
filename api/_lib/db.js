@@ -1,4 +1,5 @@
 import { neon } from '@neondatabase/serverless';
+import { UPDATES } from './updates.js';
 
 /*
  * De database bouwt zichzelf op: bij de eerste query van een functie-instantie lopen alle
@@ -178,6 +179,9 @@ const SCHEMA = [
      ('di-markt', '2026-12-22', 'Overdag', '', 'Closet sale: verkoop uit je eigen kast', 'De uren volgen.', 'form:makers', 'Standje aanvragen', false, 10),
      ('di-quiz', '2026-12-22', '19:00', '22:00', 'Quizmas: de Beestige Quiz', 'Buren krijgen voorrang.', 'form:quiz', 'Schrijf je ploeg in', true, 20)
    on conflict (id) do nothing`,
+
+  // ---------- eenmalige updates van de live inhoud (zie updates.js) ----------
+  ...UPDATES,
 ];
 
 let sql;
