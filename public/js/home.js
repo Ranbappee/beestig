@@ -254,7 +254,7 @@ function renderPartners(partners) {
     el('p', { class: 'small' }, 'Ook jouw logo hier? ', el('a', { href: '#', dataset: { form: 'sponsor' } }, 'Word sponsor'), '.'),
   );
   const goud = coworkList(partners);
-  if (goud.length) $('[data-cowork] .cowork-logos').forEach((node) => node.replaceChildren(...goud.map((n) => n.cloneNode(true))));
+  if (goud.length) $$('[data-cowork] .cowork-logos').forEach((node) => node.replaceChildren(...goud.map((n) => n.cloneNode(true))));
   renderSupporters(partners);
 
   // Advertentieplek midden op de pagina (Goud): zolang er geen eigen advertentie staat, hun logo's met link.
