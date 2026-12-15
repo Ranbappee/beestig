@@ -40,3 +40,14 @@ test('bericht: titel en tekst verplicht, alinea’s blijven', () => {
   assert.equal(post.body, 'Zondag spelen ...\n\nTot dan!');
   assert.ok(parsePost({ title: 'x', body: 'y' }).error);
 });
+
+test('nieuwe partners en bronzen sponsors staan in de steunstrook met een bestaand logo', async () => {
+  const { readFileSync, existsSync } = await import('node:fs');
+  const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  const tracks = html.split('\n').filter((l) => l.includes('supporters-track'));
+  assert.equal(tracks.length, 2);
+  for (const logo of ['stroom', 'precon', 'heli', 'alfabet']) {
+    for (const t of tracks) assert.match(t, new RegExp(`/img/logos/${logo}\\.png`));
+    assert.ok(existsSync(new URL(`../public/img/logos/${logo}.png`, import.meta.url)));
+  }
+});
