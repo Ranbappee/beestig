@@ -109,7 +109,9 @@ test('zolang er geen sponsors zijn: de cafés bovenaan en onderaan, drankenpartn
   assert.doesNotMatch(home, /Jouw logo hier<\/span>/);
   const wall = home.slice(home.indexOf('Ik wil sponsoren'), home.indexOf('id="wie"'));
   assert.match(wall, /id="partners" hidden/);
-  for (const p of ['abinbev', 'coca-cola', 'duvel-moortgat', 'logo-stad-gent']) assert.match(wall, new RegExp(p));
+  for (const p of ['abinbev', 'coca-cola', 'logo-stad-gent']) assert.match(wall, new RegExp(p));
+  // Duvel Moortgat is Brons-sponsor (15/12) en komt via /admin; geen lege plaatsen op de sponsorwand.
+  assert.doesNotMatch(wall, /duvel-moortgat|logo-ph|Jouw logo hier/);
   assert.match(home, /<strong>Met dank aan<\/strong> Café Copain, BarBroos, Café Guido, CLAW, Oh Lala voor de versiering/);
 });
 
