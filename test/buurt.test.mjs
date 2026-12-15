@@ -164,3 +164,12 @@ test('verzoeknummers staan bij wat naar het goede doel gaat', () => {
 test('makersmarkt of closet sale: kiezen tussen maandag en dinsdag', () => {
   assert.deepEqual(FORMS.makers.fields.day.choice, ['Makersmarkt, maandag 21 december', 'Closet sale, dinsdag 22 december', 'Allebei']);
 });
+
+test('Ticketbalie: quiz en bingo kunnen niet meer via het eigen formulier (enkel betalen via Ticketbalie)', async () => {
+  const { POST } = await import('../api/register.js');
+  for (const kind of ['quiz', 'bingo']) {
+    const res = await POST(new Request('https://beestig.test/api/register', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind, name: 'An', email: 'an@example.com', people: 2 }) }));
+    assert.equal(res.status, 410);
+    assert.equal((await res.json()).redirect, TICKET_LINKS[kind]);
+  }
+});

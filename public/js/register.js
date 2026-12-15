@@ -145,11 +145,10 @@ function render(dialog, kind) {
       ? el('p', { class: 'approval-note' }, el('strong', {}, kind === 'brunch' ? 'Alleen voor buurtbewoners. ' : 'Pas definitief na goedkeuring. '), kind === 'brunch' ? 'Je inschrijving is pas definitief na goedkeuring door de organisatie. Je krijgt dan een mail.' : 'De organisatie bekijkt je aanvraag. Je krijgt een mail zodra ze goedgekeurd is.')
       : null,
     spec.price ? el('p', { class: 'price-note' }, el('strong', {}, 'Prijs: '), spec.price) : null,
-    // Ticketbalie: zodra er een ticketlink is (api/_lib/forms.js → TICKET_LINKS), kan je meteen betalen.
+        // Ticketbalie-link: dan geen eigen formulier, enkel de knop (inschrijven = betalen).
     spec.ticketUrl
-      ? el('p', {}, el('a', { class: 'btn btn-warm', href: spec.ticketUrl, target: '_blank', rel: 'noopener' }, 'Betaal meteen via Ticketbalie'), ' ', el('span', { class: 'small' }, 'of schrijf je hieronder in: dan krijg je de link ook per mail.'))
-      : null,
-    form,
+      ? el('p', {}, el('a', { class: 'btn btn-warm', href: spec.ticketUrl }, 'Koop je ticket via Ticketbalie'))
+      : form,
   ];
   body.replaceChildren(...parts.filter(Boolean));
 }
@@ -171,6 +170,13 @@ export function wireRegistrations() {
     $('.dialog-body', dialog).replaceChildren(el('p', {}, 'Laden…'));
     dialog.showModal();
     specs ??= await getJson('/api/register').catch(() => null);
+    // Quiz en bingo: geen eigen formulier, meteen naar Ticketbalie om te betalen.
+    const ticketUrl = specs?.[kind]?.ticketUrl;
+    if (ticketUrl && !specs[kind].closed) {
+      dialog.close();
+      window.location.assign(ticketUrl);
+      return;
+    }
     render(dialog, kind);
     // Knop bij een sponsorpakket: dat pakket staat al gekozen.
     const pack = $('select[name=pack]', dialog);

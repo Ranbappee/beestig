@@ -1,4 +1,4 @@
-import { insertRegistration, parseRegistration, publicForms } from './_lib/forms.js';
+import { FORMS, insertRegistration, parseRegistration, publicForms } from './_lib/forms.js';
 import { clientIp, json, readJson, siteUrl } from './_lib/http.js';
 import { registrationConfirmation, registrationNotice, sendMail, shiftConfirmation } from './_lib/mail.js';
 import { subscribe } from './_lib/newsletter.js';
@@ -29,6 +29,9 @@ export async function POST(req) {
   const body = await readJson(req);
   // Honeypot: mensen zien dit veld niet, spambots vullen het in. Doe alsof alles goed ging.
   if (body?.website) return json({ ok: true });
+  // Quiz en bingo: inschrijven en betalen gaat enkel via Ticketbalie, zodat niemand een plaats heeft zonder te betalen.
+  const ticketUrl = FORMS[body?.kind]?.ticketUrl;
+  if (ticketUrl) return json({ error: 'Inschrijven gaat via Ticketbalie: daar koop je meteen je ticket.', redirect: ticketUrl }, 410);
   if (!(await allow(`register:${clientIp(req)}`, 20, 600))) return json({ error: 'Even rustig aan: probeer het over een paar minuten opnieuw.' }, 429);
 
   const site = siteUrl(req);
