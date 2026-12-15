@@ -40,3 +40,9 @@ test('bericht: titel en tekst verplicht, alinea’s blijven', () => {
   assert.equal(post.body, 'Zondag spelen ...\n\nTot dan!');
   assert.ok(parsePost({ title: 'x', body: 'y' }).error);
 });
+
+test('voorpagina: cijferstrook telt drie organisaties (zonder Exit vzw)', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const page = await readFile(new URL('../public/index.html', import.meta.url), 'utf8');
+  assert.match(page, /<strong>3<\/strong><span>Gentse organisaties die we steunen/);
+});
